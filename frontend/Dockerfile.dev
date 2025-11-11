@@ -1,0 +1,17 @@
+# Dockerfile de développement pour SENInfra (utilisé par docker-compose)
+
+FROM node:18-alpine
+
+LABEL maintainer="Ministère des Infrastructures - Sénégal"
+LABEL description="Image dev React/Vite pour SENInfra"
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

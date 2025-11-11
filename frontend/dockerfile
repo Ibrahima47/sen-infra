@@ -1,0 +1,22 @@
+# Dockerfile de développement pour le frontend SENInfra
+
+FROM node:18-alpine
+
+LABEL maintainer="Ministère des Infrastructures - Sénégal"
+LABEL description="Frontend dev pour SENInfra"
+
+# Répertoire de travail
+WORKDIR /app
+
+# Installation des dépendances
+COPY package*.json ./
+RUN npm ci
+
+# Copie du code source
+COPY . .
+
+# Exposition du port Vite
+EXPOSE 5173
+
+# Commande de démarrage en mode développement
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
