@@ -102,15 +102,44 @@ class PredictionDegradationResponse(BaseModel):
 
 class ImpactProjetRequest(BaseModel):
     """Requête pour analyser l'impact d'un projet"""
-    type_projet: str
-    region: str
-    budget: float
-    duree_mois: int
+    nom: str = Field(..., min_length=1, max_length=200, description="Nom du projet")
+    type: str = Field(..., description="Type d'infrastructure")
+    region: str = Field(..., description="Région du projet")
+    budget: float = Field(..., gt=0, description="Budget en millions FCFA")
+    duree: int = Field(..., gt=0, description="Durée du projet en mois")
+    superficie: float = Field(..., gt=0, description="Superficie ou taille en km/m²")
+
+
+class ImpactIndicateur(BaseModel):
+    """Indicateur d'impact"""
+    accessibilite: float
+    emploi: float
+    services: float
+    economie: float
+    social: Optional[float] = None
+
+
+class RecommandationProjet(BaseModel):
+    """Recommandation pour un projet"""
+    titre: str
+    description: str
+    priorite: str
+    impact_estime: Optional[str] = None
+
+
+class IndicateursCles(BaseModel):
+    """Indicateurs clés du projet"""
+    emplois_crees: int
+    retombees_economiques: float
+    population_beneficiaire: int
 
 
 class ImpactProjetResponse(BaseModel):
     """Réponse de l'analyse d'impact d'un projet"""
-    type_projet: str
-    region: str
-    impact_predit: dict
-    recommandations: list[str]
+    projet: dict
+    impact_actuel: ImpactIndicateur
+    impact_previsionnel: ImpactIndicateur
+    delta: ImpactIndicateur
+    score_global: float
+    recommandations: list[RecommandationProjet]
+    indicateurs_cles: IndicateursCles

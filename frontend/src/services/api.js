@@ -67,6 +67,9 @@ export const fetchPredictionDegradation = (params) =>
 export const analyzeImpactProjet = (payload) =>
   api.post('/analyse/impact-projet', payload).then((res) => res.data);
 
+export const simulerImpactProjet = (payload) =>
+  api.post('/analyse/impact-projet', payload).then((res) => res.data);
+
 export default {
   client: api,
   fetchDashboardStats,
@@ -83,4 +86,5 @@ export default {
   fetchPredictionsMaintenance,
   fetchPredictionDegradation,
   analyzeImpactProjet,
+  simulerImpactProjet,
 };

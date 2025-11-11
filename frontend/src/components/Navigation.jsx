@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, MapPin, TrendingUp, Clock, DollarSign } from 'lucide-react';
+import { Activity, MapPin, TrendingUp, Clock, DollarSign, Calculator } from 'lucide-react';
 
 const Navigation = ({ activeTab, setActiveTab }) => {
   const tabs = [
@@ -8,6 +8,7 @@ const Navigation = ({ activeTab, setActiveTab }) => {
     { id: 'predictif', label: 'Analyse prédictive', icon: TrendingUp },
     { id: 'projets', label: 'Suivi projets', icon: Clock },
     { id: 'territoire', label: 'Impact territorial', icon: DollarSign },
+    { id: 'simulation', label: 'Simulation d\'Impact', icon: Calculator },
   ];
 
   return (

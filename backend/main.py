@@ -11,8 +11,10 @@ from routes import (
     infrastructures_router,
     projets_router,
     statistiques_router,
-    predictions_router
+    predictions_router,
+    graph_router
 )
+from services import close_neo4j_driver
 
 # Validation de la configuration
 validate_config()
@@ -52,6 +54,7 @@ async def startup_event():
 async def shutdown_event():
     """Actions à l'arrêt de l'application"""
     logger.info("Arrêt de l'application")
+    close_neo4j_driver()
 
 
 # Route racine
@@ -89,6 +92,7 @@ app.include_router(infrastructures_router, prefix="/api", tags=["Infrastructures
 app.include_router(projets_router, prefix="/api", tags=["Projets"])
 app.include_router(statistiques_router, prefix="/api", tags=["Statistiques"])
 app.include_router(predictions_router, prefix="/api", tags=["Prédictions IA"])
+app.include_router(graph_router, prefix="/api", tags=["Graphe"])
 
 
 if __name__ == "__main__":

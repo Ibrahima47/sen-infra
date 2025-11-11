@@ -7,6 +7,7 @@ import Cartographie from './components/Cartographie';
 import Predictif from './components/Predictif';
 import Projets from './components/Projets';
 import Territoire from './components/Territoire';
+import SimulationImpact from './components/SimulationImpact';
 import { generateInfrastructureData } from './data/mockData';
 
 /**
@@ -153,6 +154,7 @@ const App = () => {
           {activeTab === 'predictif' && <Predictif data={data} onRefresh={handleRefresh} />}
           {activeTab === 'projets' && <Projets data={data} onRefresh={handleRefresh} />}
           {activeTab === 'territoire' && <Territoire data={data} onRefresh={handleRefresh} />}
+          {activeTab === 'simulation' && <SimulationImpact />}
         </div>
       </main>
 

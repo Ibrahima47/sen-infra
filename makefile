@@ -6,7 +6,7 @@
 # Variables
 BACKEND_DIR := backend
 FRONTEND_DIR := frontend
-DOCKER_COMPOSE := docker-compose
+DOCKER_COMPOSE := docker compose
 
 # Couleurs pour les messages
 GREEN := \033[0;32m
