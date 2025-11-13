@@ -1,104 +1,192 @@
-import pontsData from './pontsSenegal.json';
-
-const normalize = (value = '') =>
-  value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-
-const REGION_BOUNDS = {
-  Dakar: { lat: [14.55, 15.1], lon: [-17.65, -17.05] },
-  "Thiès": { lat: [14.3, 15.5], lon: [-17.4, -16.1] },
-  Diourbel: { lat: [14.2, 15.2], lon: [-16.4, -15.3] },
-  "Saint-Louis": { lat: [15.8, 16.9], lon: [-16.8, -14.7] },
-  Louga: { lat: [15.1, 16.6], lon: [-16.4, -14.9] },
-  Matam: { lat: [15.3, 16.9], lon: [-14.4, -11.9] },
-  Fatick: { lat: [13.3, 15.0], lon: [-17.3, -15.8] },
-  Kaolack: { lat: [13.4, 14.6], lon: [-16.7, -15.2] },
-  Kaffrine: { lat: [13.2, 14.8], lon: [-15.6, -14.0] },
-  Ziguinchor: { lat: [12.2, 13.6], lon: [-16.8, -15.0] },
-  Sédhiou: { lat: [12.4, 13.5], lon: [-15.4, -14.1] },
-  Kolda: { lat: [12.5, 13.8], lon: [-15.3, -13.9] },
-  Tambacounda: { lat: [12.5, 14.4], lon: [-14.6, -11.9] },
-  Kédougou: { lat: [11.8, 13.3], lon: [-13.3, -11.2] },
-};
-
-const inferRegion = (lat, lon) => {
-  return (
-    Object.keys(REGION_BOUNDS).find((region) => {
-      const bounds = REGION_BOUNDS[region];
-      return bounds.lat[0] <= lat && lat <= bounds.lat[1] && bounds.lon[0] <= lon && lon <= bounds.lon[1];
-    }) || 'Autre'
-  );
-};
-
-const typeMapping = {
-  autoroute: 'Autoroute',
-  'route principale': 'Route principale',
-  'route nationale': 'Route nationale',
-  'route regionale': 'Route régionale',
-  'bretelle d\'autoroute': 'Bretelle',
-};
-
-const computeRisk = (seed) => {
-  const value = Math.abs(Math.sin(seed) * 100);
-  return Math.round(10 + (value % 85));
-};
-
-const computeEtat = (risk) => {
-  if (risk >= 70) return { etat: 'Critique', priorite: 'Haute' };
-  if (risk >= 40) return { etat: 'Moyen', priorite: 'Moyenne' };
-  return { etat: 'Bon', priorite: 'Basse' };
-};
-
-const computeLongueur = (seed) => Math.round((seed % 180) + 1);
-
-const computeCosts = (longueur, risque) => `${Math.round(longueur * risque * 1.2)}M FCFA`;
-
-const computeInspectionDates = (risk) => {
-  const last = new Date();
-  last.setDate(last.getDate() - (risk * 5));
-  const det = new Date(last);
-  det.setMonth(det.getMonth() + Math.max(6, 36 - risk));
-  return {
-    lastInspection: last.toISOString().slice(0, 10),
-    deteriorationProbable: det.toISOString().slice(0, 10),
-  };
-};
-
-const generateRoutes = () => {
-  const selection = pontsData.slice(0, 200);
-  return selection.map((pont, idx) => {
-    const lat = pont.lat ?? 14.7;
-    const lon = pont.lon ?? -17.4;
-    const region = inferRegion(lat, lon);
-    const type = typeMapping[pont.highway?.toLowerCase?.()] || 'Infrastructure';
-    const risk = computeRisk(idx + lat + lon);
-    const { etat, priorite } = computeEtat(risk);
-    const longueur = computeLongueur(idx + lat);
-    const { lastInspection, deteriorationProbable } = computeInspectionDates(risk);
-
-    return {
-      id: idx + 1,
-      name: pont.name || `Infrastructure ${idx + 1}`,
-      type,
-      etat,
-      risque: risk,
-      priorite,
-      longueur,
-      lastInspection,
-      latitude: lat,
-      longitude: lon,
-      region,
-      deteriorationProbable,
-      coutMaintenance: computeCosts(longueur, risk),
-      images: [0, 1, 2].map((sig) => `https://source.unsplash.com/900x600/?infrastructure,${encodeURIComponent(pont.name || 'senegal')}&sig=${idx + sig}`),
-    };
-  });
-};
+/**
+ * Données simulées pour le POC SENInfra
+ * Ces données seront remplacées par des appels API réels
+ */
 
 export const generateInfrastructureData = () => ({
-  routes: generateRoutes(),
+  routes: [
+    {
+      id: 1,
+      name: 'Route Nationale 1',
+      type: 'Route',
+      etat: 'Bon',
+      risque: 15,
+      priorite: 'Basse',
+      longueur: 125,
+      lastInspection: '2024-09-15',
+      latitude: 14.7167,
+      longitude: -17.4677,
+      region: 'Dakar',
+      deteriorationProbable: '2027-03-15',
+      coutMaintenance: '45M FCFA'
+    },
+    {
+      id: 2,
+      name: 'Autoroute Dakar-Diamniadio',
+      type: 'Autoroute',
+      etat: 'Moyen',
+      risque: 45,
+      priorite: 'Moyenne',
+      longueur: 32,
+      lastInspection: '2024-08-20',
+      latitude: 14.7392,
+      longitude: -17.2053,
+      region: 'Dakar',
+      deteriorationProbable: '2025-12-20',
+      coutMaintenance: '320M FCFA'
+    },
+    {
+      id: 3,
+      name: 'Pont de la VDN',
+      type: 'Pont',
+      etat: 'Critique',
+      risque: 78,
+      priorite: 'Haute',
+      longueur: 2.5,
+      lastInspection: '2024-07-10',
+      latitude: 14.7419,
+      longitude: -17.4764,
+      region: 'Dakar',
+      deteriorationProbable: '2025-02-10',
+      coutMaintenance: '1.2Mds FCFA'
+    },
+    {
+      id: 4,
+      name: 'Route Thiès-Touba',
+      type: 'Route',
+      etat: 'Bon',
+      risque: 22,
+      priorite: 'Basse',
+      longueur: 89,
+      lastInspection: '2024-10-01',
+      latitude: 14.7886,
+      longitude: -16.9260,
+      region: 'Thiès',
+      deteriorationProbable: '2028-06-01',
+      coutMaintenance: '78M FCFA'
+    },
+    {
+      id: 5,
+      name: 'Pont de Foundiougne',
+      type: 'Pont',
+      etat: 'Critique',
+      risque: 82,
+      priorite: 'Haute',
+      longueur: 1.2,
+      lastInspection: '2024-06-15',
+      latitude: 14.1333,
+      longitude: -16.4667,
+      region: 'Fatick',
+      deteriorationProbable: '2025-01-15',
+      coutMaintenance: '850M FCFA'
+    },
+    {
+      id: 6,
+      name: 'Aéroport International Blaise Diagne',
+      type: 'Aéroport',
+      etat: 'Bon',
+      risque: 12,
+      priorite: 'Basse',
+      longueur: 3.5,
+      lastInspection: '2024-10-10',
+      latitude: 14.6700,
+      longitude: -17.0733,
+      region: 'Thiès',
+      deteriorationProbable: '2029-10-10',
+      coutMaintenance: '2.5Mds FCFA'
+    },
+    {
+      id: 7,
+      name: 'Port Autonome de Dakar',
+      type: 'Port',
+      etat: 'Moyen',
+      risque: 38,
+      priorite: 'Moyenne',
+      longueur: 5.8,
+      lastInspection: '2024-09-05',
+      latitude: 14.6708,
+      longitude: -17.4354,
+      region: 'Dakar',
+      deteriorationProbable: '2026-04-05',
+      coutMaintenance: '3.8Mds FCFA'
+    },
+    {
+      id: 8,
+      name: 'Route Saint-Louis-Rosso',
+      type: 'Route',
+      etat: 'Critique',
+      risque: 71,
+      priorite: 'Haute',
+      longueur: 112,
+      lastInspection: '2024-07-22',
+      latitude: 16.0180,
+      longitude: -16.4897,
+      region: 'Saint-Louis',
+      deteriorationProbable: '2025-04-22',
+      coutMaintenance: '890M FCFA'
+    },
+    {
+      id: 9,
+      name: 'Gare de Thiès',
+      type: 'Gare',
+      etat: 'Moyen',
+      risque: 52,
+      priorite: 'Moyenne',
+      longueur: 0.5,
+      lastInspection: '2024-08-12',
+      latitude: 14.7886,
+      longitude: -16.9260,
+      region: 'Thiès',
+      deteriorationProbable: '2026-01-12',
+      coutMaintenance: '425M FCFA'
+    },
+    {
+      id: 10,
+      name: 'Route de Ziguinchor',
+      type: 'Route',
+      etat: 'Bon',
+      risque: 28,
+      priorite: 'Basse',
+      longueur: 156,
+      lastInspection: '2024-09-28',
+      latitude: 12.5578,
+      longitude: -16.2709,
+      region: 'Ziguinchor',
+      deteriorationProbable: '2027-11-28',
+      coutMaintenance: '156M FCFA'
+    },
+    {
+      id: 11,
+      name: 'Pont Faidherbe',
+      type: 'Pont',
+      etat: 'Moyen',
+      risque: 55,
+      priorite: 'Moyenne',
+      longueur: 0.5,
+      lastInspection: '2024-08-03',
+      latitude: 16.0180,
+      longitude: -16.4897,
+      region: 'Saint-Louis',
+      deteriorationProbable: '2025-11-03',
+      coutMaintenance: '680M FCFA'
+    },
+    {
+      id: 12,
+      name: 'Route Kaolack-Tambacounda',
+      type: 'Route',
+      etat: 'Critique',
+      risque: 69,
+      priorite: 'Haute',
+      longueur: 198,
+      lastInspection: '2024-07-18',
+      latitude: 14.1500,
+      longitude: -16.0800,
+      region: 'Kaolack',
+      deteriorationProbable: '2025-05-18',
+      coutMaintenance: '1.1Mds FCFA'
+    },
+  ],
+
   projets: [
     { 
       id: 1, 
@@ -141,12 +229,14 @@ export const generateInfrastructureData = () => ({
       region: 'Thiès'
     },
   ],
+
   budgetData: [
     { categorie: 'Routes', budget: 45.2, depense: 38.7 },
     { categorie: 'Ponts', budget: 28.5, depense: 22.1 },
     { categorie: 'Ports', budget: 18.3, depense: 15.9 },
     { categorie: 'Aéroports', budget: 12.8, depense: 11.2 },
   ],
+
   degradationTrend: [
     { mois: 'Mai', risque: 35 },
     { mois: 'Juin', risque: 42 },
@@ -155,12 +245,14 @@ export const generateInfrastructureData = () => ({
     { mois: 'Sept', risque: 51 },
     { mois: 'Oct', risque: 58 },
   ],
+
   territoireImpact: [
     { region: 'Dakar', accessibilite: 85, emploi: 72, services: 90, population: 3900000 },
     { region: 'Thiès', accessibilite: 68, emploi: 54, services: 71, population: 1950000 },
     { region: 'Diourbel', accessibilite: 52, emploi: 43, services: 58, population: 1750000 },
     { region: 'Fatick', accessibilite: 45, emploi: 38, services: 49, population: 820000 },
   ],
+
   stats: {
     totalInfra: 1247,
     enDanger: 89,
@@ -168,3 +260,29 @@ export const generateInfrastructureData = () => ({
     budgetTotal: 156.8,
   }
 });
+
+export const mockRecommendations = [
+  { 
+    titre: 'Pont de Foundiougne', 
+    action: 'Intervention urgente', 
+    cout: '850M', 
+    delai: '3 mois', 
+    impact: 'Critique' 
+  },
+  { 
+    titre: 'Pont de la VDN', 
+    action: 'Réparation structurelle', 
+    cout: '1.2Mds', 
+    delai: '5 mois', 
+    impact: 'Haute' 
+  },
+  { 
+    titre: 'Autoroute Dakar-Diamniadio', 
+    action: 'Maintenance préventive', 
+    cout: '450M', 
+    delai: '2 mois', 
+    impact: 'Moyenne' 
+  },
+];
+
+export const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];

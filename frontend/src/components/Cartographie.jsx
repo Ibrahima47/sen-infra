@@ -1,83 +1,122 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import GeoMap from './GeoMap';
 import pontsData from '../data/pontsSenegal.json';
 
-const normalize = (value = '') =>
-  value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-
-const riskColor = (risk = 0) => {
-  if (risk >= 70) return '#ef4444';
-  if (risk >= 40) return '#f97316';
-  return '#22c55e';
+const highwayToType = (highway = '') => {
+  const map = {
+    autoroute: 'Autoroute',
+    'route principale': 'Route principale',
+    'route nationale': 'Route nationale',
+    'route regionale': 'Route régionale',
+    'bretelle d\'autoroute': 'Bretelle',
+  };
+  return map[highway.toLowerCase?.() || highway] || 'Infrastructure';
 };
 
-const generateImages = (name) => {
-  const base = encodeURIComponent(name || 'infrastructure senegal');
-  return [0, 1, 2].map((idx) => `https://source.unsplash.com/900x600/?infrastructure,${base}&sig=${idx}`);
-};
+const regionBounds = [
+  { name: 'Dakar', lat: [14.5, 14.95], lon: [-17.6, -17.0] },
+  { name: 'Thiès', lat: [14.3, 15.3], lon: [-17.3, -16.0] },
+  { name: 'Saint-Louis', lat: [15.8, 16.6], lon: [-16.8, -15.4] },
+  { name: 'Ziguinchor', lat: [12.4, 13.4], lon: [-16.5, -15.2] },
+  { name: 'Kaolack', lat: [13.5, 14.3], lon: [-16.4, -15.3] },
+  { name: 'Tambacounda', lat: [12.3, 14.0], lon: [-14.5, -12.0] },
+];
 
-const Cartographie = ({ data }) => {
-  const baseRoutes = data?.routes || [];
-  const coordsByName = useMemo(
-    () => new Map(pontsData.map((pont) => [normalize(pont.name || String(pont.id)), pont])),
-    []
+const inferRegion = (lat, lon) => {
+  const match = regionBounds.find(
+    (r) => lat >= r.lat[0] && lat <= r.lat[1] && lon >= r.lon[0] && lon <= r.lon[1]
   );
+  return match ? match.name : 'Non renseignée';
+};
 
-  const infrastructures = useMemo(() => {
-    return baseRoutes.map((infra, idx) => {
-      const geo = coordsByName.get(normalize(infra.name)) || pontsData[idx % pontsData.length];
-      return {
-        ...infra,
-        latitude: geo?.lat ?? infra.latitude ?? 14.7,
-        longitude: geo?.lon ?? infra.longitude ?? -17.4,
-        images: infra.images && infra.images.length ? infra.images : generateImages(infra.name),
-      };
-    });
-  }, [baseRoutes, coordsByName]);
+const normalizeData = (data) =>
+  data.map((point, idx) => ({
+    id: point.id || `infra-${idx}`,
+    name: point.name || `Infrastructure ${idx + 1}`,
+    type: highwayToType(point.highway || ''),
+    region: inferRegion(point.lat, point.lon),
+    latitude: point.lat,
+    longitude: point.lon,
+  }));
 
+const Cartographie = () => {
+  const initialData = useMemo(() => normalizeData(pontsData), []);
+  const [markers, setMarkers] = useState(initialData);
+  const [selectedMarker, setSelectedMarker] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('Tous');
   const [regionFilter, setRegionFilter] = useState('Toutes');
-  const [selectedInfra, setSelectedInfra] = useState(null);
+  const [addMode, setAddMode] = useState(false);
 
-  const filteredInfras = useMemo(() => {
-    return infrastructures.filter((infra) => {
-      const haystack = `${infra.name} ${infra.type} ${infra.region}`;
-      const matchesSearch = normalize(haystack).includes(normalize(searchTerm));
-      const matchesType = typeFilter === 'Tous' || infra.type === typeFilter;
-      const matchesRegion = regionFilter === 'Toutes' || infra.region === regionFilter;
+  const filteredMarkers = useMemo(() => {
+    return markers.filter((marker) => {
+      const matchesSearch = marker.name.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesType = typeFilter === 'Tous' || marker.type === typeFilter;
+      const matchesRegion = regionFilter === 'Toutes' || marker.region === regionFilter;
       return matchesSearch && matchesType && matchesRegion;
     });
-  }, [infrastructures, searchTerm, typeFilter, regionFilter]);
+  }, [markers, searchTerm, typeFilter, regionFilter]);
 
-  useEffect(() => {
-    if (selectedInfra && !filteredInfras.some((infra) => infra.id === selectedInfra.id)) {
-      setSelectedInfra(null);
-    }
-  }, [filteredInfras, selectedInfra]);
-
-  const regionsOptions = ['Toutes', ...new Set(infrastructures.map((infra) => infra.region))];
-  const typeOptions = ['Tous', ...new Set(infrastructures.map((infra) => infra.type))];
-
-  const globalStats = useMemo(() => {
-    const total = infrastructures.length;
-    const types = infrastructures.reduce((acc, infra) => {
-      acc[infra.type] = (acc[infra.type] || 0) + 1;
+  const stats = useMemo(() => {
+    const types = markers.reduce((acc, marker) => {
+      acc[marker.type] = (acc[marker.type] || 0) + 1;
       return acc;
     }, {});
-    const byRisk = { critique: 0, eleve: 0, modere: 0 };
-    infrastructures.forEach((infra) => {
-      if (infra.risque >= 70) byRisk.critique += 1;
-      else if (infra.risque >= 40) byRisk.eleve += 1;
-      else byRisk.modere += 1;
-    });
-    return { total, types, byRisk };
-  }, [infrastructures]);
+    return {
+      total: markers.length,
+      types,
+      regions: markers.reduce((acc, marker) => {
+        acc[marker.region] = (acc[marker.region] || 0) + 1;
+        return acc;
+      }, {}),
+    };
+  }, [markers]);
 
-  const noResult = filteredInfras.length === 0;
+  const handleMarkerDrag = (id, latlng) => {
+    setMarkers((prev) =>
+      prev.map((marker) =>
+        marker.id === id
+          ? { ...marker, latitude: latlng.lat, longitude: latlng.lng, region: inferRegion(latlng.lat, latlng.lng) }
+          : marker
+      )
+    );
+  };
+
+  const handleMarkerDelete = (id) => {
+    setMarkers((prev) => prev.filter((marker) => marker.id !== id));
+    if (selectedMarker?.id === id) {
+      setSelectedMarker(null);
+    }
+  };
+
+  const handleAddMarker = (latlng) => {
+    const newMarker = {
+      id: `new-${Date.now()}`,
+      name: 'Nouvelle infrastructure',
+      type: 'À qualifier',
+      region: inferRegion(latlng.lat, latlng.lng),
+      latitude: latlng.lat,
+      longitude: latlng.lng,
+    };
+    setMarkers((prev) => [...prev, newMarker]);
+    setSelectedMarker(newMarker);
+    setAddMode(false);
+  };
+
+  const handleSelectedUpdate = (field, value) => {
+    if (!selectedMarker) return;
+    setMarkers((prev) =>
+      prev.map((marker) =>
+        marker.id === selectedMarker.id
+          ? { ...marker, [field]: value }
+          : marker
+      )
+    );
+    setSelectedMarker((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const regionsOptions = ['Toutes', ...new Set(markers.map((marker) => marker.region))];
+  const typeOptions = ['Tous', ...new Set(markers.map((marker) => marker.type))];
 
   return (
     <div className="space-y-6">
@@ -86,118 +125,104 @@ const Cartographie = ({ data }) => {
           <div className="flex flex-col lg:flex-row gap-4">
             <input
               type="text"
-              placeholder="Rechercher par nom, type ou région"
+              placeholder="Rechercher par nom..."
               className="input input-bordered w-full"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-            <select className="select select-bordered" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+            <select
+              className="select select-bordered"
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+            >
               {typeOptions.map((option) => (
                 <option key={option}>{option}</option>
               ))}
             </select>
-            <select className="select select-bordered" value={regionFilter} onChange={(e) => setRegionFilter(e.target.value)}>
+            <select
+              className="select select-bordered"
+              value={regionFilter}
+              onChange={(e) => setRegionFilter(e.target.value)}
+            >
               {regionsOptions.map((option) => (
                 <option key={option}>{option}</option>
               ))}
             </select>
+            <button
+              className={`btn ${addMode ? 'btn-warning' : 'btn-primary'}`}
+              onClick={() => setAddMode((prev) => !prev)}
+            >
+              {addMode ? 'Cliquez sur la carte pour placer' : 'Ajouter un point'}
+            </button>
           </div>
-          {noResult && <div className="alert alert-warning">Aucune infrastructure ne correspond à la recherche.</div>}
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
-          {noResult ? (
-            <div className="card bg-white shadow-lg h-[600px] flex items-center justify-center text-slate-500">
-              Ajustez vos filtres pour afficher des infrastructures.
-            </div>
-          ) : (
-            <GeoMap
-              markers={filteredInfras}
-              selectedMarkerId={selectedInfra?.id}
-              onMarkerSelect={setSelectedInfra}
-              colorForRisk={riskColor}
-            />
-          )}
+          <GeoMap
+            markers={filteredMarkers}
+            selectedMarkerId={selectedMarker?.id}
+            onMarkerSelect={setSelectedMarker}
+            onMarkerDrag={handleMarkerDrag}
+            onMarkerDelete={handleMarkerDelete}
+            onAddMarker={handleAddMarker}
+            enableAddMode={addMode}
+          />
         </div>
-
         <div className="card bg-white shadow-xl h-full">
           <div className="card-body space-y-4">
-            {selectedInfra ? (
-              <>
-                <div>
-                  <h3 className="card-title text-slate-800">{selectedInfra.name}</h3>
-                  <p className="text-slate-500 text-sm">{selectedInfra.type} · {selectedInfra.region}</p>
-                </div>
-                <div className="badge badge-lg" style={{ backgroundColor: `${riskColor(selectedInfra.risque)}20`, color: riskColor(selectedInfra.risque) }}>
-                  Risque {Math.round(selectedInfra.risque)}%
-                </div>
-                <div className="carousel w-full h-48 rounded-xl">
-                  {selectedInfra.images?.length ? (
-                    selectedInfra.images.map((url, idx) => (
-                      <div key={idx} className="carousel-item w-full">
-                        <img src={url} alt={`Vue ${selectedInfra.name}`} className="w-full h-48 object-cover" loading="lazy" />
-                      </div>
-                    ))
-                  ) : (
-                    <div className="w-full h-48 bg-slate-100 flex items-center justify-center text-slate-500">
-                      Aucune image disponible
-                    </div>
-                  )}
-                </div>
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div className="p-3 rounded-lg bg-slate-50">
-                    <p className="text-slate-500">Longueur</p>
-                    <p className="font-semibold">{selectedInfra.longueur || 'N/A'} km</p>
+            <h3 className="card-title text-slate-800">Synthèse</h3>
+            <div className="stats stats-vertical shadow">
+              <div className="stat">
+                <div className="stat-title">Total infrastructures</div>
+                <div className="stat-value text-primary">{stats.total}</div>
+              </div>
+              <div className="stat">
+                <div className="stat-title">Types recensés</div>
+                <div className="stat-value text-secondary">{Object.keys(stats.types).length}</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-semibold text-slate-700 mb-2">Répartition par type</h4>
+              <div className="space-y-2 max-h-40 overflow-auto pr-2">
+                {Object.entries(stats.types).map(([type, count]) => (
+                  <div key={type} className="flex justify-between text-sm">
+                    <span>{type}</span>
+                    <span className="font-semibold">{count}</span>
                   </div>
-                  <div className="p-3 rounded-lg bg-slate-50">
-                    <p className="text-slate-500">Priorité</p>
-                    <p className="font-semibold">{selectedInfra.priorite}</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-slate-50">
-                    <p className="text-slate-500">État</p>
-                    <p className="font-semibold">{selectedInfra.etat}</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-slate-50">
-                    <p className="text-slate-500">Inspection</p>
-                    <p className="font-semibold">{selectedInfra.lastInspection || 'N/A'}</p>
-                  </div>
+                ))}
+              </div>
+            </div>
+
+            {selectedMarker ? (
+              <div className="space-y-3">
+                <h4 className="font-semibold text-slate-700">Infrastructure sélectionnée</h4>
+                <input
+                  className="input input-bordered w-full"
+                  value={selectedMarker.name}
+                  onChange={(e) => handleSelectedUpdate('name', e.target.value)}
+                />
+                <input
+                  className="input input-bordered w-full"
+                  value={selectedMarker.type}
+                  onChange={(e) => handleSelectedUpdate('type', e.target.value)}
+                />
+                <input
+                  className="input input-bordered w-full"
+                  value={selectedMarker.region}
+                  onChange={(e) => handleSelectedUpdate('region', e.target.value)}
+                />
+                <div className="text-sm text-slate-500">
+                  Lat/Lon : {selectedMarker.latitude.toFixed(4)}, {selectedMarker.longitude.toFixed(4)}
                 </div>
-              </>
+                <button className="btn btn-error btn-outline w-full" onClick={() => handleMarkerDelete(selectedMarker.id)}>
+                  Supprimer cette infrastructure
+                </button>
+              </div>
             ) : (
-              <>
-                <h3 className="card-title text-slate-800">Statistiques globales</h3>
-                <div className="stats stats-vertical shadow">
-                  <div className="stat">
-                    <div className="stat-title">Total infrastructures</div>
-                    <div className="stat-value text-primary">{globalStats.total}</div>
-                  </div>
-                  <div className="stat">
-                    <div className="stat-title">Types recensés</div>
-                    <div className="stat-value text-secondary">{Object.keys(globalStats.types).length}</div>
-                  </div>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-slate-700 mb-2">Répartition par type</h4>
-                  <div className="space-y-2 max-h-32 overflow-auto">
-                    {Object.entries(globalStats.types).map(([type, count]) => (
-                      <div key={type} className="flex justify-between text-sm">
-                        <span>{type}</span>
-                        <span className="font-semibold">{count}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-slate-700 mb-2">Niveau de risque</h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between"><span>Critique (&gt;70%)</span><span>{globalStats.byRisk.critique}</span></div>
-                    <div className="flex justify-between"><span>Élevé (40-70%)</span><span>{globalStats.byRisk.eleve}</span></div>
-                    <div className="flex justify-between"><span>Modéré (&lt;40%)</span><span>{globalStats.byRisk.modere}</span></div>
-                  </div>
-                </div>
-              </>
+              <p className="text-sm text-slate-500">Sélectionnez un marqueur pour afficher les détails.</p>
             )}
           </div>
         </div>

@@ -20,7 +20,6 @@ class InfrastructureBase(BaseModel):
     last_inspection: date
     region: str
     cout_maintenance: float = Field(..., ge=0, description="Coût de maintenance en milliards FCFA")
-    images: list[str] = Field(default_factory=list, description="URLs des photos associées")
 
 
 class InfrastructureCreateSchema(InfrastructureBase):

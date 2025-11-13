@@ -5,42 +5,43 @@
 - Alternative Google Maps imposait une clé payante et ne permettait pas d’héberger entièrement les tuiles. Mapbox/Here nécessitent des comptes et ajoutent une dépendance commerciale. Leaflet fonctionne offline, accepte nos propres tuiles et bénéficie d’un écosystème riche (plugins dessin, heatmaps…).
 
 ## 2. Fonctionnalités livrées
-1. **Carte Leaflet en lecture seule** (`GeoMap.jsx`)
+1. **Carte interactive indépendante** (`GeoMap.jsx`)
    - Fond OpenStreetMap.
-   - Utilisation des données `pontsSenegal.json` croisées avec `routes` (mock API) pour obtenir coordonnées + métriques.
-   - Marqueurs de type `CircleMarker` colorés selon le niveau de risque (vert <40%, orange 40-70%, rouge >70%).
-   - Pop-up informative (nom, type, région, risque) et sélection d’une infrastructure au clic.
+   - Marqueurs dynamiques construits à partir de `pontsSenegal.json` (fichier issu de l’inventaire des ponts). 
+   - Pop-up détaillée + suppression du point.
+   - Déplacement par glisser-déposer (mise à jour immédiate des coordonnées et estimation de la région).
+   - Mode « Ajout » : on clique dans la carte pour créer une nouvelle infrastructure (utile pour préparer la saisie d’un futur projet).
 
-2. **Recherche / filtres synchronisés** (`Cartographie.jsx`)
-   - Barre de recherche plein texte (nom + type + région) avec résultat instantané.
-   - Filtres “Type” et “Région”, calculés dynamiquement sur les données disponibles.
-   - Message d’état lorsqu’aucun résultat ne correspond.
+2. **Recherche et filtres avancés** (`Cartographie.jsx`)
+   - Barre de recherche plein texte (nom).
+   - Filtres par type d’infrastructure et par région (avec valeur « Toutes » pour réinitialiser).
+   - Liste des types/régions alimentée dynamiquement.
 
-3. **Carte latérale réactive**
-   - Par défaut : statistiques globales (totaux, répartition par type, niveau de risque).
-   - Au clic sur un marqueur : fiche détaillée (nom, type, région, risque, longueur, inspection…)
-   - Slider d’images : chaque infrastructure possède désormais un tableau d’URLs (stocké dans la base) affiché sous forme de carousel.
+3. **Carte de synthèse latérale**
+   - Statistiques agrégées : total infrastructures, nombre de types.
+   - Répartition par type sous forme de liste.
+   - Formulaire d’édition pour l’infrastructure sélectionnée (nom, type, région, coordonnées en lecture).
+   - Suppression directe depuis la carte ou la carte latérale.
 
-4. **Préparation des futurs scénarios**
-   - L’architecture conserve une séparation nette entre la carte (GeoMap), les données structurées et le panneau latéral, ce qui facilitera l’ajout de fonctionnalités (édition, nouveaux projets, flux IA) sans casser l’expérience lecture seule actuelle.
+4. **Interactions prêtes pour l’avenir**
+   - Hooks `onAddMarker`, `onMarkerDelete`, `onMarkerDrag` prévues pour brancher l’API (création, mise à jour, suppression).
+   - Possibilité de remplacer `pontsSenegal.json` par un appel API (mêmes champs : id, name, type, region, latitude, longitude).
 
 ## 3. Données utilisées
-- `frontend/src/data/pontsSenegal.json` : extraction OpenStreetMap (coordonnées précises).
-- `data.routes` (mock ou API réelle) : fournit les attributs métiers (type, risque, état, priorité, images, etc.).
-- Dans `Cartographie.jsx`, les deux sources sont fusionnées par nom (normalisation accent-insensitive). Si une infrastructure ne dispose pas de coordonnées, on retombe sur un point OSM proche.
-- Le champ `images` est complété dynamiquement (Unsplash placeholder) lorsqu’aucune URL n’est encore fournie par l’API.
+- `frontend/src/data/pontsSenegal.json` : extraction OpenStreetMap (plus de 1 300 ponts/routes). 
+- Chaque entrée est normalisée (`normalizeData`) : 
+  - `type` dérivé de `highway`.
+  - `region` estimée via des bounding boxes (approximation suffisante pour filtrer ; remplacera plus tard par les vraies régions BD).
 
 ## 4. Guide d’utilisation
-1. **Installer les dépendances** : `cd frontend && npm install` (Leaflet + React Leaflet).
+1. **Installer les dépendances** : `cd frontend && npm install` (ajoute `leaflet` et `react-leaflet`).
 2. **Lancer le frontend** : `npm run dev` ou `docker-compose up frontend`.
-3. **Explorer la carte** :
-   - Utiliser la barre de recherche et les filtres pour restreindre les infrastructures affichées.
-   - Cliquer sur un marqueur pour afficher la fiche détaillée et le slider d’images.
-   - Observer la couleur du marqueur pour connaître immédiatement le niveau de risque.
+3. **Ajouter un point** : cliquer sur « Ajouter un point » puis sur la carte. Un enregistrement « Nouvelle infrastructure » apparaît et peut être édité dans la carte latérale.
+4. **Déplacer un point** : faire glisser le marqueur → lat/lon mis à jour.
+5. **Supprimer** : bouton « Supprimer » dans la pop-up ou la carte latérale.
 
 ## 5. Hooks pour l’intégration backend
-- Le modèle `Infrastructure` possède maintenant un champ `images` (liste d’URLs) exposé par les schémas Pydantic et les routes FastAPI.
-- Exposer un endpoint (ex: `/infrastructures/{id}` PUT) pour mettre à jour coordonnées, attributs métiers et tableau `images`. Le composant Cartographie consommera ces données sans adaptation supplémentaire.
-- Les filtres/Search fonctionnent automatiquement puisque la source de vérité reste la collection d’infrastructures fournie par l’API.
+- Relier `handleAddMarker`, `handleMarkerDelete`, `handleSelectedUpdate`, `handleMarkerDrag` aux endpoints FastAPI (POST/PUT/DELETE infrastructures) pour persister les modifications.
+- Les filtres/Search fonctionneront automatiquement puisque la source de vérité restera `markers`.
 
 Cette refonte prépare l’intégration des futures fonctionnalités IA (recommandations spatiales, saisie de nouveaux chantiers) en offrant une cartographie totalement open source, extensible et editable. 
