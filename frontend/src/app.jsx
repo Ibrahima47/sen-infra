@@ -9,6 +9,7 @@ import Projets from './components/Projets';
 import Territoire from './components/Territoire';
 import SimulationImpact from './components/SimulationImpact';
 import { generateInfrastructureData } from './data/mockData';
+import { fetchDashboardData } from './services/api';
 
 /**
  * Composant principal de l'application SENInfra
@@ -39,13 +40,14 @@ const App = () => {
         // Simuler un délai de chargement (retirer en production)
         await new Promise(resolve => setTimeout(resolve, 500));
         
-        // Charger les données mockées
-        // TODO: Remplacer par des appels API réels
-        // const response = await fetch('/api/dashboard-data');
-        // const data = await response.json();
-        const mockData = generateInfrastructureData();
-        
-        setData(mockData);
+        try {
+          const apiData = await fetchDashboardData();
+          setData(apiData);
+        } catch (apiError) {
+          console.warn('API dashboard indisponible, utilisation des mocks', apiError);
+          const mockData = generateInfrastructureData();
+          setData(mockData);
+        }
         setError(null);
       } catch (err) {
         console.error('Erreur lors du chargement des données:', err);
@@ -76,9 +78,14 @@ const App = () => {
     try {
       setLoading(true);
       
-      // TODO: Appel API réel pour rafraîchir
-      const mockData = generateInfrastructureData();
-      setData(mockData);
+      try {
+        const apiData = await fetchDashboardData();
+        setData(apiData);
+      } catch (apiError) {
+        console.warn('API dashboard indisponible, fallback mocks', apiError);
+        const mockData = generateInfrastructureData();
+        setData(mockData);
+      }
       
       // Notification de succès (optionnel)
       console.log('Données rafraîchies avec succès');

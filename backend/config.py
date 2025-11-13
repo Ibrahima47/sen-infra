@@ -32,7 +32,7 @@ class Settings(BaseModel):
     API_HOST: str = "0.0.0.0"
     API_PORT: int = 8000
 
-    DATABASE_URL: str = "postgresql://postgres:go47@localhost:5432/seninfra_db"
+    DATABASE_URL: str = "postgresql://postgres:go47@localhost:5437/seninfra_db"
 
     SECRET_KEY: str = "votre-cle-secrete-changez-moi-en-production"
     ALGORITHM: str = "HS256"

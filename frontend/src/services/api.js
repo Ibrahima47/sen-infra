@@ -76,6 +76,9 @@ export const fetchRegionGraph = (region) =>
 export const fetchItinerary = (params) =>
   api.get('/graph/itineraire', { params }).then((res) => res.data);
 
+export const fetchDashboardData = () =>
+  api.get('/dashboard-data').then((res) => res.data);
+
 export default {
   client: api,
   fetchDashboardStats,
@@ -95,4 +98,5 @@ export default {
   simulerImpactProjet,
   fetchRegionGraph,
   fetchItinerary,
+  fetchDashboardData,
 };
