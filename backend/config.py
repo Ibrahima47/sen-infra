@@ -66,6 +66,7 @@ class Settings(BaseModel):
     NEO4J_URI: str = "bolt://localhost:7687"
     NEO4J_USER: str = "neo4j"
     NEO4J_PASSWORD: str = "seninfra_pass"
+    PUBLIC_BASE_URL: str = "http://localhost:8000"
 
     class Config:
         extra = "ignore"
