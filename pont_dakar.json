@@ -1,0 +1,233 @@
+[
+  {
+    "id": "way/27811356",
+    "name": "Autoroute Seydina-Limamoulaye",
+    "highway": "Autoroute",
+    "lat": 14.725369950000001,
+    "lon": -17.44038955
+  },
+  {
+    "id": "way/44633238",
+    "name": "Rocade Fann-Bel Air",
+    "highway": "Route regionale",
+    "lat": 14.69790985,
+    "lon": -17.442341
+  },
+  {
+    "id": "way/44633243",
+    "name": "Rocade Fann-Bel Air",
+    "highway": "Route regionale",
+    "lat": 14.69790705,
+    "lon": -17.4416017
+  },
+  {
+    "id": "way/96392272",
+    "name": "Route des Niayes",
+    "highway": "Route nationale",
+    "lat": 14.7438889,
+    "lon": -17.447938399999998
+  },
+  {
+    "id": "way/98917452",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.682802433333334,
+    "lon": -17.43994496666667
+  },
+  {
+    "id": "way/107904521",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.741985879999998,
+    "lon": -17.43644306
+  },
+  {
+    "id": "way/108058722",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.74810295,
+    "lon": -17.4626243
+  },
+  {
+    "id": "way/108059442",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.71502554,
+    "lon": -17.47162034
+  },
+  {
+    "id": "way/108059466",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.74123194,
+    "lon": -17.47106732
+  },
+  {
+    "id": "way/108160061",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route nationale",
+    "lat": 14.697817677777778,
+    "lon": -17.467530955555553
+  },
+  {
+    "id": "way/108160076",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route nationale",
+    "lat": 14.69896694375,
+    "lon": -17.4680187625
+  },
+  {
+    "id": "way/108176232",
+    "name": "Route de la Corniche Ouest",
+    "highway": "Route principale",
+    "lat": 14.715828236363636,
+    "lon": -17.48910268181818
+  },
+  {
+    "id": "way/108176328",
+    "name": "Route de la Corniche Ouest",
+    "highway": "Route principale",
+    "lat": 14.723578033333334,
+    "lon": -17.4946744
+  },
+  {
+    "id": "way/151309395",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.74474165,
+    "lon": -17.424418449999997
+  },
+  {
+    "id": "way/340133537",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.73965827142857,
+    "lon": -17.439113428571428
+  },
+  {
+    "id": "way/340134215",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.741449025,
+    "lon": -17.437537625
+  },
+  {
+    "id": "way/366052310",
+    "name": "Route de Rufisque",
+    "highway": "Route regionale",
+    "lat": 14.7147842,
+    "lon": -17.4337138
+  },
+  {
+    "id": "way/516892041",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route nationale",
+    "lat": 14.699877800000001,
+    "lon": -17.46859185
+  },
+  {
+    "id": "way/558109807",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.77795,
+    "lon": -17.4101074
+  },
+  {
+    "id": "way/581627203",
+    "name": "Rue Léon Frobenius (FN-14)",
+    "highway": "Route regionale",
+    "lat": 14.696795900000001,
+    "lon": -17.4716381
+  },
+  {
+    "id": "way/612253847",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route nationale",
+    "lat": 14.6986188,
+    "lon": -17.468035649999997
+  },
+  {
+    "id": "way/646991007",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.6809343,
+    "lon": -17.438668149999998
+  },
+  {
+    "id": "way/668451880",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.754002672727273,
+    "lon": -17.454348500000002
+  },
+  {
+    "id": "way/801428824",
+    "name": "Route du Front de Terre",
+    "highway": "Route regionale",
+    "lat": 14.7194828,
+    "lon": -17.433173933333332
+  },
+  {
+    "id": "way/801428877",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.7333865,
+    "lon": -17.420150933333332
+  },
+  {
+    "id": "way/961588260",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.726671966666666,
+    "lon": -17.471680433333333
+  },
+  {
+    "id": "way/962601271",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.709054975,
+    "lon": -17.470956725
+  },
+  {
+    "id": "way/962601272",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.709272566666668,
+    "lon": -17.471135800000003
+  },
+  {
+    "id": "way/1038203192",
+    "name": "Pont de Cambérène",
+    "highway": "Route principale",
+    "lat": 14.77215385,
+    "lon": -17.4262192
+  },
+  {
+    "id": "way/1053163263",
+    "name": "Avenue Seydina Limamoulaye",
+    "highway": "Route principale",
+    "lat": 14.755516799999999,
+    "lon": -17.47564692857143
+  },
+  {
+    "id": "way/1154753035",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.745213060000001,
+    "lon": -17.42443756
+  },
+  {
+    "id": "way/1239668440",
+    "name": "Voie BRT",
+    "highway": "busway",
+    "lat": 14.756711966666666,
+    "lon": -17.428798816666667
+  },
+  {
+    "id": "way/1263451470",
+    "name": "Route des Niayes",
+    "highway": "Route regionale",
+    "lat": 14.728583,
+    "lon": -17.4571343
+  }
+]
