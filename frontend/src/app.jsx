@@ -150,7 +150,7 @@ const App = () => {
         {/* Affichage conditionnel des modules selon l'onglet actif */}
         <div className="animate-fade-in">
           {activeTab === 'dashboard' && <Dashboard data={data} onRefresh={handleRefresh} />}
-          {activeTab === 'carte' && <Cartographie data={data} onRefresh={handleRefresh} />}
+          {activeTab === 'carte' && <Cartographie data={data} />}
           {activeTab === 'predictif' && <Predictif data={data} onRefresh={handleRefresh} />}
           {activeTab === 'projets' && <Projets data={data} onRefresh={handleRefresh} />}
           {activeTab === 'territoire' && <Territoire data={data} onRefresh={handleRefresh} />}

@@ -12,10 +12,17 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Iterable
 
-from config import setup_logging, validate_config
-from database import SessionLocal
-from models import ImpactTerritorial, Infrastructure, Projet
-from services.neo4j_client import get_neo4j_driver
+from pathlib import Path
+import sys
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+if str(BASE_DIR) not in sys.path:
+    sys.path.append(str(BASE_DIR))
+
+from config import setup_logging, validate_config  # noqa: E402
+from database import SessionLocal  # noqa: E402
+from models import ImpactTerritorial, Infrastructure, Projet  # noqa: E402
+from services.neo4j_client import get_neo4j_driver  # noqa: E402
 
 logger = setup_logging()
 

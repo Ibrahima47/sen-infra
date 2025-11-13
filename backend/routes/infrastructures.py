@@ -9,6 +9,7 @@ from database import get_db
 from models import Infrastructure
 from schemas import InfrastructureSchema, InfrastructureCreateSchema
 from config import APIMessages
+from services.neo4j_sync import upsert_infrastructure, delete_infrastructure as neo4j_delete_infra
 
 router = APIRouter()
 
@@ -58,6 +59,7 @@ def create_infrastructure(infra: InfrastructureCreateSchema, db: Session = Depen
     db.add(db_infra)
     db.commit()
     db.refresh(db_infra)
+    upsert_infrastructure(db_infra)
     return db_infra
 
 
@@ -79,6 +81,7 @@ def update_infrastructure(
     
     db.commit()
     db.refresh(db_infra)
+    upsert_infrastructure(db_infra)
     return db_infra
 
 
@@ -93,4 +96,5 @@ def delete_infrastructure(infra_id: int, db: Session = Depends(get_db)):
     
     db.delete(db_infra)
     db.commit()
+    neo4j_delete_infra(infra_id)
     return None

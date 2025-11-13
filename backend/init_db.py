@@ -8,6 +8,8 @@ Script d'initialisation/seeding de la base SENInfra.
 from __future__ import annotations
 
 from datetime import date, timedelta
+import json
+from pathlib import Path
 
 from sqlalchemy.orm import Session
 
@@ -17,84 +19,27 @@ from models import ImpactTerritorial, Infrastructure, Projet, TendanceDegradatio
 logger = setup_logging()
 
 
+def load_infrastructure_seed():
+    data_path = Path(__file__).resolve().parent / "data" / "infrastructures_seed.json"
+    if not data_path.exists():
+        raise RuntimeError("Le fichier infrastructures_seed.json est introuvable. Lancer scripts/generate_infrastructures.py")
+    raw = json.loads(data_path.read_text())
+    for item in raw:
+        item["last_inspection"] = date.fromisoformat(item["last_inspection"])
+    return raw
+
+
 def seed_infrastructures(db: Session) -> None:
     if db.query(Infrastructure).count() > 0:
         logger.info("Infrastructures déjà présentes, skip seeding.")
         return
 
-    infrastructures_data = [
-        {
-            "name": "Route Nationale 1",
-            "type": "Route",
-            "etat": "Bon",
-            "risque": 35.0,
-            "priorite": "Moyenne",
-            "longueur": 125.0,
-            "latitude": 14.7167,
-            "longitude": -17.4677,
-            "last_inspection": date.today() - timedelta(days=30),
-            "region": "Dakar",
-            "cout_maintenance": 0.045,
-        },
-        {
-            "name": "Pont de la VDN",
-            "type": "Pont",
-            "etat": "Critique",
-            "risque": 78.0,
-            "priorite": "Haute",
-            "longueur": 2.5,
-            "latitude": 14.7419,
-            "longitude": -17.4764,
-            "last_inspection": date.today() - timedelta(days=90),
-            "region": "Dakar",
-            "cout_maintenance": 1.2,
-        },
-        {
-            "name": "Autoroute Ila Touba",
-            "type": "Autoroute",
-            "etat": "Moyen",
-            "risque": 52.0,
-            "priorite": "Moyenne",
-            "longueur": 113.0,
-            "latitude": 14.7886,
-            "longitude": -16.926,
-            "last_inspection": date.today() - timedelta(days=60),
-            "region": "Thiès",
-            "cout_maintenance": 0.32,
-        },
-        {
-            "name": "Pont de Foundiougne",
-            "type": "Pont",
-            "etat": "Critique",
-            "risque": 82.0,
-            "priorite": "Haute",
-            "longueur": 1.2,
-            "latitude": 14.1333,
-            "longitude": -16.4667,
-            "last_inspection": date.today() - timedelta(days=110),
-            "region": "Fatick",
-            "cout_maintenance": 0.85,
-        },
-        {
-            "name": "Route Ziguinchor-Kolda",
-            "type": "Route",
-            "etat": "Bon",
-            "risque": 28.0,
-            "priorite": "Basse",
-            "longueur": 156.0,
-            "latitude": 12.5578,
-            "longitude": -16.2709,
-            "last_inspection": date.today() - timedelta(days=20),
-            "region": "Ziguinchor",
-            "cout_maintenance": 0.156,
-        },
-    ]
-
-    for payload in infrastructures_data:
+    payloads = load_infrastructure_seed()
+    for payload in payloads:
         db.add(Infrastructure(**payload))
 
     db.commit()
-    logger.info("5 infrastructures de démonstration ont été créées.")
+    logger.info("%s infrastructures de démonstration ont été créées.", len(payloads))
 
 
 def seed_projets(db: Session) -> None:

@@ -60,19 +60,21 @@ def compute_itinerary(
     """
     Calcule un chemin (le plus court) entre deux infrastructures via les relations CONNECTS_TO.
     """
+    query = f"""
+        MATCH (start:Infrastructure {{id:$source_id}}), (end:Infrastructure {{id:$target_id}})
+        CALL {{
+            WITH start, end
+            MATCH path = shortestPath((start)-[:CONNECTS_TO*..{max_depth}]->(end))
+            RETURN path
+        }}
+        RETURN path
+    """
+
     driver = get_neo4j_driver()
     with driver.session() as session:
         record = session.run(
-            """
-            MATCH (start:Infrastructure {id:$source_id}), (end:Infrastructure {id:$target_id})
-            CALL {
-                WITH start, end
-                MATCH path = shortestPath((start)-[:CONNECTS_TO*..$max_depth]->(end))
-                RETURN path
-            }
-            RETURN path
-            """,
-            {"source_id": source_id, "target_id": target_id, "max_depth": max_depth},
+            query,
+            {"source_id": source_id, "target_id": target_id},
         ).single()
 
     if not record or record["path"] is None:
