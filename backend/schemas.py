@@ -3,7 +3,7 @@ Schémas Pydantic pour la validation des données
 """
 
 from pydantic import BaseModel, Field, validator
-from typing import Optional
+from typing import Optional, List
 from datetime import date
 
 
@@ -20,6 +20,7 @@ class InfrastructureBase(BaseModel):
     last_inspection: date
     region: str
     cout_maintenance: float = Field(..., ge=0, description="Coût de maintenance en milliards FCFA")
+    images: Optional[List[str]] = Field(default=None, description="URLs d'images associées")
 
 
 class InfrastructureCreateSchema(InfrastructureBase):
