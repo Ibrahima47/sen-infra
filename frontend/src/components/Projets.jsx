@@ -1,13 +1,36 @@
-import React, { useMemo } from 'react';
-import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { getStatutBadgeClass } from '../utils/helpers';
-
-const STATUT_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+import React, { useMemo } from "react";
+import {
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import { getStatutBadgeClass } from "../utils/helpers";
+import { COLORS } from "../data/mockData";
+import {
+  Briefcase,
+  TrendingUp,
+  Clock,
+  DollarSign,
+  Calendar,
+  Activity,
+  Award,
+  ArrowUpRight,
+  CheckCircle2,
+} from "lucide-react";
 
 const Projets = ({ data }) => {
+  // Calcul dynamique du statutData avec useMemo (de dev)
   const statutData = useMemo(() => {
     const counts = data.projets.reduce((acc, projet) => {
-      const key = projet.statut || 'Non renseigné';
+      const key = projet.statut || "Non renseigné";
       acc[key] = (acc[key] || 0) + 1;
       return acc;
     }, {});
@@ -353,28 +376,96 @@ const Projets = ({ data }) => {
           </div>
         </div>
 
-        <div className="card bg-white shadow-lg">
-          <div className="card-body">
-            <h3 className="card-title text-slate-800 mb-4">Statut des chantiers</h3>
-            <ResponsiveContainer width="100%" height={250}>
-              <PieChart>
-                <Pie
-                  data={statutData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                  outerRadius={80}
-                  fill="#8884d8"
-                  dataKey="value"
-                >
-                  {statutData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={STATUT_COLORS[index % STATUT_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+        {/* Statut des chantiers */}
+        <div className="group relative">
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
+
+          <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
+            <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-purple-50 to-pink-50">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl shadow-lg">
+                    <Activity
+                      className="w-5 h-5 text-white"
+                      strokeWidth={2.5}
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-800">
+                      Statut des chantiers
+                    </h3>
+                    <p className="text-sm text-slate-600 mt-0.5">
+                      Répartition par état d'avancement
+                    </p>
+                  </div>
+                </div>
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center shadow-lg">
+                  <Award className="w-5 h-5 text-white" strokeWidth={2.5} />
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
+              <ResponsiveContainer width="100%" height={280}>
+                <PieChart>
+                  <Pie
+                    data={statutData}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    label={({ name, percent }) =>
+                      `${name} ${(percent * 100).toFixed(0)}%`
+                    }
+                    outerRadius={90}
+                    fill="#8884d8"
+                    dataKey="value"
+                    strokeWidth={3}
+                    stroke="#fff"
+                  >
+                    {statutData.map((entry, index) => (
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={COLORS[index % COLORS.length]}
+                      />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #e2e8f0",
+                      borderRadius: "12px",
+                      boxShadow: "0 10px 25px -5px rgb(0 0 0 / 0.1)",
+                      padding: "12px 16px",
+                    }}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+
+              {/* Légende personnalisée */}
+              <div className="mt-6 space-y-3">
+                {statutData.map((item, index) => (
+                  <div
+                    key={index}
+                    className="group/legend flex items-center justify-between p-3 bg-gradient-to-r from-slate-50 to-white rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-lg transition-all"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-4 h-4 rounded-full shadow-lg"
+                        style={{
+                          backgroundColor: COLORS[index % COLORS.length],
+                        }}
+                      ></div>
+                      <span className="text-sm font-bold text-slate-700">
+                        {item.name}
+                      </span>
+                    </div>
+                    <span className="text-sm font-black text-slate-800 px-3 py-1 bg-slate-100 rounded-lg">
+                      {item.value} projet(s)
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import {
   LineChart,
   Line,
@@ -19,15 +19,18 @@ import {
   Brain,
   Zap,
 } from "lucide-react";
-import { mockRecommendations } from "../data/mockData";
 
 const Predictif = ({ data }) => {
+  // Logique dynamique de dev avec useMemo
   const recommendations = useMemo(() => {
     if (!data?.routes?.length) {
       return [];
     }
 
-    const formatter = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const formatter = new Intl.NumberFormat("fr-FR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
 
     return [...data.routes]
       .sort((a, b) => (b.risque || 0) - (a.risque || 0))
@@ -35,12 +38,18 @@ const Predictif = ({ data }) => {
       .map((route) => ({
         id: route.id,
         titre: route.name,
-        action: `Priorité ${route.priorite} · Région ${route.region || 'N/A'}`,
-        impact: route.risque >= 80 ? 'Critique' : route.risque >= 60 ? 'Haute' : 'Modérée',
+        action: `Priorité ${route.priorite} · Région ${route.region || "N/A"}`,
+        impact:
+          route.risque >= 80
+            ? "Critique"
+            : route.risque >= 60
+              ? "Haute"
+              : "Modérée",
         cout: route.coutMaintenance
           ? `${formatter.format(route.coutMaintenance)} Mds FCFA`
-          : 'Coût à estimer',
-        delai: route.etat === 'Critique' ? 'Intervention immédiate' : '≤ 3 mois',
+          : "Coût à estimer",
+        delai:
+          route.etat === "Critique" ? "Intervention immédiate" : "≤ 3 mois",
       }));
   }, [data.routes]);
 
@@ -337,42 +346,135 @@ const Predictif = ({ data }) => {
         </div>
       </div>
 
-      <div className="card bg-white shadow-lg">
-        <div className="card-body">
-          <h3 className="card-title text-slate-800 mb-4">Recommandations IA</h3>
-          {recommendations.length === 0 ? (
-            <p className="text-sm text-slate-500">Pas d'infrastructures critiques détectées pour le moment.</p>
-          ) : (
-            <div className="space-y-4">
-              {recommendations.map((rec) => (
-                <div key={rec.id} className="border border-slate-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h4 className="font-semibold text-slate-800">{rec.titre}</h4>
-                      <p className="text-sm text-slate-600 mt-1">{rec.action}</p>
-                    </div>
-                    <span className={`badge ${
-                      rec.impact === 'Critique' ? 'badge-error' :
-                      rec.impact === 'Haute' ? 'badge-warning' :
-                      'badge-info'
-                    }`}>
-                      {rec.impact}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-6 mt-3 text-sm">
-                    <div>
-                      <span className="text-slate-500">Coût:</span>
-                      <span className="ml-2 font-semibold text-slate-700">{rec.cout}</span>
-                    </div>
-                    <div>
-                      <span className="text-slate-500">Délai:</span>
-                      <span className="ml-2 font-semibold text-slate-700">{rec.delai}</span>
-                    </div>
+      {/* AI Recommendations Section */}
+      <div className="group relative">
+        <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
+
+        <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
+          <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-blue-50 to-cyan-50">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-blue-500 rounded-xl blur-md opacity-50"></div>
+                  <div className="relative p-2.5 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl shadow-lg">
+                    <Sparkles
+                      className="w-5 h-5 text-white"
+                      strokeWidth={2.5}
+                    />
                   </div>
                 </div>
-              ))}
+                <div>
+                  <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    Recommandations IA
+                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-black animate-pulse">
+                      NOUVEAU
+                    </span>
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-0.5">
+                    <span className="font-bold text-blue-600">
+                      {recommendations.length}
+                    </span>{" "}
+                    actions prioritaires identifiées
+                  </p>
+                </div>
+              </div>
+              <button className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl transition-all">
+                <span>Voir tout</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
             </div>
-          )}
+          </div>
+
+          <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
+            {recommendations.length === 0 ? (
+              <p className="text-sm text-slate-500 text-center py-8">
+                Pas d'infrastructures critiques détectées pour le moment.
+              </p>
+            ) : (
+              <div className="space-y-4">
+                {recommendations.map((rec, idx) => (
+                  <div
+                    key={rec.id}
+                    className="group/rec relative overflow-hidden"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-xl opacity-0 group-hover/rec:opacity-100 transition-opacity"></div>
+
+                    <div className="relative bg-gradient-to-br from-slate-50 to-white border-2 border-slate-200 rounded-xl p-6 hover:border-blue-300 hover:shadow-xl transition-all duration-300">
+                      <div className="flex justify-between items-start mb-4">
+                        <div className="flex-1 flex items-start gap-4">
+                          <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-lg flex items-center justify-center shadow-lg group-hover/rec:scale-110 transition-transform">
+                            <Brain
+                              className="w-5 h-5 text-white"
+                              strokeWidth={2.5}
+                            />
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-bold text-slate-800 text-base mb-2">
+                              {rec.titre}
+                            </h4>
+                            <p className="text-sm text-slate-600 leading-relaxed">
+                              {rec.action}
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          className={`ml-4 flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-black whitespace-nowrap shadow-sm ${
+                            rec.impact === "Critique"
+                              ? "bg-gradient-to-r from-red-100 to-pink-100 text-red-700 border-2 border-red-200"
+                              : rec.impact === "Haute"
+                                ? "bg-gradient-to-r from-amber-100 to-orange-100 text-amber-700 border-2 border-amber-200"
+                                : "bg-gradient-to-r from-blue-100 to-cyan-100 text-blue-700 border-2 border-blue-200"
+                          }`}
+                        >
+                          {rec.impact}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-6 pt-4 border-t-2 border-slate-100">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
+                            <DollarSign
+                              className="w-4 h-4 text-emerald-600"
+                              strokeWidth={2.5}
+                            />
+                          </div>
+                          <div>
+                            <span className="text-xs text-slate-500 font-semibold">
+                              Coût
+                            </span>
+                            <p className="text-sm font-bold text-slate-800">
+                              {rec.cout}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <Clock
+                              className="w-4 h-4 text-blue-600"
+                              strokeWidth={2.5}
+                            />
+                          </div>
+                          <div>
+                            <span className="text-xs text-slate-500 font-semibold">
+                              Délai
+                            </span>
+                            <p className="text-sm font-bold text-slate-800">
+                              {rec.delai}
+                            </p>
+                          </div>
+                        </div>
+
+                        <button className="ml-auto px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-600 rounded-xl hover:from-blue-600 hover:to-cyan-700 shadow-lg hover:shadow-blue-500/50 transition-all opacity-0 group-hover/rec:opacity-100">
+                          Planifier
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
