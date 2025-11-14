@@ -30,27 +30,55 @@ const inferRegion = (lat, lon) => {
   return match ? match.name : 'Non renseignée';
 };
 
-const normalizeData = (data) =>
-  data.map((point, idx) => ({
-    id: point.id || `infra-${idx}`,
-    name: point.name || `Infrastructure ${idx + 1}`,
-    type: highwayToType(point.highway || ''),
-    region: inferRegion(point.lat, point.lon),
-    latitude: point.lat,
-    longitude: point.lon,
-  }));
+const normalizeFallback = (data) =>
+  data.map((point, idx) => {
+    const risk = point.risk ?? Math.min(95, 20 + (idx * 7) % 80);
+    let etat = 'Bon';
+    let priorite = 'Basse';
+    if (risk >= 70) {
+      etat = 'Critique';
+      priorite = 'Haute';
+    } else if (risk >= 40) {
+      etat = 'Moyen';
+      priorite = 'Moyenne';
+    }
+
+    return {
+      id: point.id || `fallback-${idx}`,
+      name: point.name || `Infrastructure ${idx + 1}`,
+      type: highwayToType(point.highway || ''),
+      region: inferRegion(point.lat, point.lon),
+      latitude: point.lat,
+      longitude: point.lon,
+      risque: risk,
+      etat,
+      priorite,
+      coutMaintenance: null,
+      lastInspection: null,
+      images: [],
+    };
+  });
+
+const formatDate = (value) => {
+  if (!value) return 'Non renseignée';
+  try {
+    return new Intl.DateTimeFormat('fr-FR').format(new Date(value));
+  } catch {
+    return value;
+  }
+};
 
 const Cartographie = () => {
-  const initialFallback = useMemo(() => normalizeData(pontsData), []);
+  const fallbackData = useMemo(() => normalizeFallback(pontsData), []);
   const [markers, setMarkers] = useState([]);
   const [selectedMarker, setSelectedMarker] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('Tous');
   const [regionFilter, setRegionFilter] = useState('Toutes');
-  const [addMode, setAddMode] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [usingFallback, setUsingFallback] = useState(false);
+  const [imageIndex, setImageIndex] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
@@ -61,7 +89,11 @@ const Cartographie = () => {
         if (!isMounted) return;
 
         const normalized = infrastructures
-          .filter((infra) => typeof infra.latitude === 'number' && typeof infra.longitude === 'number')
+          .filter(
+            (infra) =>
+              typeof infra.latitude === 'number' &&
+              typeof infra.longitude === 'number'
+          )
           .map((infra) => ({
             id: infra.id,
             name: infra.name,
@@ -69,10 +101,16 @@ const Cartographie = () => {
             region: infra.region || 'Non renseignée',
             latitude: infra.latitude,
             longitude: infra.longitude,
+            risque: infra.risque ?? 0,
+            etat: infra.etat,
+            priorite: infra.priorite,
+            coutMaintenance: infra.cout_maintenance ?? null,
+            lastInspection: infra.last_inspection,
+            images: infra.images || [],
           }));
 
         if (normalized.length === 0) {
-          setMarkers(initialFallback);
+          setMarkers(fallbackData);
           setUsingFallback(true);
           setError('Aucune donnée géolocalisée côté API, utilisation du jeu de démonstration.');
         } else {
@@ -82,7 +120,7 @@ const Cartographie = () => {
         }
       } catch (err) {
         if (!isMounted) return;
-        setMarkers(initialFallback);
+        setMarkers(fallbackData);
         setUsingFallback(true);
         setError(err.message || 'Impossible de récupérer les infrastructures.');
       } finally {
@@ -96,7 +134,7 @@ const Cartographie = () => {
     return () => {
       isMounted = false;
     };
-  }, [initialFallback]);
+  }, [fallbackData]);
 
   const filteredMarkers = useMemo(() => {
     return markers.filter((marker) => {
@@ -107,66 +145,49 @@ const Cartographie = () => {
     });
   }, [markers, searchTerm, typeFilter, regionFilter]);
 
+  useEffect(() => {
+    if (selectedMarker && !filteredMarkers.some((m) => m.id === selectedMarker.id)) {
+      setSelectedMarker(null);
+    }
+  }, [filteredMarkers, selectedMarker]);
+
+  useEffect(() => {
+    setImageIndex(0);
+  }, [selectedMarker?.id]);
+
   const stats = useMemo(() => {
     const types = markers.reduce((acc, marker) => {
       acc[marker.type] = (acc[marker.type] || 0) + 1;
       return acc;
     }, {});
+
+    const risqueTotal = markers.reduce((sum, marker) => sum + (marker.risque || 0), 0);
+
     return {
       total: markers.length,
       types,
-      regions: markers.reduce((acc, marker) => {
-        acc[marker.region] = (acc[marker.region] || 0) + 1;
-        return acc;
-      }, {}),
+      critiques: markers.filter((marker) => (marker.risque || 0) >= 70).length,
+      risqueMoyen: markers.length ? Math.round((risqueTotal / markers.length) * 10) / 10 : 0,
     };
   }, [markers]);
 
-  const handleMarkerDrag = (id, latlng) => {
-    setMarkers((prev) =>
-      prev.map((marker) =>
-        marker.id === id
-          ? { ...marker, latitude: latlng.lat, longitude: latlng.lng, region: inferRegion(latlng.lat, latlng.lng) }
-          : marker
-      )
-    );
-  };
-
-  const handleMarkerDelete = (id) => {
-    setMarkers((prev) => prev.filter((marker) => marker.id !== id));
-    if (selectedMarker?.id === id) {
-      setSelectedMarker(null);
-    }
-  };
-
-  const handleAddMarker = (latlng) => {
-    const newMarker = {
-      id: `new-${Date.now()}`,
-      name: 'Nouvelle infrastructure',
-      type: 'À qualifier',
-      region: inferRegion(latlng.lat, latlng.lng),
-      latitude: latlng.lat,
-      longitude: latlng.lng,
-    };
-    setMarkers((prev) => [...prev, newMarker]);
-    setSelectedMarker(newMarker);
-    setAddMode(false);
-  };
-
-  const handleSelectedUpdate = (field, value) => {
-    if (!selectedMarker) return;
-    setMarkers((prev) =>
-      prev.map((marker) =>
-        marker.id === selectedMarker.id
-          ? { ...marker, [field]: value }
-          : marker
-      )
-    );
-    setSelectedMarker((prev) => ({ ...prev, [field]: value }));
-  };
-
   const regionsOptions = ['Toutes', ...new Set(markers.map((marker) => marker.region))];
   const typeOptions = ['Tous', ...new Set(markers.map((marker) => marker.type))];
+
+  const handleMarkerSelect = (marker) => {
+    setSelectedMarker(marker);
+  };
+
+  const handleImageNav = (direction) => {
+    if (!selectedMarker?.images || selectedMarker.images.length <= 1) return;
+    setImageIndex((prev) => {
+      const total = selectedMarker.images.length;
+      if (direction === 'prev') {
+        return prev === 0 ? total - 1 : prev - 1;
+      }
+      return prev === total - 1 ? 0 : prev + 1;
+    });
+  };
 
   return (
     <div className="space-y-6">
@@ -203,12 +224,6 @@ const Cartographie = () => {
                 <option key={option}>{option}</option>
               ))}
             </select>
-            <button
-              className={`btn ${addMode ? 'btn-warning' : 'btn-primary'}`}
-              onClick={() => setAddMode((prev) => !prev)}
-            >
-              {addMode ? 'Cliquez sur la carte pour placer' : 'Ajouter un point'}
-            </button>
           </div>
         </div>
       </div>
@@ -226,67 +241,124 @@ const Cartographie = () => {
             <GeoMap
               markers={filteredMarkers}
               selectedMarkerId={selectedMarker?.id}
-              onMarkerSelect={setSelectedMarker}
-              onMarkerDrag={handleMarkerDrag}
-              onMarkerDelete={handleMarkerDelete}
-              onAddMarker={handleAddMarker}
-              enableAddMode={addMode}
+              onMarkerSelect={handleMarkerSelect}
             />
           )}
         </div>
         <div className="card bg-white shadow-xl h-full">
           <div className="card-body space-y-4">
-            <h3 className="card-title text-slate-800">Synthèse</h3>
-            <div className="stats stats-vertical shadow">
-              <div className="stat">
-                <div className="stat-title">Total infrastructures</div>
-                <div className="stat-value text-primary">{stats.total}</div>
-              </div>
-              <div className="stat">
-                <div className="stat-title">Types recensés</div>
-                <div className="stat-value text-secondary">{Object.keys(stats.types).length}</div>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-slate-700 mb-2">Répartition par type</h4>
-              <div className="space-y-2 max-h-40 overflow-auto pr-2">
-                {Object.entries(stats.types).map(([type, count]) => (
-                  <div key={type} className="flex justify-between text-sm">
-                    <span>{type}</span>
-                    <span className="font-semibold">{count}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <h3 className="card-title text-slate-800 flex items-center justify-between">
+              {selectedMarker ? selectedMarker.name : 'Statistiques globales'}
+              {selectedMarker && (
+                <span className="badge badge-outline">Risque {selectedMarker.risque ?? 'N/A'}%</span>
+              )}
+            </h3>
 
             {selectedMarker ? (
-              <div className="space-y-3">
-                <h4 className="font-semibold text-slate-700">Infrastructure sélectionnée</h4>
-                <input
-                  className="input input-bordered w-full"
-                  value={selectedMarker.name}
-                  onChange={(e) => handleSelectedUpdate('name', e.target.value)}
-                />
-                <input
-                  className="input input-bordered w-full"
-                  value={selectedMarker.type}
-                  onChange={(e) => handleSelectedUpdate('type', e.target.value)}
-                />
-                <input
-                  className="input input-bordered w-full"
-                  value={selectedMarker.region}
-                  onChange={(e) => handleSelectedUpdate('region', e.target.value)}
-                />
-                <div className="text-sm text-slate-500">
-                  Lat/Lon : {selectedMarker.latitude.toFixed(4)}, {selectedMarker.longitude.toFixed(4)}
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-3 text-sm text-slate-600">
+                  <div>
+                    <span className="text-xs uppercase tracking-wide text-slate-400">Type</span>
+                    <p className="font-semibold text-slate-800">{selectedMarker.type}</p>
+                  </div>
+                  <div>
+                    <span className="text-xs uppercase tracking-wide text-slate-400">Région</span>
+                    <p className="font-semibold text-slate-800">{selectedMarker.region}</p>
+                  </div>
+                  <div>
+                    <span className="text-xs uppercase tracking-wide text-slate-400">État</span>
+                    <p className="font-semibold text-slate-800">{selectedMarker.etat || 'N/A'}</p>
+                  </div>
+                  <div>
+                    <span className="text-xs uppercase tracking-wide text-slate-400">Priorité</span>
+                    <p className="font-semibold text-slate-800">{selectedMarker.priorite || 'N/A'}</p>
+                  </div>
                 </div>
-                <button className="btn btn-error btn-outline w-full" onClick={() => handleMarkerDelete(selectedMarker.id)}>
-                  Supprimer cette infrastructure
-                </button>
+
+                <div className="grid grid-cols-2 gap-3 text-sm text-slate-600">
+                  <div>
+                    <span className="text-xs uppercase tracking-wide text-slate-400">Inspection</span>
+                    <p className="font-semibold text-slate-800">{formatDate(selectedMarker.lastInspection)}</p>
+                  </div>
+                  <div>
+                    <span className="text-xs uppercase tracking-wide text-slate-400">Coût maintenance</span>
+                    <p className="font-semibold text-slate-800">
+                      {selectedMarker.coutMaintenance ? `${selectedMarker.coutMaintenance} Mds` : 'N/A'}
+                    </p>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-slate-700 mb-2">Galerie</h4>
+                  {selectedMarker.images && selectedMarker.images.length > 0 ? (
+                    <div className="relative">
+                      <img
+                        src={selectedMarker.images[imageIndex]}
+                        alt={`Infrastructure ${selectedMarker.name}`}
+                        className="rounded-lg object-cover w-full h-48 border border-slate-200"
+                      />
+                      {selectedMarker.images.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            className="btn btn-circle btn-sm absolute left-2 top-1/2 -translate-y-1/2"
+                            onClick={() => handleImageNav('prev')}
+                          >
+                            ❮
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-circle btn-sm absolute right-2 top-1/2 -translate-y-1/2"
+                            onClick={() => handleImageNav('next')}
+                          >
+                            ❯
+                          </button>
+                        </>
+                      )}
+                      <div className="flex justify-center gap-1 mt-2">
+                        {selectedMarker.images.map((_, idx) => (
+                          <span
+                            key={idx}
+                            className={`w-2 h-2 rounded-full ${idx === imageIndex ? 'bg-primary' : 'bg-slate-300'}`}
+                          ></span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="p-4 bg-slate-50 rounded-lg text-sm text-slate-500 border">
+                      Aucune image disponible pour cette infrastructure.
+                    </div>
+                  )}
+                </div>
               </div>
             ) : (
-              <p className="text-sm text-slate-500">Sélectionnez un marqueur pour afficher les détails.</p>
+              <div className="space-y-4">
+                <div className="stats stats-vertical shadow">
+                  <div className="stat">
+                    <div className="stat-title">Total infrastructures</div>
+                    <div className="stat-value text-primary">{stats.total}</div>
+                  </div>
+                  <div className="stat">
+                    <div className="stat-title">Infrastructures critiques</div>
+                    <div className="stat-value text-red-500">{stats.critiques}</div>
+                  </div>
+                  <div className="stat">
+                    <div className="stat-title">Risque moyen</div>
+                    <div className="stat-value text-amber-500">{stats.risqueMoyen}%</div>
+                  </div>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-slate-700 mb-2">Répartition par type</h4>
+                  <div className="space-y-2 max-h-48 overflow-auto pr-2">
+                    {Object.entries(stats.types).map(([type, count]) => (
+                      <div key={type} className="flex justify-between text-sm">
+                        <span>{type}</span>
+                        <span className="font-semibold">{count}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             )}
           </div>
         </div>

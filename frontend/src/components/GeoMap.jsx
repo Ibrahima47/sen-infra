@@ -1,43 +1,45 @@
 import React from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 import L from 'leaflet';
 
-import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
-import markerIcon from 'leaflet/dist/images/marker-icon.png';
-import markerShadow from 'leaflet/dist/images/marker-shadow.png';
-
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: markerIcon2x,
-  iconUrl: markerIcon,
-  shadowUrl: markerShadow,
-});
-
-const SelectedIcon = new L.Icon({
-  iconUrl: markerIcon2x,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41],
-});
-
-const MapClickHandler = ({ enableAddMode, onAdd }) => {
-  useMapEvents({
-    click: (event) => {
-      if (!enableAddMode) return;
-      onAdd(event.latlng);
-    },
-  });
-  return null;
+const interpolateColor = (start, end, factor) => {
+  const result = start.map((startVal, index) =>
+    Math.round(startVal + factor * (end[index] - startVal))
+  );
+  return `rgb(${result[0]}, ${result[1]}, ${result[2]})`;
 };
+
+const getRiskColor = (risk = 0) => {
+  const safe = [16, 185, 129]; // #10b981
+  const danger = [239, 68, 68]; // #ef4444
+  const factor = Math.min(Math.max(risk, 0), 100) / 100;
+  return interpolateColor(safe, danger, factor);
+};
+
+const createRiskIcon = (risk = 0, isSelected = false) =>
+  L.divIcon({
+    className: 'risk-marker',
+    html: `
+      <div
+        style="
+          width: 18px;
+          height: 18px;
+          border-radius: 9999px;
+          background: ${getRiskColor(risk)};
+          border: ${isSelected ? '3px solid #2563eb' : '2px solid #ffffff'};
+          box-shadow: 0 4px 6px rgba(0,0,0,0.25);
+        "
+      ></div>
+    `,
+    iconSize: [18, 18],
+    iconAnchor: [9, 18],
+    popupAnchor: [0, -18],
+  });
 
 const GeoMap = ({
   markers,
   selectedMarkerId,
   onMarkerSelect,
-  onMarkerDrag,
-  onMarkerDelete,
-  onAddMarker,
-  enableAddMode,
 }) => {
   const center = [14.6937, -17.44406];
 
@@ -47,34 +49,16 @@ const GeoMap = ({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <MapClickHandler enableAddMode={enableAddMode} onAdd={onAddMarker} />
       {markers.map((marker) => {
-        const markerProps = marker.id === selectedMarkerId ? { icon: SelectedIcon } : {};
         return (
           <Marker
             key={marker.id}
             position={[marker.latitude, marker.longitude]}
-            draggable
-            {...markerProps}
+            icon={createRiskIcon(marker.risque, marker.id === selectedMarkerId)}
             eventHandlers={{
-              dragend: (event) => onMarkerDrag(marker.id, event.target.getLatLng()),
               click: () => onMarkerSelect(marker),
             }}
           >
-          <Popup>
-            <div className="space-y-2 text-sm">
-              <p className="font-semibold text-slate-800">{marker.name}</p>
-              <p className="text-slate-500">Type : {marker.type}</p>
-              <p className="text-slate-500">Région : {marker.region}</p>
-              <p className="text-slate-500">Lat/Lon : {marker.latitude.toFixed(4)}, {marker.longitude.toFixed(4)}</p>
-              <button
-                className="btn btn-error btn-xs w-full"
-                onClick={() => onMarkerDelete(marker.id)}
-              >
-                Supprimer
-              </button>
-            </div>
-          </Popup>
           </Marker>
         );
       })}
