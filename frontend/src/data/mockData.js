@@ -285,8 +285,8 @@ export const mockRecommendations = [
   },
 ];
 
-<<<<<<< HEAD
+// <<<<<<< HEAD
 export const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
-=======
-export const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
->>>>>>> 5748129 (cartographie données simulées)
+// =======
+// export const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+// >>>>>>> 5748129 (cartographie données simulées)

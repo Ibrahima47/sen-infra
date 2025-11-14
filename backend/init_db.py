@@ -18,7 +18,7 @@ logger = setup_logging()
 
 
 def seed_infrastructures(db: Session) -> None:
-    if not (db.query(Infrastructure).count() > 0):
+    if db.query(Infrastructure).count() > 0:
         logger.info("Infrastructures déjà présentes, skip seeding.")
         return
 

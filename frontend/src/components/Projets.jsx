@@ -1,14 +1,18 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { getStatutBadgeClass } from '../utils/helpers';
-import { COLORS } from '../data/mockData';
+
+const STATUT_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
 
 const Projets = ({ data }) => {
-  const statutData = [
-    { name: 'En avance', value: 1 },
-    { name: 'En cours', value: 2 },
-    { name: 'En retard', value: 1 },
-  ];
+  const statutData = useMemo(() => {
+    const counts = data.projets.reduce((acc, projet) => {
+      const key = projet.statut || 'Non renseigné';
+      acc[key] = (acc[key] || 0) + 1;
+      return acc;
+    }, {});
+    return Object.entries(counts).map(([name, value]) => ({ name, value }));
+  }, [data.projets]);
 
   return (
     <div className="space-y-6">
@@ -92,7 +96,7 @@ const Projets = ({ data }) => {
                   dataKey="value"
                 >
                   {statutData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    <Cell key={`cell-${index}`} fill={STATUT_COLORS[index % STATUT_COLORS.length]} />
                   ))}
                 </Pie>
                 <Tooltip />

@@ -1,8 +1,29 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { mockRecommendations } from '../data/mockData';
 
 const Predictif = ({ data }) => {
+  const recommendations = useMemo(() => {
+    if (!data?.routes?.length) {
+      return [];
+    }
+
+    const formatter = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    return [...data.routes]
+      .sort((a, b) => (b.risque || 0) - (a.risque || 0))
+      .slice(0, 4)
+      .map((route) => ({
+        id: route.id,
+        titre: route.name,
+        action: `Priorité ${route.priorite} · Région ${route.region || 'N/A'}`,
+        impact: route.risque >= 80 ? 'Critique' : route.risque >= 60 ? 'Haute' : 'Modérée',
+        cout: route.coutMaintenance
+          ? `${formatter.format(route.coutMaintenance)} Mds FCFA`
+          : 'Coût à estimer',
+        delai: route.etat === 'Critique' ? 'Intervention immédiate' : '≤ 3 mois',
+      }));
+  }, [data.routes]);
+
   return (
     <div className="space-y-6">
       <div className="card bg-white shadow-lg">
@@ -47,35 +68,39 @@ const Predictif = ({ data }) => {
       <div className="card bg-white shadow-lg">
         <div className="card-body">
           <h3 className="card-title text-slate-800 mb-4">Recommandations IA</h3>
-          <div className="space-y-4">
-            {mockRecommendations.map((rec, idx) => (
-              <div key={idx} className="border border-slate-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h4 className="font-semibold text-slate-800">{rec.titre}</h4>
-                    <p className="text-sm text-slate-600 mt-1">{rec.action}</p>
+          {recommendations.length === 0 ? (
+            <p className="text-sm text-slate-500">Pas d'infrastructures critiques détectées pour le moment.</p>
+          ) : (
+            <div className="space-y-4">
+              {recommendations.map((rec) => (
+                <div key={rec.id} className="border border-slate-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h4 className="font-semibold text-slate-800">{rec.titre}</h4>
+                      <p className="text-sm text-slate-600 mt-1">{rec.action}</p>
+                    </div>
+                    <span className={`badge ${
+                      rec.impact === 'Critique' ? 'badge-error' :
+                      rec.impact === 'Haute' ? 'badge-warning' :
+                      'badge-info'
+                    }`}>
+                      {rec.impact}
+                    </span>
                   </div>
-                  <span className={`badge ${
-                    rec.impact === 'Critique' ? 'badge-error' :
-                    rec.impact === 'Haute' ? 'badge-warning' :
-                    'badge-info'
-                  }`}>
-                    {rec.impact}
-                  </span>
+                  <div className="flex flex-wrap gap-6 mt-3 text-sm">
+                    <div>
+                      <span className="text-slate-500">Coût:</span>
+                      <span className="ml-2 font-semibold text-slate-700">{rec.cout}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Délai:</span>
+                      <span className="ml-2 font-semibold text-slate-700">{rec.delai}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex gap-6 mt-3 text-sm">
-                  <div>
-                    <span className="text-slate-500">Coût:</span>
-                    <span className="ml-2 font-semibold text-slate-700">{rec.cout} FCFA</span>
-                  </div>
-                  <div>
-                    <span className="text-slate-500">Délai:</span>
-                    <span className="ml-2 font-semibold text-slate-700">{rec.delai}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

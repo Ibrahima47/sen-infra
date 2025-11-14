@@ -2,7 +2,7 @@
 Modèle Infrastructure pour la base de données
 """
 
-from sqlalchemy import Column, Integer, String, Float, Date
+from sqlalchemy import Column, Integer, String, Float, Date, JSON
 from database import Base
 
 
@@ -24,6 +24,7 @@ class Infrastructure(Base):
     last_inspection = Column(Date)
     region = Column(String, index=True)
     cout_maintenance = Column(Float)  # en milliards FCFA
+    images = Column(JSON, nullable=True)
     
     def __repr__(self):
         return f"<Infrastructure(id={self.id}, name='{self.name}', type='{self.type}', etat='{self.etat}')>"
@@ -42,5 +43,6 @@ class Infrastructure(Base):
             'longitude': self.longitude,
             'last_inspection': self.last_inspection.isoformat() if self.last_inspection else None,
             'region': self.region,
-            'cout_maintenance': self.cout_maintenance
+            'cout_maintenance': self.cout_maintenance,
+            'images': self.images or []
         }

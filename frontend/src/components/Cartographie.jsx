@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import GeoMap from './GeoMap';
 import pontsData from '../data/pontsSenegal.json';
+import { fetchInfrastructures } from '../services/api';
 
 const highwayToType = (highway = '') => {
   const map = {
@@ -40,13 +41,62 @@ const normalizeData = (data) =>
   }));
 
 const Cartographie = () => {
-  const initialData = useMemo(() => normalizeData(pontsData), []);
-  const [markers, setMarkers] = useState(initialData);
+  const initialFallback = useMemo(() => normalizeData(pontsData), []);
+  const [markers, setMarkers] = useState([]);
   const [selectedMarker, setSelectedMarker] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('Tous');
   const [regionFilter, setRegionFilter] = useState('Toutes');
   const [addMode, setAddMode] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [usingFallback, setUsingFallback] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    const loadMarkers = async () => {
+      try {
+        setLoading(true);
+        const infrastructures = await fetchInfrastructures({ limit: 200 });
+        if (!isMounted) return;
+
+        const normalized = infrastructures
+          .filter((infra) => typeof infra.latitude === 'number' && typeof infra.longitude === 'number')
+          .map((infra) => ({
+            id: infra.id,
+            name: infra.name,
+            type: infra.type,
+            region: infra.region || 'Non renseignée',
+            latitude: infra.latitude,
+            longitude: infra.longitude,
+          }));
+
+        if (normalized.length === 0) {
+          setMarkers(initialFallback);
+          setUsingFallback(true);
+          setError('Aucune donnée géolocalisée côté API, utilisation du jeu de démonstration.');
+        } else {
+          setMarkers(normalized);
+          setUsingFallback(false);
+          setError(null);
+        }
+      } catch (err) {
+        if (!isMounted) return;
+        setMarkers(initialFallback);
+        setUsingFallback(true);
+        setError(err.message || 'Impossible de récupérer les infrastructures.');
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadMarkers();
+    return () => {
+      isMounted = false;
+    };
+  }, [initialFallback]);
 
   const filteredMarkers = useMemo(() => {
     return markers.filter((marker) => {
@@ -122,6 +172,11 @@ const Cartographie = () => {
     <div className="space-y-6">
       <div className="card bg-white shadow-lg">
         <div className="card-body flex flex-col gap-4">
+          {error && (
+            <div className={`alert ${usingFallback ? 'alert-warning' : 'alert-error'} shadow-sm`}>
+              <span>{error}</span>
+            </div>
+          )}
           <div className="flex flex-col lg:flex-row gap-4">
             <input
               type="text"
@@ -160,15 +215,24 @@ const Cartographie = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
-          <GeoMap
-            markers={filteredMarkers}
-            selectedMarkerId={selectedMarker?.id}
-            onMarkerSelect={setSelectedMarker}
-            onMarkerDrag={handleMarkerDrag}
-            onMarkerDelete={handleMarkerDelete}
-            onAddMarker={handleAddMarker}
-            enableAddMode={addMode}
-          />
+          {loading ? (
+            <div className="flex items-center justify-center h-[600px] bg-slate-50 rounded-xl shadow-inner">
+              <div className="text-center">
+                <span className="loading loading-spinner loading-lg text-primary"></span>
+                <p className="mt-4 text-slate-500">Chargement de la carte...</p>
+              </div>
+            </div>
+          ) : (
+            <GeoMap
+              markers={filteredMarkers}
+              selectedMarkerId={selectedMarker?.id}
+              onMarkerSelect={setSelectedMarker}
+              onMarkerDrag={handleMarkerDrag}
+              onMarkerDelete={handleMarkerDelete}
+              onAddMarker={handleAddMarker}
+              enableAddMode={addMode}
+            />
+          )}
         </div>
         <div className="card bg-white shadow-xl h-full">
           <div className="card-body space-y-4">
