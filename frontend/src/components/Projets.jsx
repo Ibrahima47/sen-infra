@@ -24,7 +24,6 @@ import {
   Award,
   ArrowUpRight,
   CheckCircle2,
-  AlertTriangle,
 } from "lucide-react";
 
 const Projets = ({ data }) => {
