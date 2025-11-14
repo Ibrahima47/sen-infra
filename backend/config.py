@@ -32,7 +32,7 @@ class Settings(BaseModel):
     API_HOST: str = "0.0.0.0"
     API_PORT: int = 8000
 
-    DATABASE_URL: str = "postgresql://postgres:go47@localhost:5432/seninfra_db"
+    DATABASE_URL: str = "postgresql://postgres:go47@localhost:5437/seninfra_db"
 
     SECRET_KEY: str = "votre-cle-secrete-changez-moi-en-production"
     ALGORITHM: str = "HS256"
@@ -66,6 +66,7 @@ class Settings(BaseModel):
     NEO4J_URI: str = "bolt://localhost:7687"
     NEO4J_USER: str = "neo4j"
     NEO4J_PASSWORD: str = "seninfra_pass"
+    PUBLIC_BASE_URL: str = "http://localhost:8000"
 
     class Config:
         extra = "ignore"

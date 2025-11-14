@@ -5,6 +5,7 @@ Point d'entrée de l'API
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from config import settings, validate_config, setup_logging
 from database import init_db
 from routes import (
@@ -12,7 +13,8 @@ from routes import (
     projets_router,
     statistiques_router,
     predictions_router,
-    graph_router
+    graph_router,
+    dashboard_router
 )
 from services import close_neo4j_driver
 
@@ -93,6 +95,9 @@ app.include_router(projets_router, prefix="/api", tags=["Projets"])
 app.include_router(statistiques_router, prefix="/api", tags=["Statistiques"])
 app.include_router(predictions_router, prefix="/api", tags=["Prédictions IA"])
 app.include_router(graph_router, prefix="/api", tags=["Graphe"])
+app.include_router(dashboard_router, prefix="/api", tags=["Dashboard"])
+
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 
 if __name__ == "__main__":
