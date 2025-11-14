@@ -1,0 +1,161 @@
+# version: '3.8'
+
+services:
+  # Base de données PostgreSQL
+  postgres:
+    image: postgres:14-alpine
+    container_name: seninfra_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: seninfra_user
+      POSTGRES_PASSWORD: seninfra_pass
+      POSTGRES_DB: seninfra_db
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5437:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - seninfra_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U seninfra_user -d seninfra_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend FastAPI
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: seninfra_backend
+    restart: unless-stopped
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/app
+      - backend_logs:/app/logs
+      - backend_uploads:/app/uploads
+      - backend_exports:/app/exports
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://seninfra_user:seninfra_pass@postgres:5432/seninfra_db
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DEBUG=True
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000,http://172.23.0.1:5173
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=seninfra_pass
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - seninfra_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Frontend React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: seninfra_frontend
+    restart: unless-stopped
+    command: npm run dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - VITE_ENV=development
+    depends_on:
+      - backend
+    networks:
+      - seninfra_network
+
+  # PgAdmin (optionnel - pour gérer PostgreSQL via interface web)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: seninfra_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@seninfra.sn
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - seninfra_network
+    profiles:
+      - tools
+
+  # Redis (optionnel - pour le caching)
+  redis:
+    image: redis:7-alpine
+    container_name: seninfra_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - seninfra_network
+    profiles:
+      - tools
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Neo4j (Analyse graphe)
+  neo4j:
+    image: neo4j:5.23
+    container_name: seninfra_neo4j
+    restart: unless-stopped
+    environment:
+      - NEO4J_AUTH=neo4j/seninfra_pass
+      - NEO4J_server_config_strict__validation_enabled=false
+      - NEO4J_dbms_security_auth__enabled=true
+      - NEO4J_dbms_connector_bolt_listen__address=0.0.0.0:7687
+      - NEO4J_dbms_connector_http_listen__address=0.0.0.0:7474
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    networks:
+      - seninfra_network
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+  redis_data:
+    driver: local
+  backend_logs:
+    driver: local
+  backend_uploads:
+    driver: local
+  backend_exports:
+    driver: local
+  neo4j_data:
+    driver: local
+  neo4j_logs:
+    driver: local
+
+networks:
+  seninfra_network:
+    driver: bridge
+    name: seninfra_network
