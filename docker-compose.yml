@@ -39,7 +39,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql://postgres:seninfra_pass@postgres:5432/seninfra_db
+      - DATABASE_URL=postgresql://seninfra_user:seninfra_pass@postgres:5432/seninfra_db
       - API_HOST=0.0.0.0
       - API_PORT=8000
       - DEBUG=True
