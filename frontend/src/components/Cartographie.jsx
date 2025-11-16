@@ -90,6 +90,7 @@ const Cartographie = () => {
   const [error, setError] = useState(null);
   const [usingFallback, setUsingFallback] = useState(false);
   const [imageIndex, setImageIndex] = useState(0);
+  const [isGalleryModalOpen, setGalleryModalOpen] = useState(false);
   const chartRef = useRef(null);
   const chartInstance = useRef(null);
 
@@ -174,6 +175,7 @@ const Cartographie = () => {
 
   useEffect(() => {
     setImageIndex(0);
+    setGalleryModalOpen(false);
   }, [selectedMarker?.id]);
 
   const stats = useMemo(() => {
@@ -220,6 +222,13 @@ const Cartographie = () => {
       return prev === total - 1 ? 0 : prev + 1;
     });
   };
+
+  const openGalleryModal = () => {
+    if (!selectedMarker?.images || selectedMarker.images.length === 0) return;
+    setGalleryModalOpen(true);
+  };
+
+  const closeGalleryModal = () => setGalleryModalOpen(false);
 
   // Initialize amCharts 5
   useEffect(() => {
@@ -372,6 +381,7 @@ const Cartographie = () => {
   }, [loading, filteredMarkers]);
 
   return (
+    <>
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-6">
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
@@ -602,11 +612,17 @@ const Cartographie = () => {
                       Galerie
                     </h4>
                     <div className="relative rounded-xl overflow-hidden border-2 border-slate-200">
-                      <img
-                        src={selectedMarker.images[imageIndex]}
-                        alt={`Infrastructure ${selectedMarker.name}`}
-                        className="w-full h-48 object-cover"
-                      />
+                      <button
+                        type="button"
+                        onClick={openGalleryModal}
+                        className="block w-full h-48 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-400"
+                      >
+                        <img
+                          src={selectedMarker.images[imageIndex]}
+                          alt={`Infrastructure ${selectedMarker.name}`}
+                          className="w-full h-48 object-cover transition-transform hover:scale-105"
+                        />
+                      </button>
                       {selectedMarker.images.length > 1 && (
                         <>
                           <button
@@ -702,6 +718,75 @@ const Cartographie = () => {
         </div>
       </div>
     </div>
+    {isGalleryModalOpen &&
+      selectedMarker &&
+      selectedMarker.images &&
+      selectedMarker.images.length > 0 && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-slate-900/80"
+            onClick={closeGalleryModal}
+          ></div>
+          <div className="relative bg-white rounded-3xl shadow-2xl max-w-4xl w-full mx-4 p-4 space-y-4">
+            <div className="flex justify-between items-center">
+              <div>
+                <h4 className="text-lg font-black text-slate-800">
+                  {selectedMarker.name}
+                </h4>
+                <p className="text-sm text-slate-500">
+                  {selectedMarker.region} ·{" "}
+                  {formatDate(selectedMarker.lastInspection)}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeGalleryModal}
+                className="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center"
+              >
+                <X className="w-5 h-5 text-slate-700" strokeWidth={3} />
+              </button>
+            </div>
+            <div className="relative">
+              <img
+                src={selectedMarker.images[imageIndex]}
+                alt={`Galerie ${selectedMarker.name}`}
+                className="w-full max-h-[70vh] object-contain rounded-2xl bg-slate-100"
+              />
+              {selectedMarker.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-lg"
+                    onClick={() => handleImageNav("prev")}
+                  >
+                    <ChevronLeft className="w-6 h-6 text-slate-800" />
+                  </button>
+                  <button
+                    type="button"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-lg"
+                    onClick={() => handleImageNav("next")}
+                  >
+                    <ChevronRight className="w-6 h-6 text-slate-800" />
+                  </button>
+                </>
+              )}
+            </div>
+            <div className="flex justify-center gap-2">
+              {selectedMarker.images.map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`h-2 rounded-full transition-all ${
+                    idx === imageIndex
+                      ? "bg-slate-900 w-10"
+                      : "bg-slate-300 w-4"
+                  }`}
+                ></span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
