@@ -17,7 +17,7 @@ router = APIRouter()
 @router.get("/infrastructures", response_model=List[InfrastructureSchema])
 def get_infrastructures(
     skip: int = Query(0, ge=0, description="Nombre d'éléments à ignorer"),
-    limit: int = Query(50, ge=1, le=100, description="Nombre maximum d'éléments à retourner"),
+    limit: int = Query(50, ge=1, le=1000, description="Nombre maximum d'éléments à retourner"),
     etat: Optional[str] = Query(None, description="Filtrer par état"),
     priorite: Optional[str] = Query(None, description="Filtrer par priorité"),
     region: Optional[str] = Query(None, description="Filtrer par région"),
