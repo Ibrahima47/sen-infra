@@ -57,7 +57,7 @@ class Settings(BaseModel):
 
     RATE_LIMIT_PER_MINUTE: int = 60
 
-    UPLOAD_DIR: str = "./uploads"
+    UPLOAD_DIR: str = "../uploads"
     MAX_UPLOAD_SIZE_MB: int = 10
 
     ENABLE_METRICS: bool = True

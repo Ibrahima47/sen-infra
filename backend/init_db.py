@@ -21,41 +21,70 @@ logger = setup_logging()
 BASE_DIR = Path(__file__).resolve().parent
 SEED_FILE = BASE_DIR / "data" / "infrastructures_seed.json"
 
-IMAGE_FILENAMES = [
-    "images.jpg",
-    "images (1).jpg",
-    "download.jpg",
-    "download (1).jpg",
-    "download (2).jpg",
-    "download (3).jpg",
-    "download (4).jpg",
-    "Les-différents-types-douvrage-dart-routier.jpg",
-    "inspection-detaillee-ouvrages-d-art-1000x520.jpg",
-    "Garabit.jpg",
-    "ouvrage-d-art-2-fr.webp",
-]
+_IMAGE_POOL: list[str] | None = None
+
+
+def _resolve_uploads_dir() -> Path:
+    uploads_path = Path(settings.UPLOAD_DIR)
+    if uploads_path.is_absolute():
+        if uploads_path.exists():
+            return uploads_path
+        sanitized = Path(str(uploads_path).lstrip("/"))
+        return (BASE_DIR.parent / sanitized).resolve()
+    return (BASE_DIR.parent / uploads_path).resolve()
+
+
+def _load_image_pool() -> list[str]:
+    global _IMAGE_POOL
+    if _IMAGE_POOL is not None:
+        return _IMAGE_POOL
+
+    uploads_dir = _resolve_uploads_dir() / "infras"
+    if not uploads_dir.exists():
+        logger.warning("Répertoire d'images %s introuvable", uploads_dir)
+        _IMAGE_POOL = []
+        return _IMAGE_POOL
+
+    files = [p.name for p in uploads_dir.iterdir() if p.is_file()]
+    if not files:
+        logger.warning("Aucune image trouvée dans %s", uploads_dir)
+    _IMAGE_POOL = sorted(files)
+    return _IMAGE_POOL
 
 
 def build_image_urls(index: int) -> list[str]:
     base_url = settings.PUBLIC_BASE_URL.rstrip("/")
-    if not base_url:
+    image_files = _load_image_pool()
+    if not base_url or not image_files:
         return []
-    first = IMAGE_FILENAMES[index % len(IMAGE_FILENAMES)]
-    second = IMAGE_FILENAMES[(index + 3) % len(IMAGE_FILENAMES)]
+    first = image_files[index % len(image_files)]
+    second = image_files[(index + 3) % len(image_files)]
     return [f"{base_url}/uploads/infras/{first}", f"{base_url}/uploads/infras/{second}"]
 
 
-def ensure_infrastructure_images(db: Session) -> None:
-    infrastructures = db.query(Infrastructure).all()
+def refresh_infrastructure_images(db: Session, reset_existing: bool = False) -> None:
+    image_files = _load_image_pool()
+    if not image_files:
+        logger.warning(
+            "Impossible d'affecter des images : aucun fichier trouvé dans uploads/infras."
+        )
+        return
+
+    infrastructures = db.query(Infrastructure).order_by(Infrastructure.id).all()
     updated = 0
     for idx, infra in enumerate(infrastructures):
-        if infra.images:
+        if not reset_existing and infra.images:
             continue
         infra.images = build_image_urls(idx)
         updated += 1
+
     if updated:
         db.commit()
-        logger.info("Ajouté des images à %s infrastructures existantes.", updated)
+        logger.info(
+            "Images %s à %s infrastructures.",
+            "réaffectées" if reset_existing else "ajoutées",
+            updated,
+        )
 
 
 def load_infrastructure_seed_data() -> list[dict]:
@@ -81,8 +110,8 @@ def parse_iso_date(value: str | None) -> date | None:
 
 def seed_infrastructures(db: Session) -> None:
     if db.query(Infrastructure).count() > 0:
-        logger.info("Infrastructures déjà présentes, skip seeding.")
-        ensure_infrastructure_images(db)
+        logger.info("Infrastructures déjà présentes, mise à jour des images.")
+        refresh_infrastructure_images(db, reset_existing=True)
         return
 
     infrastructures_data = load_infrastructure_seed_data()
@@ -111,7 +140,7 @@ def seed_infrastructures(db: Session) -> None:
 
     db.commit()
     logger.info("%s infrastructures ont été créées.", len(infrastructures_data))
-    ensure_infrastructure_images(db)
+    refresh_infrastructure_images(db)
 
 
 def seed_projets(db: Session) -> None:
