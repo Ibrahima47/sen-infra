@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  # Microservice ML
+  ml-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: seninfra_ml_service
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - ML_API_HOST=0.0.0.0
+      - ML_API_PORT=8001
+      - DATABASE_URL=postgresql://seninfra_user:seninfra_pass@postgres:5432/seninfra_db
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - DEBUG=True
+    volumes:
+      - ./models/trained:/app/models/trained
+      - ./logs:/app/logs
+      - ./data:/app/data
+    networks:
+      - seninfra_network
+    depends_on:
+      - postgres
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # MLflow Tracking Server (optionnel - pour expérimentation)
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.9.2
+    container_name: seninfra_mlflow
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - MLFLOW_BACKEND_STORE_URI=sqlite:///mlflow/mlflow.db
+      - MLFLOW_DEFAULT_ARTIFACT_ROOT=/mlflow/artifacts
+    volumes:
+      - mlflow_data:/mlflow
+    networks:
+      - seninfra_network
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:///mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    profiles:
+      - tools
+
+  # PostgreSQL (référence - utiliser celui du docker-compose principal)
+  postgres:
+    image: postgres:14-alpine
+    container_name: seninfra_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: seninfra_user
+      POSTGRES_PASSWORD: seninfra_pass
+      POSTGRES_DB: seninfra_db
+    ports:
+      - "5437:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - seninfra_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U seninfra_user -d seninfra_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mlflow_data:
+    driver: local
+  postgres_data:
+    driver: local
+
+networks:
+  seninfra_network:
+    driver: bridge
+    name: seninfra_network
+    external: true
