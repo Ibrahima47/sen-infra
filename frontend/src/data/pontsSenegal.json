@@ -1,0 +1,3369 @@
+[
+  {
+    "id": "way/26094536",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.59673165,
+    "lon": -16.268514250000003
+  },
+  {
+    "id": "way/26094820",
+    "name": "Pont Émile Ba­diane",
+    "highway": "Route principale",
+    "lat": 12.589597666666668,
+    "lon": -16.262653099999998
+  },
+  {
+    "id": "way/27374637",
+    "name": "Pont de Diaroumé",
+    "highway": "Route nationale",
+    "lat": 12.99116875,
+    "lon": -15.619085
+  },
+  {
+    "id": "way/27811356",
+    "name": "Autoroute Seydina-Limamoulaye",
+    "highway": "Autoroute",
+    "lat": 14.725369950000001,
+    "lon": -17.44038955
+  },
+  {
+    "id": "way/30016830",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.455645999999998,
+    "lon": -12.204913139999999
+  },
+  {
+    "id": "way/30376094",
+    "name": "Pont de Samécouta",
+    "highway": "Route nationale",
+    "lat": 12.60914515,
+    "lon": -12.124026449999999
+  },
+  {
+    "id": "way/30376099",
+    "name": "Pont de Falémé",
+    "highway": "Route nationale",
+    "lat": 12.92874205,
+    "lon": -11.379909300000001
+  },
+  {
+    "id": "way/30377006",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.84718935,
+    "lon": -12.3533449
+  },
+  {
+    "id": "way/31461097",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.716413100000002,
+    "lon": -17.275032133333333
+  },
+  {
+    "id": "way/44633238",
+    "name": "Rocade Fann-Bel Air",
+    "highway": "Route regionale",
+    "lat": 14.69790985,
+    "lon": -17.442341
+  },
+  {
+    "id": "way/44633243",
+    "name": "Rocade Fann-Bel Air",
+    "highway": "Route regionale",
+    "lat": 14.69790705,
+    "lon": -17.4416017
+  },
+  {
+    "id": "way/96392272",
+    "name": "Route des Niayes",
+    "highway": "Route nationale",
+    "lat": 14.7438889,
+    "lon": -17.447938399999998
+  },
+  {
+    "id": "way/98917452",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.682802433333334,
+    "lon": -17.43994496666667
+  },
+  {
+    "id": "way/107904519",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.743847875,
+    "lon": -17.396710650000003
+  },
+  {
+    "id": "way/107904521",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.741985879999998,
+    "lon": -17.43644306
+  },
+  {
+    "id": "way/108058722",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.74810295,
+    "lon": -17.4626243
+  },
+  {
+    "id": "way/108059442",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.71502554,
+    "lon": -17.47162034
+  },
+  {
+    "id": "way/108059466",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.74123194,
+    "lon": -17.47106732
+  },
+  {
+    "id": "way/108160061",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route nationale",
+    "lat": 14.697817677777778,
+    "lon": -17.467530955555553
+  },
+  {
+    "id": "way/108160076",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route nationale",
+    "lat": 14.69896694375,
+    "lon": -17.4680187625
+  },
+  {
+    "id": "way/108176232",
+    "name": "Route de la Corniche Ouest",
+    "highway": "Route principale",
+    "lat": 14.715828236363636,
+    "lon": -17.48910268181818
+  },
+  {
+    "id": "way/108176328",
+    "name": "Route de la Corniche Ouest",
+    "highway": "Route principale",
+    "lat": 14.723578033333334,
+    "lon": -17.4946744
+  },
+  {
+    "id": "way/108840665",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.74734215,
+    "lon": -17.32352555
+  },
+  {
+    "id": "way/108842144",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.71898605,
+    "lon": -17.27979925
+  },
+  {
+    "id": "way/109166979",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.7185019,
+    "lon": -17.27879155
+  },
+  {
+    "id": "way/149749734",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.86235285,
+    "lon": -16.364089749999998
+  },
+  {
+    "id": "way/149783222",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.54006485,
+    "lon": -17.01352585
+  },
+  {
+    "id": "way/151309394",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.74570385,
+    "lon": -17.40966725
+  },
+  {
+    "id": "way/151309395",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.74474165,
+    "lon": -17.424418449999997
+  },
+  {
+    "id": "way/157033600",
+    "name": "Voie de Contournement Nord",
+    "highway": "Route principale",
+    "lat": 14.825133600000001,
+    "lon": -16.9203696
+  },
+  {
+    "id": "way/157033630",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.812936666666667,
+    "lon": -16.927886166666667
+  },
+  {
+    "id": "way/157033637",
+    "name": "Voie de Contournement Nord",
+    "highway": "Route principale",
+    "lat": 14.8317587,
+    "lon": -16.90548145
+  },
+  {
+    "id": "way/157033668",
+    "name": "Route de Saint-Louis",
+    "highway": "Route nationale",
+    "lat": 14.822499733333332,
+    "lon": -16.906591266666666
+  },
+  {
+    "id": "way/157033685",
+    "name": "Route de Saint-Louis",
+    "highway": "Route nationale",
+    "lat": 14.82951265,
+    "lon": -16.90449665
+  },
+  {
+    "id": "way/157332585",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.81198745,
+    "lon": -16.9410611
+  },
+  {
+    "id": "way/173299831",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.33931535,
+    "lon": -16.39282215
+  },
+  {
+    "id": "way/175335189",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.47675065,
+    "lon": -12.2312118
+  },
+  {
+    "id": "way/175468673",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 16.604163550000003,
+    "lon": -14.9280942
+  },
+  {
+    "id": "way/178409389",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.1393001,
+    "lon": -16.0613657
+  },
+  {
+    "id": "way/178495641",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.31787835,
+    "lon": -16.921059200000002
+  },
+  {
+    "id": "way/178498415",
+    "name": "Route Mbour - Joal",
+    "highway": "Route regionale",
+    "lat": 14.35953365,
+    "lon": -16.9332762
+  },
+  {
+    "id": "way/180464087",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.735620025,
+    "lon": -17.253324225
+  },
+  {
+    "id": "way/186053586",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.68104335,
+    "lon": -13.24836515
+  },
+  {
+    "id": "way/186222969",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.63009025,
+    "lon": -13.242612999999999
+  },
+  {
+    "id": "way/187301065",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 15.924227550000001,
+    "lon": -16.4222835
+  },
+  {
+    "id": "way/187879273",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.904430399999999,
+    "lon": -16.47178505
+  },
+  {
+    "id": "way/188046857",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.899181299999999,
+    "lon": -12.5142288
+  },
+  {
+    "id": "way/188046866",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.91615575,
+    "lon": -12.5339994
+  },
+  {
+    "id": "way/188151629",
+    "name": "Pont Madina Ndiatbé-Cas-Cas",
+    "highway": "Route regionale",
+    "lat": 16.298838250000003,
+    "lon": -14.13387535
+  },
+  {
+    "id": "way/188157131",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.05495953333333,
+    "lon": -13.711582966666668
+  },
+  {
+    "id": "way/188426073",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.1438913,
+    "lon": -13.928497199999999
+  },
+  {
+    "id": "way/188539842",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 16.4648816,
+    "lon": -15.69272815
+  },
+  {
+    "id": "way/193651608",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.1183455,
+    "lon": -16.06864935
+  },
+  {
+    "id": "way/195411424",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.5525184,
+    "lon": -12.16665115
+  },
+  {
+    "id": "way/196346991",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.6132729,
+    "lon": -12.39351345
+  },
+  {
+    "id": "way/198954944",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.80729945,
+    "lon": -16.51444605
+  },
+  {
+    "id": "way/201544138",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 13.253656849999999,
+    "lon": -13.91208165
+  },
+  {
+    "id": "way/201544144",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.46896945,
+    "lon": -13.718161049999999
+  },
+  {
+    "id": "way/201544151",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 16.056824849999998,
+    "lon": -16.40203725
+  },
+  {
+    "id": "way/201668206",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.67107765,
+    "lon": -12.369863250000002
+  },
+  {
+    "id": "way/201668207",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.60616155,
+    "lon": -12.3042824
+  },
+  {
+    "id": "way/201668208",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.714747899999999,
+    "lon": -12.41574275
+  },
+  {
+    "id": "way/202574741",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5835852,
+    "lon": -16.2760869
+  },
+  {
+    "id": "way/204237912",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.09339555,
+    "lon": -16.338029650000003
+  },
+  {
+    "id": "way/204237913",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.12055365,
+    "lon": -16.4555876
+  },
+  {
+    "id": "way/204237916",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.565024099999999,
+    "lon": -12.1751353
+  },
+  {
+    "id": "way/204237917",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.427576,
+    "lon": -16.66831865
+  },
+  {
+    "id": "way/204237919",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.4314934,
+    "lon": -16.64678175
+  },
+  {
+    "id": "way/204863654",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.81162065,
+    "lon": -13.909524999999999
+  },
+  {
+    "id": "way/204863655",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.8848872,
+    "lon": -13.47133325
+  },
+  {
+    "id": "way/205841822",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.629104349999999,
+    "lon": -12.08943405
+  },
+  {
+    "id": "way/209335523",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5919589,
+    "lon": -16.086093400000003
+  },
+  {
+    "id": "way/209335524",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5854039,
+    "lon": -15.4951607
+  },
+  {
+    "id": "way/209335525",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.588347899999999,
+    "lon": -15.962602
+  },
+  {
+    "id": "way/215460733",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.746043366666667,
+    "lon": -16.479355733333332
+  },
+  {
+    "id": "way/215460735",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.734900249999999,
+    "lon": -16.47565565
+  },
+  {
+    "id": "way/215644482",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.003833,
+    "lon": -14.72975985
+  },
+  {
+    "id": "way/215644483",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.9734207,
+    "lon": -14.419704549999999
+  },
+  {
+    "id": "way/215644485",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.0375138,
+    "lon": -15.70295615
+  },
+  {
+    "id": "way/215644492",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.965963,
+    "lon": -15.9654257
+  },
+  {
+    "id": "way/215644493",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.8900434,
+    "lon": -16.0515788
+  },
+  {
+    "id": "way/217898910",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 16.0944996,
+    "lon": -16.399143325
+  },
+  {
+    "id": "way/219900038",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.565654649999999,
+    "lon": -15.8651059
+  },
+  {
+    "id": "way/221210350",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.570855100000001,
+    "lon": -12.543463666666668
+  },
+  {
+    "id": "way/221210364",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5668721,
+    "lon": -12.538458733333334
+  },
+  {
+    "id": "way/223300998",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.836040650000001,
+    "lon": -15.4835434
+  },
+  {
+    "id": "way/229205870",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 13.0381142,
+    "lon": -16.6746479
+  },
+  {
+    "id": "way/229692656",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.570356199999999,
+    "lon": -16.18888425
+  },
+  {
+    "id": "way/230134193",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.073220366666666,
+    "lon": -12.720770366666668
+  },
+  {
+    "id": "way/230134194",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.35846575,
+    "lon": -13.355743
+  },
+  {
+    "id": "way/230134205",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.05064815,
+    "lon": -12.74086895
+  },
+  {
+    "id": "way/230134206",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.4938513,
+    "lon": -13.214603700000001
+  },
+  {
+    "id": "way/230134207",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.09180975,
+    "lon": -12.910290799999999
+  },
+  {
+    "id": "way/230134208",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.1956013,
+    "lon": -12.95000545
+  },
+  {
+    "id": "way/230134209",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.11095945,
+    "lon": -12.9326592
+  },
+  {
+    "id": "way/230134210",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.5120456,
+    "lon": -13.26203025
+  },
+  {
+    "id": "way/230134211",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.960663799999999,
+    "lon": -13.58926085
+  },
+  {
+    "id": "way/230134212",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.30914885,
+    "lon": -12.98982475
+  },
+  {
+    "id": "way/230134213",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.996569950000001,
+    "lon": -12.62631765
+  },
+  {
+    "id": "way/232285961",
+    "name": "Route de Popenguine",
+    "highway": "Route nationale",
+    "lat": 14.56115835,
+    "lon": -17.1164588
+  },
+  {
+    "id": "way/232552477",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.633348833333335,
+    "lon": -17.168887299999998
+  },
+  {
+    "id": "way/234305826",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.888409800000002,
+    "lon": -16.70374435
+  },
+  {
+    "id": "way/244161890",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.5914157,
+    "lon": -17.1391202
+  },
+  {
+    "id": "way/245540381",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.054116149999999,
+    "lon": -16.770043299999998
+  },
+  {
+    "id": "way/246620748",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.7601141,
+    "lon": -17.34205115
+  },
+  {
+    "id": "way/247070265",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.5596473,
+    "lon": -17.12247925
+  },
+  {
+    "id": "way/252651606",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.85245725,
+    "lon": -13.52431985
+  },
+  {
+    "id": "way/252659846",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.4111677,
+    "lon": -12.3207985
+  },
+  {
+    "id": "way/255959827",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.16486395,
+    "lon": -16.5765272
+  },
+  {
+    "id": "way/256921363",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.5943875,
+    "lon": -17.1398241
+  },
+  {
+    "id": "way/257352404",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.4488704,
+    "lon": -16.459774449999998
+  },
+  {
+    "id": "way/257352407",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.475021349999999,
+    "lon": -16.39105305
+  },
+  {
+    "id": "way/261270797",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 16.466255750000002,
+    "lon": -15.80117785
+  },
+  {
+    "id": "way/263254739",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.04196685,
+    "lon": -16.59679195
+  },
+  {
+    "id": "way/264628274",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.69810045,
+    "lon": -17.2257182
+  },
+  {
+    "id": "way/269806540",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.7430047,
+    "lon": -17.397367950000003
+  },
+  {
+    "id": "way/269806544",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.74358885,
+    "lon": -17.39579985
+  },
+  {
+    "id": "way/279561266",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.85896705,
+    "lon": -15.2852803
+  },
+  {
+    "id": "way/288992001",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.74750315,
+    "lon": -17.288253949999998
+  },
+  {
+    "id": "way/295079090",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.657907600000001,
+    "lon": -15.427529799999999
+  },
+  {
+    "id": "way/295079091",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.6672857,
+    "lon": -15.40652225
+  },
+  {
+    "id": "way/295103784",
+    "name": "Bridge/pont",
+    "highway": "Route nationale",
+    "lat": 12.83881515,
+    "lon": -14.75272025
+  },
+  {
+    "id": "way/295103787",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.85582395,
+    "lon": -14.8180312
+  },
+  {
+    "id": "way/295103789",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.8617511,
+    "lon": -14.4978591
+  },
+  {
+    "id": "way/295103801",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.8159806,
+    "lon": -15.04380455
+  },
+  {
+    "id": "way/295103802",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.769775899999999,
+    "lon": -15.0976997
+  },
+  {
+    "id": "way/295103807",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.8576679,
+    "lon": -15.25369515
+  },
+  {
+    "id": "way/295103808",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.8645569,
+    "lon": -15.3664606
+  },
+  {
+    "id": "way/295103809",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.8694388,
+    "lon": -15.346662550000001
+  },
+  {
+    "id": "way/295103810",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.865527,
+    "lon": -15.26167675
+  },
+  {
+    "id": "way/295103811",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.87582415,
+    "lon": -15.31088585
+  },
+  {
+    "id": "way/295229290",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.66010035,
+    "lon": -15.42737725
+  },
+  {
+    "id": "way/295254253",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.6188826,
+    "lon": -15.51562195
+  },
+  {
+    "id": "way/298558436",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.49524775,
+    "lon": -13.2189421
+  },
+  {
+    "id": "way/299285147",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.5019068,
+    "lon": -12.2454276
+  },
+  {
+    "id": "way/302871970",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.6132386,
+    "lon": -12.771692066666667
+  },
+  {
+    "id": "way/302871972",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.60760475,
+    "lon": -12.72216405
+  },
+  {
+    "id": "way/312780382",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 16.4592327,
+    "lon": -15.7848468
+  },
+  {
+    "id": "way/314196598",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.6925297,
+    "lon": -13.1760618
+  },
+  {
+    "id": "way/315204291",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.1297553,
+    "lon": -16.364866499999998
+  },
+  {
+    "id": "way/322261663",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.15978325,
+    "lon": -16.83533305
+  },
+  {
+    "id": "way/322261680",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.16356485,
+    "lon": -16.8332185
+  },
+  {
+    "id": "way/322261706",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.166463799999999,
+    "lon": -16.8303671
+  },
+  {
+    "id": "way/322261708",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.17076365,
+    "lon": -16.82607025
+  },
+  {
+    "id": "way/322261739",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.16891135,
+    "lon": -16.8279212
+  },
+  {
+    "id": "way/326256055",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.14017845,
+    "lon": -12.834538649999999
+  },
+  {
+    "id": "way/328240614",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.516422,
+    "lon": -14.64156345
+  },
+  {
+    "id": "way/333517124",
+    "name": "Seuil de Kounkané",
+    "highway": "Route nationale",
+    "lat": 12.92131595,
+    "lon": -14.0988693
+  },
+  {
+    "id": "way/340133537",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.73965827142857,
+    "lon": -17.439113428571428
+  },
+  {
+    "id": "way/340134215",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.741449025,
+    "lon": -17.437537625
+  },
+  {
+    "id": "way/340182063",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.416237,
+    "lon": -16.5804332
+  },
+  {
+    "id": "way/340248819",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.996223050000001,
+    "lon": -14.6751373
+  },
+  {
+    "id": "way/340249413",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.9782177,
+    "lon": -14.55247985
+  },
+  {
+    "id": "way/340249533",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.9795672,
+    "lon": -14.4907574
+  },
+  {
+    "id": "way/340250215",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.866455049999999,
+    "lon": -14.0846631
+  },
+  {
+    "id": "way/340269760",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.1775152,
+    "lon": -12.75988935
+  },
+  {
+    "id": "way/340270744",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.1862746,
+    "lon": -12.7198743
+  },
+  {
+    "id": "way/340303912",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.2721956,
+    "lon": -12.89386735
+  },
+  {
+    "id": "way/340313129",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.55352835,
+    "lon": -13.307979549999999
+  },
+  {
+    "id": "way/340719266",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.82748195,
+    "lon": -15.531473250000001
+  },
+  {
+    "id": "way/340722894",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.8439766,
+    "lon": -15.4426491
+  },
+  {
+    "id": "way/340724743",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.7973562,
+    "lon": -15.38913035
+  },
+  {
+    "id": "way/340906413",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.7402407,
+    "lon": -15.155036599999999
+  },
+  {
+    "id": "way/340909887",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.67386115,
+    "lon": -15.34976585
+  },
+  {
+    "id": "way/340918924",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5226799,
+    "lon": -15.52076035
+  },
+  {
+    "id": "way/340978585",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.897595375,
+    "lon": -16.35754995
+  },
+  {
+    "id": "way/342109793",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.770184050000001,
+    "lon": -15.9828604
+  },
+  {
+    "id": "way/342518575",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.54752835,
+    "lon": -15.7986146
+  },
+  {
+    "id": "way/342519228",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.54950275,
+    "lon": -15.793357
+  },
+  {
+    "id": "way/342586103",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.742583400000001,
+    "lon": -13.550927399999999
+  },
+  {
+    "id": "way/342687262",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.774865850000001,
+    "lon": -13.755073450000001
+  },
+  {
+    "id": "way/342701010",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.8018877,
+    "lon": -13.886270549999999
+  },
+  {
+    "id": "way/357045058",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.21460545,
+    "lon": -16.41505325
+  },
+  {
+    "id": "way/357046807",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.21579335,
+    "lon": -16.414985350000002
+  },
+  {
+    "id": "way/357664740",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.90277425,
+    "lon": -16.476172050000002
+  },
+  {
+    "id": "way/358404959",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 16.4557262,
+    "lon": -15.803115550000001
+  },
+  {
+    "id": "way/358531155",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.348901650000002,
+    "lon": -15.88436765
+  },
+  {
+    "id": "way/360461659",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.12138855,
+    "lon": -13.58824975
+  },
+  {
+    "id": "way/360489347",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.046206366666667,
+    "lon": -13.379499366666666
+  },
+  {
+    "id": "way/360980559",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.25586275,
+    "lon": -15.795438399999998
+  },
+  {
+    "id": "way/361105264",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.2773733,
+    "lon": -15.883311299999999
+  },
+  {
+    "id": "way/361105272",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.273240649999998,
+    "lon": -15.88198795
+  },
+  {
+    "id": "way/361105276",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.269554550000002,
+    "lon": -15.8796614
+  },
+  {
+    "id": "way/361385001",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.9670305,
+    "lon": -13.6016028
+  },
+  {
+    "id": "way/361572885",
+    "name": "Voie de Contournement Nord",
+    "highway": "Route nationale",
+    "lat": 14.7911536,
+    "lon": -16.9592946
+  },
+  {
+    "id": "way/361666937",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.80318915,
+    "lon": -16.87009125
+  },
+  {
+    "id": "way/362750694",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.701609999999999,
+    "lon": -16.88073695
+  },
+  {
+    "id": "way/362753590",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.7102065,
+    "lon": -16.8824955
+  },
+  {
+    "id": "way/362796171",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.66416495,
+    "lon": -16.857717649999998
+  },
+  {
+    "id": "way/363028203",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.31410355,
+    "lon": -16.72741615
+  },
+  {
+    "id": "way/363038387",
+    "name": "Route Ndiosmone - Diofior - Ndangane",
+    "highway": "Route regionale",
+    "lat": 14.26173945,
+    "lon": -16.627539499999997
+  },
+  {
+    "id": "way/363875913",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.8378969,
+    "lon": -16.37604785
+  },
+  {
+    "id": "way/363896060",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.88799445,
+    "lon": -16.37189385
+  },
+  {
+    "id": "way/364606780",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.1901151,
+    "lon": -16.453161700000003
+  },
+  {
+    "id": "way/364606787",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.1925054,
+    "lon": -16.45289445
+  },
+  {
+    "id": "way/364610877",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.2213701,
+    "lon": -16.4385751
+  },
+  {
+    "id": "way/366052310",
+    "name": "Route de Rufisque",
+    "highway": "Route regionale",
+    "lat": 14.7147842,
+    "lon": -17.4337138
+  },
+  {
+    "id": "way/366614005",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.664010699999999,
+    "lon": -16.0699358
+  },
+  {
+    "id": "way/366614006",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.662747,
+    "lon": -16.0688428
+  },
+  {
+    "id": "way/367285588",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.01053235,
+    "lon": -16.050935350000003
+  },
+  {
+    "id": "way/369914438",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 16.29621545,
+    "lon": -16.0837822
+  },
+  {
+    "id": "way/370283855",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.9746813,
+    "lon": -14.820467449999999
+  },
+  {
+    "id": "way/370292474",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.00669765,
+    "lon": -14.7681146
+  },
+  {
+    "id": "way/370565619",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 13.9023004,
+    "lon": -14.86916495
+  },
+  {
+    "id": "way/370574097",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.9609034,
+    "lon": -14.860877649999999
+  },
+  {
+    "id": "way/370636253",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.22452865,
+    "lon": -14.97450055
+  },
+  {
+    "id": "way/370830337",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.19590435,
+    "lon": -15.412324900000002
+  },
+  {
+    "id": "way/372079426",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.618076550000001,
+    "lon": -13.590648
+  },
+  {
+    "id": "way/372849225",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.58904095,
+    "lon": -12.533120400000001
+  },
+  {
+    "id": "way/372946170",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.0295551,
+    "lon": -12.61555285
+  },
+  {
+    "id": "way/372946799",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.1265281,
+    "lon": -12.80931615
+  },
+  {
+    "id": "way/372989417",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.75753465,
+    "lon": -13.54375975
+  },
+  {
+    "id": "way/372992892",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.8221758,
+    "lon": -13.551277800000001
+  },
+  {
+    "id": "way/373024747",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.9699752,
+    "lon": -13.7514145
+  },
+  {
+    "id": "way/373031422",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.930841000000001,
+    "lon": -13.667864049999999
+  },
+  {
+    "id": "way/373860934",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.934114399999999,
+    "lon": -14.06054125
+  },
+  {
+    "id": "way/373873905",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.827329899999999,
+    "lon": -14.13194855
+  },
+  {
+    "id": "way/374055530",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.9136355,
+    "lon": -14.1373016
+  },
+  {
+    "id": "way/374399226",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.663806399999999,
+    "lon": -16.1632442
+  },
+  {
+    "id": "way/374399230",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.664698999999999,
+    "lon": -16.1548577
+  },
+  {
+    "id": "way/374399234",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.66471155,
+    "lon": -16.154415999999998
+  },
+  {
+    "id": "way/374435774",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.480060049999999,
+    "lon": -16.35923675
+  },
+  {
+    "id": "way/374436424",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.45011505,
+    "lon": -16.49809815
+  },
+  {
+    "id": "way/374517547",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.6740545,
+    "lon": -16.2018243
+  },
+  {
+    "id": "way/374522873",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.7333295,
+    "lon": -16.46545365
+  },
+  {
+    "id": "way/374911289",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.74684035,
+    "lon": -16.371598249999998
+  },
+  {
+    "id": "way/374911720",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.7490697,
+    "lon": -16.3626803
+  },
+  {
+    "id": "way/374914618",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.78430625,
+    "lon": -16.2945742
+  },
+  {
+    "id": "way/374961124",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.8154539,
+    "lon": -16.233279850000002
+  },
+  {
+    "id": "way/375108755",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5898783,
+    "lon": -15.9654123
+  },
+  {
+    "id": "way/375341050",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.80414255,
+    "lon": -16.21151535
+  },
+  {
+    "id": "way/375354562",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.8243614,
+    "lon": -16.17404285
+  },
+  {
+    "id": "way/376081154",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.4832197,
+    "lon": -16.54953995
+  },
+  {
+    "id": "way/376081157",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.4858502,
+    "lon": -16.5321681
+  },
+  {
+    "id": "way/376277811",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.563522599999999,
+    "lon": -16.24129675
+  },
+  {
+    "id": "way/386314137",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.30177935,
+    "lon": -16.7348101
+  },
+  {
+    "id": "way/398475627",
+    "name": "Route de Gandiol",
+    "highway": "Route nationale",
+    "lat": 15.94784175,
+    "lon": -16.4728344
+  },
+  {
+    "id": "way/402712259",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.28568245,
+    "lon": -16.888566750000003
+  },
+  {
+    "id": "way/402785727",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.936296599999999,
+    "lon": -16.9894181
+  },
+  {
+    "id": "way/403908993",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.737107949999999,
+    "lon": -16.8964725
+  },
+  {
+    "id": "way/404252032",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.935565350000001,
+    "lon": -15.94596645
+  },
+  {
+    "id": "way/404252036",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.938636800000001,
+    "lon": -15.9441881
+  },
+  {
+    "id": "way/404276589",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.3987903,
+    "lon": -15.1407728
+  },
+  {
+    "id": "way/404310050",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.6435805,
+    "lon": -13.2737993
+  },
+  {
+    "id": "way/404996268",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.89164885,
+    "lon": -14.93819705
+  },
+  {
+    "id": "way/405066784",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.22103425,
+    "lon": -15.8056077
+  },
+  {
+    "id": "way/408605425",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.709817099999999,
+    "lon": -12.41043425
+  },
+  {
+    "id": "way/408635015",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.6671294,
+    "lon": -12.3663718
+  },
+  {
+    "id": "way/408635017",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.7401903,
+    "lon": -12.419395300000001
+  },
+  {
+    "id": "way/408696122",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.2607832,
+    "lon": -14.7188203
+  },
+  {
+    "id": "way/408698280",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.25901905,
+    "lon": -14.7151129
+  },
+  {
+    "id": "way/408698288",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.258142750000001,
+    "lon": -14.7132574
+  },
+  {
+    "id": "way/408878704",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.3604857,
+    "lon": -13.7350708
+  },
+  {
+    "id": "way/409575839",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.1955793,
+    "lon": -14.18691595
+  },
+  {
+    "id": "way/409847726",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.38902525,
+    "lon": -13.631309000000002
+  },
+  {
+    "id": "way/410449684",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.53264815,
+    "lon": -13.39760355
+  },
+  {
+    "id": "way/410459610",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.520333099999998,
+    "lon": -13.325451
+  },
+  {
+    "id": "way/410534784",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.515222099999999,
+    "lon": -13.2656904
+  },
+  {
+    "id": "way/416390240",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.80231595,
+    "lon": -12.44007735
+  },
+  {
+    "id": "way/416390260",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.787849000000001,
+    "lon": -12.4378079
+  },
+  {
+    "id": "way/418183447",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.0217046,
+    "lon": -12.553364349999999
+  },
+  {
+    "id": "way/426036841",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.61119965,
+    "lon": -17.0509787
+  },
+  {
+    "id": "way/432959900",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.103401999999999,
+    "lon": -12.92118305
+  },
+  {
+    "id": "way/437896418",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.65311285,
+    "lon": -17.044852900000002
+  },
+  {
+    "id": "way/437898062",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.732990050000002,
+    "lon": -17.2072615
+  },
+  {
+    "id": "way/450226164",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.73199625,
+    "lon": -17.159489649999998
+  },
+  {
+    "id": "way/450355833",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.0152851,
+    "lon": -16.2285858
+  },
+  {
+    "id": "way/465236146",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.6355009,
+    "lon": -13.28061255
+  },
+  {
+    "id": "way/465236148",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.63800285,
+    "lon": -13.2784964
+  },
+  {
+    "id": "way/465287726",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.362771200000001,
+    "lon": -13.105147500000001
+  },
+  {
+    "id": "way/465498500",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.43033215,
+    "lon": -14.9495131
+  },
+  {
+    "id": "way/465832467",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.4229685,
+    "lon": -13.17369075
+  },
+  {
+    "id": "way/466612199",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.938474300000001,
+    "lon": -15.4335884
+  },
+  {
+    "id": "way/492071144",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.16046805,
+    "lon": -12.8765948
+  },
+  {
+    "id": "way/494202871",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.749838,
+    "lon": -17.377012399999998
+  },
+  {
+    "id": "way/494298182",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.744133099999999,
+    "lon": -17.3946249
+  },
+  {
+    "id": "way/494682290",
+    "name": "Route de Malika",
+    "highway": "Route nationale",
+    "lat": 14.7739756,
+    "lon": -17.317455575
+  },
+  {
+    "id": "way/497220287",
+    "name": "Pont Nelson Mandela",
+    "highway": "Route nationale",
+    "lat": 14.134993407692308,
+    "lon": -16.468382015384613
+  },
+  {
+    "id": "way/516261903",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.74566415,
+    "lon": -17.3779246
+  },
+  {
+    "id": "way/516264475",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.705570300000002,
+    "lon": -17.0747633
+  },
+  {
+    "id": "way/516892041",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route nationale",
+    "lat": 14.699877800000001,
+    "lon": -17.46859185
+  },
+  {
+    "id": "way/536177927",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.74767745,
+    "lon": -17.32526335
+  },
+  {
+    "id": "way/536177940",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.75627775,
+    "lon": -17.32234455
+  },
+  {
+    "id": "way/536177954",
+    "name": "Route de Malika",
+    "highway": "Route nationale",
+    "lat": 14.7733452,
+    "lon": -17.316969366666665
+  },
+  {
+    "id": "way/537532070",
+    "name": "Route de Contournement de Tambacounda",
+    "highway": "Route nationale",
+    "lat": 13.767435299999999,
+    "lon": -13.715694
+  },
+  {
+    "id": "way/558109770",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.7907189,
+    "lon": -17.378072
+  },
+  {
+    "id": "way/558109807",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.77795,
+    "lon": -17.4101074
+  },
+  {
+    "id": "way/558119119",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.8059066,
+    "lon": -17.33936005
+  },
+  {
+    "id": "way/563113309",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.967305549999999,
+    "lon": -14.93352045
+  },
+  {
+    "id": "way/567053453",
+    "name": "Route Nationale 3",
+    "highway": "Route nationale",
+    "lat": 15.25957685,
+    "lon": -13.99741725
+  },
+  {
+    "id": "way/567053462",
+    "name": "Route Nationale 3",
+    "highway": "Route nationale",
+    "lat": 15.277335149999999,
+    "lon": -13.97774325
+  },
+  {
+    "id": "way/580994641",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.705405899999999,
+    "lon": -17.06783205
+  },
+  {
+    "id": "way/581009407",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.057202733333334,
+    "lon": -15.240313833333332
+  },
+  {
+    "id": "way/581015899",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.58741505,
+    "lon": -15.494409000000001
+  },
+  {
+    "id": "way/581627203",
+    "name": "Rue Léon Frobenius (FN-14)",
+    "highway": "Route regionale",
+    "lat": 14.696795900000001,
+    "lon": -17.4716381
+  },
+  {
+    "id": "way/582994932",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.957315699999999,
+    "lon": -16.003118999999998
+  },
+  {
+    "id": "way/583038129",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.514159,
+    "lon": -16.3455725
+  },
+  {
+    "id": "way/583038392",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.48823865,
+    "lon": -16.35520255
+  },
+  {
+    "id": "way/583038395",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.4915267,
+    "lon": -16.35311465
+  },
+  {
+    "id": "way/583038405",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5071596,
+    "lon": -16.3481756
+  },
+  {
+    "id": "way/583040270",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.559340500000001,
+    "lon": -15.846821949999999
+  },
+  {
+    "id": "way/583040273",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5596216,
+    "lon": -15.7677053
+  },
+  {
+    "id": "way/583040741",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.49621965,
+    "lon": -15.584437
+  },
+  {
+    "id": "way/583040752",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.50062815,
+    "lon": -15.63446085
+  },
+  {
+    "id": "way/583042852",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.65661085,
+    "lon": -15.43230245
+  },
+  {
+    "id": "way/583046369",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.6573266,
+    "lon": -15.42758215
+  },
+  {
+    "id": "way/583046370",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.661998950000001,
+    "lon": -15.4265796
+  },
+  {
+    "id": "way/583047159",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.830734549999999,
+    "lon": -14.94166855
+  },
+  {
+    "id": "way/583047161",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.65874635,
+    "lon": -15.42746005
+  },
+  {
+    "id": "way/583051174",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.861358849999998,
+    "lon": -14.980423
+  },
+  {
+    "id": "way/583051325",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.8464364,
+    "lon": -15.9456414
+  },
+  {
+    "id": "way/583051327",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.78097005,
+    "lon": -15.5583016
+  },
+  {
+    "id": "way/583052571",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.6867421,
+    "lon": -16.063904700000002
+  },
+  {
+    "id": "way/583052573",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.6859867,
+    "lon": -16.0649789
+  },
+  {
+    "id": "way/583052576",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.66040195,
+    "lon": -15.94241135
+  },
+  {
+    "id": "way/583053135",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.672206450000001,
+    "lon": -16.2803732
+  },
+  {
+    "id": "way/583054648",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.92586645,
+    "lon": -15.5883185
+  },
+  {
+    "id": "way/583055599",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.863343,
+    "lon": -16.46311565
+  },
+  {
+    "id": "way/583055600",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.85977885,
+    "lon": -16.5133162
+  },
+  {
+    "id": "way/583055603",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.84654675,
+    "lon": -16.429062549999998
+  },
+  {
+    "id": "way/583055605",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.84491665,
+    "lon": -16.42667
+  },
+  {
+    "id": "way/612253847",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route nationale",
+    "lat": 14.6986188,
+    "lon": -17.468035649999997
+  },
+  {
+    "id": "way/621710863",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.090255900000002,
+    "lon": -15.888862150000001
+  },
+  {
+    "id": "way/622320018",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5418184,
+    "lon": -12.266570649999998
+  },
+  {
+    "id": "way/627378546",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.75967395,
+    "lon": -17.3459534
+  },
+  {
+    "id": "way/646991007",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.6809343,
+    "lon": -17.438668149999998
+  },
+  {
+    "id": "way/647250469",
+    "name": "Route Joal - Fimela",
+    "highway": "Route regionale",
+    "lat": 14.18786275,
+    "lon": -16.8012922
+  },
+  {
+    "id": "way/658514895",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.769925449999999,
+    "lon": -16.2188345
+  },
+  {
+    "id": "way/659025452",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.7559001,
+    "lon": -16.4588818
+  },
+  {
+    "id": "way/659025457",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.75648395,
+    "lon": -16.46306745
+  },
+  {
+    "id": "way/659025462",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.803111650000002,
+    "lon": -16.6755052
+  },
+  {
+    "id": "way/659030109",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.778859650000001,
+    "lon": -16.2980488
+  },
+  {
+    "id": "way/659030124",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.754155699999998,
+    "lon": -16.4326981
+  },
+  {
+    "id": "way/659031703",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.769866400000002,
+    "lon": -16.223043500000003
+  },
+  {
+    "id": "way/659032793",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.7883368,
+    "lon": -16.108497149999998
+  },
+  {
+    "id": "way/659034960",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.7923344,
+    "lon": -16.03735245
+  },
+  {
+    "id": "way/659042343",
+    "name": "Autoroute Thiès-Touba",
+    "highway": "Autoroute",
+    "lat": 14.8034272,
+    "lon": -15.964901600000001
+  },
+  {
+    "id": "way/659803407",
+    "name": "Autoroute Thiès-Touba",
+    "highway": "Autoroute",
+    "lat": 14.7611451,
+    "lon": -16.85874115
+  },
+  {
+    "id": "way/659803411",
+    "name": "Autoroute Thiès-Touba",
+    "highway": "Autoroute",
+    "lat": 14.762509300000001,
+    "lon": -16.8579316
+  },
+  {
+    "id": "way/661412389",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.7551958,
+    "lon": -16.86379495
+  },
+  {
+    "id": "way/661414297",
+    "name": "Autoroute Thiès-Touba",
+    "highway": "Autoroute",
+    "lat": 14.72726445,
+    "lon": -16.960964
+  },
+  {
+    "id": "way/661421213",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.689829849999999,
+    "lon": -17.038762900000002
+  },
+  {
+    "id": "way/661421214",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.701264099999998,
+    "lon": -17.042800033333332
+  },
+  {
+    "id": "way/668451880",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.754002672727273,
+    "lon": -17.454348500000002
+  },
+  {
+    "id": "way/677509046",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.7648324,
+    "lon": -13.658933600000001
+  },
+  {
+    "id": "way/678175123",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.73986965,
+    "lon": -17.1876925
+  },
+  {
+    "id": "way/679655137",
+    "name": "Route de Saint-Louis",
+    "highway": "Route principale",
+    "lat": 14.982538850000001,
+    "lon": -16.76601845
+  },
+  {
+    "id": "way/679967583",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.35262265,
+    "lon": -13.0477264
+  },
+  {
+    "id": "way/680004649",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.190824800000001,
+    "lon": -12.9493551
+  },
+  {
+    "id": "way/680261838",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.889373633333333,
+    "lon": -14.345465766666665
+  },
+  {
+    "id": "way/680282294",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.3155161,
+    "lon": -12.86888815
+  },
+  {
+    "id": "way/680288529",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.4149876,
+    "lon": -12.95059095
+  },
+  {
+    "id": "way/680288531",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.3633893,
+    "lon": -12.95271795
+  },
+  {
+    "id": "way/680290481",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.449196449999999,
+    "lon": -12.96487235
+  },
+  {
+    "id": "way/680464361",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 13.229652,
+    "lon": -13.94958445
+  },
+  {
+    "id": "way/680813934",
+    "name": "Route Kolda Velingara",
+    "highway": "Route regionale",
+    "lat": 13.060619599999999,
+    "lon": -14.564532400000001
+  },
+  {
+    "id": "way/681044584",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 12.8809829,
+    "lon": -13.57198745
+  },
+  {
+    "id": "way/681288671",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.046182949999999,
+    "lon": -13.78511675
+  },
+  {
+    "id": "way/681309513",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.99321185,
+    "lon": -13.37705475
+  },
+  {
+    "id": "way/681323121",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.0856463,
+    "lon": -16.334771250000003
+  },
+  {
+    "id": "way/681520621",
+    "name": "Kedougou Saraya Road",
+    "highway": "Route nationale",
+    "lat": 12.7638948,
+    "lon": -11.923861800000001
+  },
+  {
+    "id": "way/681793171",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.229230466666666,
+    "lon": -12.6508051
+  },
+  {
+    "id": "way/681793173",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.775878200000001,
+    "lon": -13.6649261
+  },
+  {
+    "id": "way/682830206",
+    "name": "Route Joal - Fimela",
+    "highway": "Route regionale",
+    "lat": 14.17804255,
+    "lon": -16.81685105
+  },
+  {
+    "id": "way/682830208",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.172552849999999,
+    "lon": -16.824280100000003
+  },
+  {
+    "id": "way/683812396",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.437525149999999,
+    "lon": -16.6913592
+  },
+  {
+    "id": "way/683852033",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.472888900000001,
+    "lon": -12.9676011
+  },
+  {
+    "id": "way/683852035",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.496192650000001,
+    "lon": -13.343456100000001
+  },
+  {
+    "id": "way/683852037",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.555038249999999,
+    "lon": -13.382469350000001
+  },
+  {
+    "id": "way/683852041",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.3921677,
+    "lon": -13.5643095
+  },
+  {
+    "id": "way/684061327",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.0961942,
+    "lon": -13.515777100000001
+  },
+  {
+    "id": "way/684065427",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.6884115,
+    "lon": -13.3773871
+  },
+  {
+    "id": "way/684287530",
+    "name": "Route Thies-Sindia",
+    "highway": "Route nationale",
+    "lat": 14.61998125,
+    "lon": -17.01373255
+  },
+  {
+    "id": "way/685352966",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.35937285,
+    "lon": -13.3581558
+  },
+  {
+    "id": "way/685352969",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 13.360516149999999,
+    "lon": -13.359441100000002
+  },
+  {
+    "id": "way/685381675",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.310953,
+    "lon": -12.99189025
+  },
+  {
+    "id": "way/686011930",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.7605085,
+    "lon": -16.495645099999997
+  },
+  {
+    "id": "way/686011931",
+    "name": "Route_01",
+    "highway": "Route regionale",
+    "lat": 12.715446799999999,
+    "lon": -16.2947175
+  },
+  {
+    "id": "way/686020568",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.7664037,
+    "lon": -16.337680900000002
+  },
+  {
+    "id": "way/686823578",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.8027948,
+    "lon": -16.671158849999998
+  },
+  {
+    "id": "way/688541152",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.38350195,
+    "lon": -14.13530935
+  },
+  {
+    "id": "way/688577712",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.33487515,
+    "lon": -14.132639300000001
+  },
+  {
+    "id": "way/690585935",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.50206195,
+    "lon": -17.0140813
+  },
+  {
+    "id": "way/690587830",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.4886102,
+    "lon": -16.99411505
+  },
+  {
+    "id": "way/690592038",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.580862150000002,
+    "lon": -17.05719275
+  },
+  {
+    "id": "way/690592044",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.53331955,
+    "lon": -17.037446449999997
+  },
+  {
+    "id": "way/690807840",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.7456864,
+    "lon": -16.9026796
+  },
+  {
+    "id": "way/701923650",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.61546095,
+    "lon": -17.15464765
+  },
+  {
+    "id": "way/765444210",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.75191965,
+    "lon": -17.324585499999998
+  },
+  {
+    "id": "way/801428824",
+    "name": "Route du Front de Terre",
+    "highway": "Route regionale",
+    "lat": 14.7194828,
+    "lon": -17.433173933333332
+  },
+  {
+    "id": "way/801428877",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.7333865,
+    "lon": -17.420150933333332
+  },
+  {
+    "id": "way/801428890",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.73903645,
+    "lon": -17.40662255
+  },
+  {
+    "id": "way/802037962",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.75826045,
+    "lon": -17.38119785
+  },
+  {
+    "id": "way/802038014",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.762302479999999,
+    "lon": -17.3723902
+  },
+  {
+    "id": "way/810696442",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.7080085,
+    "lon": -17.0871226
+  },
+  {
+    "id": "way/815662867",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.469076650000002,
+    "lon": -16.95059345
+  },
+  {
+    "id": "way/815662871",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.43426485,
+    "lon": -16.906748999999998
+  },
+  {
+    "id": "way/815920066",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 16.09532455,
+    "lon": -16.4003898
+  },
+  {
+    "id": "way/822656985",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.28112865,
+    "lon": -12.86723235
+  },
+  {
+    "id": "way/831337628",
+    "name": "Route Kolda Velingara",
+    "highway": "Route regionale",
+    "lat": 12.9264422,
+    "lon": -14.87856545
+  },
+  {
+    "id": "way/835481102",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.56321835,
+    "lon": -14.6434569
+  },
+  {
+    "id": "way/835481104",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.5279672,
+    "lon": -14.64429175
+  },
+  {
+    "id": "way/835481137",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.155582250000002,
+    "lon": -13.8849314
+  },
+  {
+    "id": "way/835481139",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.142783,
+    "lon": -13.90895305
+  },
+  {
+    "id": "way/849623943",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 14.4617913,
+    "lon": -12.22015075
+  },
+  {
+    "id": "way/878358910",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.5730751,
+    "lon": -17.0542996
+  },
+  {
+    "id": "way/903198640",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.34846405,
+    "lon": -13.85984025
+  },
+  {
+    "id": "way/903198641",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.34297445,
+    "lon": -13.79567335
+  },
+  {
+    "id": "way/928993405",
+    "name": "Pont de Marsassoum",
+    "highway": "Route nationale",
+    "lat": 12.8367464,
+    "lon": -15.984599750000001
+  },
+  {
+    "id": "way/940450612",
+    "name": "Autopont Lobatt Fall",
+    "highway": "Route principale",
+    "lat": 14.746635633333334,
+    "lon": -17.409713399999998
+  },
+  {
+    "id": "way/961588260",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.726671966666666,
+    "lon": -17.471680433333333
+  },
+  {
+    "id": "way/962601271",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.709054975,
+    "lon": -17.470956725
+  },
+  {
+    "id": "way/962601272",
+    "name": "Voie de Dégagement Nord",
+    "highway": "Route principale",
+    "lat": 14.709272566666668,
+    "lon": -17.471135800000003
+  },
+  {
+    "id": "way/996673235",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.66350035,
+    "lon": -12.989990899999999
+  },
+  {
+    "id": "way/1027477747",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.5450356,
+    "lon": -14.6436652
+  },
+  {
+    "id": "way/1027477749",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.54689995,
+    "lon": -14.64385485
+  },
+  {
+    "id": "way/1027477750",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.562001549999998,
+    "lon": -14.64342165
+  },
+  {
+    "id": "way/1027477752",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.60169935,
+    "lon": -14.6080623
+  },
+  {
+    "id": "way/1038203192",
+    "name": "Pont de Cambérène",
+    "highway": "Route principale",
+    "lat": 14.77215385,
+    "lon": -17.4262192
+  },
+  {
+    "id": "way/1043367709",
+    "name": "Route Joal-Samba Dia-Djifer",
+    "highway": "Route regionale",
+    "lat": 13.99525315,
+    "lon": -16.764594
+  },
+  {
+    "id": "way/1049429935",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.5848565,
+    "lon": -12.5980645
+  },
+  {
+    "id": "way/1053163263",
+    "name": "Avenue Seydina Limamoulaye",
+    "highway": "Route principale",
+    "lat": 14.755516799999999,
+    "lon": -17.47564692857143
+  },
+  {
+    "id": "way/1068432948",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.69423585,
+    "lon": -16.1823672
+  },
+  {
+    "id": "way/1068438805",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.692867450000001,
+    "lon": -16.1799166
+  },
+  {
+    "id": "way/1069198495",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 13.85733075,
+    "lon": -14.916567449999999
+  },
+  {
+    "id": "way/1070594435",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.6625979,
+    "lon": -16.0684208
+  },
+  {
+    "id": "way/1072850935",
+    "name": "Route de Diakhaye",
+    "highway": "Route nationale",
+    "lat": 14.7727721,
+    "lon": -17.31660786666667
+  },
+  {
+    "id": "way/1080200103",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.7844823,
+    "lon": -16.29430445
+  },
+  {
+    "id": "way/1086471236",
+    "name": "Route bitumée Joal-Samba Dia-Djifer",
+    "highway": "Route regionale",
+    "lat": 13.9813397,
+    "lon": -16.765272500000002
+  },
+  {
+    "id": "way/1086471238",
+    "name": "Route bitumée Joal-Samba Dia-Djifer",
+    "highway": "Route regionale",
+    "lat": 13.98433245,
+    "lon": -16.7658232
+  },
+  {
+    "id": "way/1086471245",
+    "name": "Route Joal-Samba Dia-Djifer",
+    "highway": "Route regionale",
+    "lat": 14.009713399999999,
+    "lon": -16.76241185
+  },
+  {
+    "id": "way/1086471250",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.063382449999999,
+    "lon": -16.77343605
+  },
+  {
+    "id": "way/1086471252",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.0662723,
+    "lon": -16.77448485
+  },
+  {
+    "id": "way/1086471254",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.0696878,
+    "lon": -16.77573835
+  },
+  {
+    "id": "way/1086471256",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.08224805,
+    "lon": -16.7777319
+  },
+  {
+    "id": "way/1086471258",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.09152725,
+    "lon": -16.775627800000002
+  },
+  {
+    "id": "way/1086471260",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.0985602,
+    "lon": -16.7664339
+  },
+  {
+    "id": "way/1086471262",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.1020702,
+    "lon": -16.759918050000003
+  },
+  {
+    "id": "way/1105580995",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.0341336,
+    "lon": -13.86669075
+  },
+  {
+    "id": "way/1107674189",
+    "name": "Route de Diakhaye",
+    "highway": "Route nationale",
+    "lat": 14.771152133333333,
+    "lon": -17.3153557
+  },
+  {
+    "id": "way/1115991975",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.2667686,
+    "lon": -14.523459699999998
+  },
+  {
+    "id": "way/1117692038",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.53373305,
+    "lon": -11.5845183
+  },
+  {
+    "id": "way/1118380607",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.2618759,
+    "lon": -12.56263345
+  },
+  {
+    "id": "way/1120627047",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.8083522,
+    "lon": -15.3670547
+  },
+  {
+    "id": "way/1122738856",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.067233799999997,
+    "lon": -13.416424
+  },
+  {
+    "id": "way/1122738860",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.06758975,
+    "lon": -13.4168456
+  },
+  {
+    "id": "way/1128448427",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.29277885,
+    "lon": -16.2050866
+  },
+  {
+    "id": "way/1130613479",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.96435115,
+    "lon": -16.1911462
+  },
+  {
+    "id": "way/1134498597",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.249765799999999,
+    "lon": -15.50401265
+  },
+  {
+    "id": "way/1134498600",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.26109845,
+    "lon": -15.4934787
+  },
+  {
+    "id": "way/1134504400",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.928867449999998,
+    "lon": -15.772367299999999
+  },
+  {
+    "id": "way/1148008556",
+    "name": "Route Kolda Velingara",
+    "highway": "Route regionale",
+    "lat": 12.9174785,
+    "lon": -14.9255115
+  },
+  {
+    "id": "way/1149858337",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.49665375,
+    "lon": -15.600672
+  },
+  {
+    "id": "way/1149917831",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.4970037,
+    "lon": -15.593691549999999
+  },
+  {
+    "id": "way/1149949286",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.96702615,
+    "lon": -15.651734600000001
+  },
+  {
+    "id": "way/1150087725",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.810377200000001,
+    "lon": -15.97269755
+  },
+  {
+    "id": "way/1154753035",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.745213060000001,
+    "lon": -17.42443756
+  },
+  {
+    "id": "way/1156091566",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.402012150000001,
+    "lon": -14.82556705
+  },
+  {
+    "id": "way/1159456231",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.29647305,
+    "lon": -14.7198343
+  },
+  {
+    "id": "way/1160196448",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.10309395,
+    "lon": -12.9177005
+  },
+  {
+    "id": "way/1162581318",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.259764749999999,
+    "lon": -14.683134899999999
+  },
+  {
+    "id": "way/1163382474",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.0790982,
+    "lon": -12.67672215
+  },
+  {
+    "id": "way/1163382484",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.03951625,
+    "lon": -12.6973837
+  },
+  {
+    "id": "way/1163382486",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 15.0521465,
+    "lon": -12.69745425
+  },
+  {
+    "id": "way/1163403745",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 16.37330865,
+    "lon": -15.8695447
+  },
+  {
+    "id": "way/1163715227",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.030670050000001,
+    "lon": -15.18610705
+  },
+  {
+    "id": "way/1168173774",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.918906750000001,
+    "lon": -14.2254735
+  },
+  {
+    "id": "way/1173740800",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 12.90000525,
+    "lon": -13.70285035
+  },
+  {
+    "id": "way/1174843309",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.73305065,
+    "lon": -17.2069422
+  },
+  {
+    "id": "way/1175317644",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 13.888721199999999,
+    "lon": -13.6419973
+  },
+  {
+    "id": "way/1195036941",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.4735422,
+    "lon": -16.9585815
+  },
+  {
+    "id": "way/1195036957",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 14.4528717,
+    "lon": -16.9549682
+  },
+  {
+    "id": "way/1195036967",
+    "name": "Pont routier",
+    "highway": "Autoroute",
+    "lat": 14.4469476,
+    "lon": -16.92233805
+  },
+  {
+    "id": "way/1227202070",
+    "name": "Pont routier",
+    "highway": "Route nationale",
+    "lat": 12.53805255,
+    "lon": -12.296042100000001
+  },
+  {
+    "id": "way/1239668444",
+    "name": "Route des Niayes",
+    "highway": "Route nationale",
+    "lat": 14.75670634,
+    "lon": -17.428705299999997
+  },
+  {
+    "id": "way/1243161066",
+    "name": "Pont routier",
+    "highway": "Route regionale",
+    "lat": 15.4718275,
+    "lon": -13.36040745
+  },
+  {
+    "id": "way/1250462584",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.43954185,
+    "lon": -12.204968000000001
+  },
+  {
+    "id": "way/1263451470",
+    "name": "Route des Niayes",
+    "highway": "Route regionale",
+    "lat": 14.728583,
+    "lon": -17.4571343
+  },
+  {
+    "id": "way/1333196841",
+    "name": "Route de Popenguine",
+    "highway": "Route nationale",
+    "lat": 14.572572766666667,
+    "lon": -17.054852033333333
+  },
+  {
+    "id": "way/1348628280",
+    "name": "Pont routier",
+    "highway": "Bretelle d'autoroute",
+    "lat": 14.40651725,
+    "lon": -16.71236675
+  },
+  {
+    "id": "way/1427297373",
+    "name": "Pont routier",
+    "highway": "Route principale",
+    "lat": 14.73509345,
+    "lon": -17.15126985
+  }
+]

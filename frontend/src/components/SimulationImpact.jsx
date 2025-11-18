@@ -1,17 +1,24 @@
-import React, { useState } from 'react';
-import { Calculator, TrendingUp, AlertCircle } from 'lucide-react';
-import AnimationMath from './AnimationMath';
-import ResultatsSimulation from './ResultatsSimulation';
-import { simulerImpactProjet } from '../services/api';
+import React, { useState } from "react";
+import {
+  Calculator,
+  TrendingUp,
+  AlertCircle,
+  Zap,
+  Target,
+  Sparkles,
+} from "lucide-react";
+import AnimationMath from "./AnimationMath";
+import ResultatsSimulation from "./ResultatsSimulation";
+import { simulerImpactProjet } from "../services/api";
 
 const SimulationImpact = () => {
   const [formData, setFormData] = useState({
-    nom: '',
-    type: '',
-    region: '',
-    budget: '',
-    duree: '',
-    superficie: ''
+    nom: "",
+    type: "",
+    region: "",
+    budget: "",
+    duree: "",
+    superficie: "",
   });
 
   const [isSimulating, setIsSimulating] = useState(false);
@@ -19,26 +26,37 @@ const SimulationImpact = () => {
   const [error, setError] = useState(null);
 
   const typesInfrastructure = [
-    { value: 'route', label: 'Route' },
-    { value: 'pont', label: 'Pont' },
-    { value: 'autoroute', label: 'Autoroute' },
-    { value: 'port', label: 'Port' },
-    { value: 'aeroport', label: 'Aéroport' },
-    { value: 'gare', label: 'Gare' },
-    { value: 'barrage', label: 'Barrage' }
+    { value: "route", label: "Route", icon: "🛣️" },
+    { value: "pont", label: "Pont", icon: "🌉" },
+    { value: "autoroute", label: "Autoroute", icon: "🛤️" },
+    { value: "port", label: "Port", icon: "⚓" },
+    { value: "aeroport", label: "Aéroport", icon: "✈️" },
+    { value: "gare", label: "Gare", icon: "🚉" },
+    { value: "barrage", label: "Barrage", icon: "🏗️" },
   ];
 
   const regions = [
-    'Dakar', 'Thiès', 'Diourbel', 'Fatick', 'Kaolack',
-    'Louga', 'Matam', 'Saint-Louis', 'Tambacounda',
-    'Kaffrine', 'Kédougou', 'Kolda', 'Sédhiou', 'Ziguinchor'
+    "Dakar",
+    "Thiès",
+    "Diourbel",
+    "Fatick",
+    "Kaolack",
+    "Louga",
+    "Matam",
+    "Saint-Louis",
+    "Tambacounda",
+    "Kaffrine",
+    "Kédougou",
+    "Kolda",
+    "Sédhiou",
+    "Ziguinchor",
   ];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -50,8 +68,15 @@ const SimulationImpact = () => {
 
     try {
       // Validation des champs
-      if (!formData.nom || !formData.type || !formData.region || !formData.budget || !formData.duree || !formData.superficie) {
-        throw new Error('Tous les champs sont requis');
+      if (
+        !formData.nom ||
+        !formData.type ||
+        !formData.region ||
+        !formData.budget ||
+        !formData.duree ||
+        !formData.superficie
+      ) {
+        throw new Error("Tous les champs sont requis");
       }
 
       // Conversion des données numériques
@@ -61,18 +86,18 @@ const SimulationImpact = () => {
         region: formData.region,
         budget: parseFloat(formData.budget),
         duree: parseInt(formData.duree),
-        superficie: parseFloat(formData.superficie)
+        superficie: parseFloat(formData.superficie),
       };
 
       // Appel API
       const response = await simulerImpactProjet(dataToSend);
 
       // Simulation du délai pour montrer l'animation (minimum 3 secondes)
-      await new Promise(resolve => setTimeout(resolve, 3000));
+      await new Promise((resolve) => setTimeout(resolve, 3000));
 
       setResultats(response);
     } catch (err) {
-      setError(err.message || 'Une erreur est survenue lors de la simulation');
+      setError(err.message || "Une erreur est survenue lors de la simulation");
     } finally {
       setIsSimulating(false);
     }
@@ -80,30 +105,51 @@ const SimulationImpact = () => {
 
   const resetForm = () => {
     setFormData({
-      nom: '',
-      type: '',
-      region: '',
-      budget: '',
-      duree: '',
-      superficie: ''
+      nom: "",
+      type: "",
+      region: "",
+      budget: "",
+      duree: "",
+      superficie: "",
     });
     setResultats(null);
     setError(null);
   };
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      {/* En-tête */}
-      <div className="bg-gradient-to-r from-primary to-secondary rounded-lg shadow-lg p-6 text-white">
-        <div className="flex items-center gap-3">
-          <Calculator className="w-8 h-8" />
-          <div>
-            <h2 className="text-2xl font-bold">Simulation d'Impact de Projet</h2>
-            <p className="text-white/90 mt-1">
-              Analysez l'impact potentiel d'un nouveau projet d'infrastructure sur les indicateurs territoriaux
-            </p>
+    <div className="space-y-8">
+      {/* Header Section with Gradient */}
+      <div className="relative bg-gradient-to-r from-cyan-900 via-blue-800 to-indigo-900 text-white shadow-2xl overflow-hidden rounded-2xl">
+        {/* Animated background */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500 rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
+          <div
+            className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl animate-pulse"
+            style={{ animationDelay: "1s" }}
+          ></div>
+        </div>
+
+        <div className="relative px-8 py-6">
+          <div className="flex items-center gap-4">
+            <div className="relative">
+              <div className="absolute inset-0 bg-cyan-500 rounded-2xl blur-xl opacity-50"></div>
+              <div className="relative bg-gradient-to-br from-cyan-500 to-blue-600 p-4 rounded-2xl shadow-2xl">
+                <Calculator className="w-8 h-8 text-white" strokeWidth={2.5} />
+              </div>
+            </div>
+            <div className="space-y-1">
+              <h1 className="text-3xl font-black tracking-tight drop-shadow-lg">
+                Simulation d'Impact de Projet
+              </h1>
+              <p className="text-cyan-200 font-medium flex items-center gap-2">
+                <Sparkles className="w-4 h-4" />
+                Analysez l'impact potentiel d'un nouveau projet d'infrastructure
+              </p>
+            </div>
           </div>
         </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent"></div>
       </div>
 
       {isSimulating ? (
@@ -113,217 +159,301 @@ const SimulationImpact = () => {
       ) : (
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Formulaire */}
-          <div className="card bg-base-100 shadow-xl">
-            <div className="card-body">
-              <h3 className="card-title text-primary flex items-center gap-2">
-                <TrendingUp className="w-5 h-5" />
-                Informations du Projet
-              </h3>
+          <div className="group relative">
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Nom du projet */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-semibold">Nom du Projet</span>
-                  </label>
-                  <input
-                    type="text"
-                    name="nom"
-                    value={formData.nom}
-                    onChange={handleChange}
-                    placeholder="Ex: Pont de Fatick"
-                    className="input input-bordered w-full"
-                    required
-                  />
-                </div>
-
-                {/* Type d'infrastructure */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-semibold">Type d'Infrastructure</span>
-                  </label>
-                  <select
-                    name="type"
-                    value={formData.type}
-                    onChange={handleChange}
-                    className="select select-bordered w-full"
-                    required
-                  >
-                    <option value="">Sélectionnez un type</option>
-                    {typesInfrastructure.map(type => (
-                      <option key={type.value} value={type.value}>
-                        {type.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Région */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-semibold">Région</span>
-                  </label>
-                  <select
-                    name="region"
-                    value={formData.region}
-                    onChange={handleChange}
-                    className="select select-bordered w-full"
-                    required
-                  >
-                    <option value="">Sélectionnez une région</option>
-                    {regions.map(region => (
-                      <option key={region} value={region}>
-                        {region}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Budget */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-semibold">Budget (millions FCFA)</span>
-                  </label>
-                  <input
-                    type="number"
-                    name="budget"
-                    value={formData.budget}
-                    onChange={handleChange}
-                    placeholder="Ex: 5000"
-                    min="0"
-                    step="0.01"
-                    className="input input-bordered w-full"
-                    required
-                  />
-                </div>
-
-                {/* Durée */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-semibold">Durée (mois)</span>
-                  </label>
-                  <input
-                    type="number"
-                    name="duree"
-                    value={formData.duree}
-                    onChange={handleChange}
-                    placeholder="Ex: 24"
-                    min="1"
-                    className="input input-bordered w-full"
-                    required
-                  />
-                </div>
-
-                {/* Superficie */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text font-semibold">Superficie/Taille (km ou m²)</span>
-                  </label>
-                  <input
-                    type="number"
-                    name="superficie"
-                    value={formData.superficie}
-                    onChange={handleChange}
-                    placeholder="Ex: 2.5"
-                    min="0"
-                    step="0.01"
-                    className="input input-bordered w-full"
-                    required
-                  />
-                </div>
-
-                {/* Message d'erreur */}
-                {error && (
-                  <div className="alert alert-error">
-                    <AlertCircle className="w-5 h-5" />
-                    <span>{error}</span>
+            <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
+              <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-cyan-50 to-blue-50">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl shadow-lg">
+                    <TrendingUp
+                      className="w-5 h-5 text-white"
+                      strokeWidth={2.5}
+                    />
                   </div>
-                )}
-
-                {/* Boutons */}
-                <div className="flex gap-3 pt-4">
-                  <button
-                    type="submit"
-                    className="btn btn-primary flex-1"
-                    disabled={isSimulating}
-                  >
-                    <Calculator className="w-4 h-4" />
-                    Lancer la Simulation
-                  </button>
-                  <button
-                    type="button"
-                    onClick={resetForm}
-                    className="btn btn-outline"
-                  >
-                    Réinitialiser
-                  </button>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-800">
+                      Informations du Projet
+                    </h3>
+                    <p className="text-sm text-slate-600 mt-0.5">
+                      Complétez tous les champs requis
+                    </p>
+                  </div>
                 </div>
-              </form>
+              </div>
+
+              <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  {/* Nom du projet */}
+                  <div>
+                    <label className="block text-sm font-bold text-slate-800 mb-2">
+                      Nom du Projet
+                    </label>
+                    <input
+                      type="text"
+                      name="nom"
+                      value={formData.nom}
+                      onChange={handleChange}
+                      placeholder="Ex: Pont de Fatick"
+                      className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all font-semibold"
+                      required
+                    />
+                  </div>
+
+                  {/* Type d'infrastructure */}
+                  <div>
+                    <label className="block text-sm font-bold text-slate-800 mb-2">
+                      Type d'Infrastructure
+                    </label>
+                    <select
+                      name="type"
+                      value={formData.type}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all font-semibold"
+                      required
+                    >
+                      <option value="">Sélectionnez un type</option>
+                      {typesInfrastructure.map((type) => (
+                        <option key={type.value} value={type.value}>
+                          {type.icon} {type.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Région */}
+                  <div>
+                    <label className="block text-sm font-bold text-slate-800 mb-2">
+                      Région
+                    </label>
+                    <select
+                      name="region"
+                      value={formData.region}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all font-semibold"
+                      required
+                    >
+                      <option value="">Sélectionnez une région</option>
+                      {regions.map((region) => (
+                        <option key={region} value={region}>
+                          {region}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Budget */}
+                  <div>
+                    <label className="block text-sm font-bold text-slate-800 mb-2">
+                      Budget (millions FCFA)
+                    </label>
+                    <input
+                      type="number"
+                      name="budget"
+                      value={formData.budget}
+                      onChange={handleChange}
+                      placeholder="Ex: 5000"
+                      min="0"
+                      step="0.01"
+                      className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all font-semibold"
+                      required
+                    />
+                  </div>
+
+                  {/* Durée */}
+                  <div>
+                    <label className="block text-sm font-bold text-slate-800 mb-2">
+                      Durée (mois)
+                    </label>
+                    <input
+                      type="number"
+                      name="duree"
+                      value={formData.duree}
+                      onChange={handleChange}
+                      placeholder="Ex: 24"
+                      min="1"
+                      className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all font-semibold"
+                      required
+                    />
+                  </div>
+
+                  {/* Superficie */}
+                  <div>
+                    <label className="block text-sm font-bold text-slate-800 mb-2">
+                      Superficie/Taille (km ou m²)
+                    </label>
+                    <input
+                      type="number"
+                      name="superficie"
+                      value={formData.superficie}
+                      onChange={handleChange}
+                      placeholder="Ex: 2.5"
+                      min="0"
+                      step="0.01"
+                      className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all font-semibold"
+                      required
+                    />
+                  </div>
+
+                  {/* Message d'erreur */}
+                  {error && (
+                    <div className="bg-gradient-to-br from-red-50 to-pink-50 border-2 border-red-200 rounded-xl p-4 flex items-start gap-3">
+                      <AlertCircle
+                        className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"
+                        strokeWidth={2.5}
+                      />
+                      <p className="text-sm font-semibold text-red-700">
+                        {error}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Boutons */}
+                  <div className="flex gap-3 pt-4">
+                    <button
+                      type="submit"
+                      className="flex-1 px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-xl hover:from-cyan-600 hover:to-blue-700 shadow-lg hover:shadow-cyan-500/50 transition-all flex items-center justify-center gap-2"
+                      disabled={isSimulating}
+                    >
+                      <Zap className="w-5 h-5" strokeWidth={2.5} />
+                      Lancer la Simulation
+                    </button>
+                    <button
+                      type="button"
+                      onClick={resetForm}
+                      className="px-6 py-3.5 bg-white border-2 border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-all"
+                    >
+                      Réinitialiser
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
 
           {/* Informations et Guide */}
-          <div className="space-y-4">
+          <div className="space-y-6">
             {/* Guide d'utilisation */}
-            <div className="card bg-base-100 shadow-xl">
-              <div className="card-body">
-                <h3 className="card-title text-secondary">Guide d'Utilisation</h3>
-                <ul className="space-y-2 text-sm">
-                  <li className="flex items-start gap-2">
-                    <span className="badge badge-primary badge-sm mt-0.5">1</span>
-                    <span>Remplissez tous les champs du formulaire avec les informations du projet</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="badge badge-primary badge-sm mt-0.5">2</span>
-                    <span>Cliquez sur "Lancer la Simulation" pour démarrer l'analyse</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="badge badge-primary badge-sm mt-0.5">3</span>
-                    <span>Observez l'animation pendant le calcul des impacts</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="badge badge-primary badge-sm mt-0.5">4</span>
-                    <span>Consultez les résultats détaillés et les recommandations</span>
-                  </li>
-                </ul>
+            <div className="group relative">
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
+
+              <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-emerald-50 to-teal-50">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl shadow-lg">
+                      <Target
+                        className="w-5 h-5 text-white"
+                        strokeWidth={2.5}
+                      />
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-800">
+                      Guide d'Utilisation
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
+                  <ul className="space-y-3">
+                    {[
+                      "Remplissez tous les champs du formulaire avec les informations du projet",
+                      'Cliquez sur "Lancer la Simulation" pour démarrer l\'analyse',
+                      "Observez l'animation pendant le calcul des impacts",
+                      "Consultez les résultats détaillés et les recommandations",
+                    ].map((text, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-3 group/item"
+                      >
+                        <span className="flex-shrink-0 w-7 h-7 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-lg flex items-center justify-center text-sm font-black shadow-lg group-hover/item:scale-110 transition-transform">
+                          {idx + 1}
+                        </span>
+                        <span className="text-sm font-semibold text-slate-700 pt-1">
+                          {text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
 
             {/* Indicateurs calculés */}
-            <div className="card bg-gradient-to-br from-primary/10 to-secondary/10 shadow-xl">
-              <div className="card-body">
-                <h3 className="card-title text-primary">Indicateurs Calculés</h3>
-                <div className="space-y-3 text-sm">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                    <span className="font-semibold">Accessibilité</span>
-                    <span className="text-xs opacity-70">- Impact sur la mobilité et les transports</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                    <span className="font-semibold">Emploi</span>
-                    <span className="text-xs opacity-70">- Création d'emplois directs et indirects</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-amber-500 rounded-full"></div>
-                    <span className="font-semibold">Services</span>
-                    <span className="text-xs opacity-70">- Amélioration de l'accès aux services</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-                    <span className="font-semibold">Économie</span>
-                    <span className="text-xs opacity-70">- Impact économique régional</span>
-                  </div>
+            <div className="group relative">
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
+
+              <div className="relative bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl shadow-xl border-2 border-purple-200 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                <div className="px-6 py-5 border-b-2 border-purple-200 bg-gradient-to-r from-purple-100 to-pink-100">
+                  <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <Sparkles
+                      className="w-5 h-5 text-purple-600"
+                      strokeWidth={2.5}
+                    />
+                    Indicateurs Calculés
+                  </h3>
+                </div>
+
+                <div className="p-6 space-y-4">
+                  {[
+                    {
+                      color: "blue",
+                      label: "Accessibilité",
+                      desc: "Impact sur la mobilité et les transports",
+                    },
+                    {
+                      color: "emerald",
+                      label: "Emploi",
+                      desc: "Création d'emplois directs et indirects",
+                    },
+                    {
+                      color: "amber",
+                      label: "Services",
+                      desc: "Amélioration de l'accès aux services",
+                    },
+                    {
+                      color: "purple",
+                      label: "Économie",
+                      desc: "Impact économique régional",
+                    },
+                  ].map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:border-purple-300 hover:shadow-lg transition-all"
+                    >
+                      <div
+                        className={`w-3 h-3 bg-${item.color}-500 rounded-full mt-1.5 shadow-lg`}
+                      ></div>
+                      <div className="flex-1">
+                        <p className="font-bold text-slate-800 text-sm">
+                          {item.label}
+                        </p>
+                        <p className="text-xs text-slate-600 mt-0.5">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
             {/* Note importante */}
-            <div className="alert alert-info">
-              <AlertCircle className="w-5 h-5" />
-              <div className="text-sm">
-                <p className="font-semibold">Note importante</p>
-                <p>Les résultats sont basés sur des modèles prédictifs et doivent être considérés comme des estimations.</p>
+            <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-xl p-5 shadow-lg">
+              <div className="flex items-start gap-3">
+                <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <AlertCircle
+                    className="w-5 h-5 text-white"
+                    strokeWidth={2.5}
+                  />
+                </div>
+                <div>
+                  <p className="font-bold text-slate-800 mb-1">
+                    Note importante
+                  </p>
+                  <p className="text-sm text-slate-700 font-medium">
+                    Les résultats sont basés sur des modèles prédictifs et
+                    doivent être considérés comme des estimations.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

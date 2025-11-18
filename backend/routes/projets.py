@@ -9,6 +9,7 @@ from database import get_db
 from models import Projet
 from schemas import ProjetSchema, ProjetCreateSchema
 from config import APIMessages
+from services.neo4j_sync import upsert_projet, delete_projet as neo4j_delete_projet
 
 router = APIRouter()
 
@@ -55,6 +56,7 @@ def create_projet(projet: ProjetCreateSchema, db: Session = Depends(get_db)):
     db.add(db_projet)
     db.commit()
     db.refresh(db_projet)
+    upsert_projet(db_projet)
     return db_projet
 
 
@@ -76,6 +78,7 @@ def update_projet(
     
     db.commit()
     db.refresh(db_projet)
+    upsert_projet(db_projet)
     return db_projet
 
 
@@ -90,6 +93,7 @@ def delete_projet(projet_id: int, db: Session = Depends(get_db)):
     
     db.delete(db_projet)
     db.commit()
+    neo4j_delete_projet(projet_id)
     return None
 
 
