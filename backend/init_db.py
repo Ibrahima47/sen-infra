@@ -279,9 +279,13 @@ def seed_tendance_degradation(db: Session) -> None:
     logger.info("Série de tendance de dégradation créée.")
 
 
-def main() -> None:
+def seed_demo_data(create_schema: bool = True) -> None:
+    """
+    Expose l'initialisation pour le CLI et pour l'application (évite la duplication).
+    """
     validate_config()
-    Base.metadata.create_all(bind=engine)
+    if create_schema:
+        Base.metadata.create_all(bind=engine)
 
     with SessionLocal() as db:
         seed_infrastructures(db)
@@ -294,6 +298,10 @@ def main() -> None:
         settings.API_HOST,
         settings.API_PORT,
     )
+
+
+def main() -> None:
+    seed_demo_data(create_schema=True)
 
 
 if __name__ == "__main__":
