@@ -103,7 +103,7 @@ htmlcov/
 # ========================================
 # Uploads et fichiers temporaires
 # ========================================
-# uploads/*
+uploads/*
 !uploads/.gitkeep
 exports/*
 !exports/.gitkeep
