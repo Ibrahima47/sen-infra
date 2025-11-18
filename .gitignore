@@ -103,7 +103,7 @@ htmlcov/
 # ========================================
 # Uploads et fichiers temporaires
 # ========================================
-uploads/*
+# uploads/*
 !uploads/.gitkeep
 exports/*
 !exports/.gitkeep
@@ -142,3 +142,4 @@ Desktop.ini
 .cache/
 CLAUDE*
 documentation/
+TODO.md
