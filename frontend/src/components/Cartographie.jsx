@@ -177,26 +177,32 @@ const Cartographie = () => {
     setGalleryModalOpen(false);
   }, [selectedMarker?.id]);
 
-  const stats = useMemo(() => {
-    const types = markers.reduce((acc, marker) => {
+  const computeStats = (list) => {
+    const types = list.reduce((acc, marker) => {
       acc[marker.type] = (acc[marker.type] || 0) + 1;
       return acc;
     }, {});
 
-    const risqueTotal = markers.reduce(
+    const risqueTotal = list.reduce(
       (sum, marker) => sum + (marker.risque || 0),
       0
     );
 
     return {
-      total: markers.length,
+      total: list.length,
       types,
-      critiques: markers.filter((marker) => (marker.risque || 0) >= 70).length,
-      risqueMoyen: markers.length
-        ? Math.round((risqueTotal / markers.length) * 10) / 10
+      critiques: list.filter((marker) => (marker.risque || 0) >= 70).length,
+      risqueMoyen: list.length
+        ? Math.round((risqueTotal / list.length) * 10) / 10
         : 0,
     };
-  }, [markers]);
+  };
+
+  const stats = useMemo(() => computeStats(markers), [markers]);
+  const filteredStats = useMemo(
+    () => computeStats(filteredMarkers),
+    [filteredMarkers]
+  );
 
   const regionsOptions = [
     "Toutes",
@@ -690,7 +696,7 @@ const Cartographie = () => {
                       Total infrastructures
                     </div>
                     <div className="text-4xl font-black text-blue-700">
-                      {stats.total}
+                      {filteredStats.total}
                     </div>
                   </div>
                   <div className="bg-gradient-to-br from-red-50 to-pink-50 p-5 rounded-xl border-2 border-red-200">
@@ -698,7 +704,7 @@ const Cartographie = () => {
                       Infrastructures critiques
                     </div>
                     <div className="text-4xl font-black text-red-700">
-                      {stats.critiques}
+                      {filteredStats.critiques}
                     </div>
                   </div>
                   <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-xl border-2 border-amber-200">
@@ -706,7 +712,7 @@ const Cartographie = () => {
                       Risque moyen
                     </div>
                     <div className="text-4xl font-black text-amber-700">
-                      {stats.risqueMoyen}%
+                      {filteredStats.risqueMoyen}%
                     </div>
                   </div>
                 </div>
@@ -716,7 +722,7 @@ const Cartographie = () => {
                     Répartition par type
                   </h4>
                   <div className="space-y-3 max-h-64 overflow-auto pr-2">
-                    {Object.entries(stats.types).map(([type, count]) => (
+                    {Object.entries(filteredStats.types).map(([type, count]) => (
                       <div
                         key={type}
                         className="flex items-center justify-between"
