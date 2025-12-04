@@ -21,16 +21,44 @@ import {
 } from "lucide-react";
 
 const Predictif = ({ data }) => {
+  const costFormatter = useMemo(
+    () =>
+      new Intl.NumberFormat("fr-FR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }),
+    []
+  );
+
+  const formatMaintenanceCost = (value) => {
+    if (value === null || value === undefined) return "Coût à estimer";
+
+    if (typeof value === "number") {
+      return `${costFormatter.format(value)} Mds FCFA`;
+    }
+
+    const normalized = value.toString().replace(/\s+/g, "").toLowerCase();
+    const match = normalized.match(/([\d.,]+)/);
+    if (!match) return "Coût à estimer";
+
+    const amount = parseFloat(match[1].replace(",", "."));
+    if (Number.isNaN(amount)) return "Coût à estimer";
+
+    const valueInBillions =
+      normalized.includes("mds") || normalized.includes("milliard")
+        ? amount
+        : normalized.includes("m")
+          ? amount / 1000
+          : amount;
+
+    return `${costFormatter.format(valueInBillions)} Mds FCFA`;
+  };
+
   // Logique dynamique de dev avec useMemo
   const recommendations = useMemo(() => {
     if (!data?.routes?.length) {
       return [];
     }
-
-    const formatter = new Intl.NumberFormat("fr-FR", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
 
     return [...data.routes]
       .sort((a, b) => (b.risque || 0) - (a.risque || 0))
@@ -45,13 +73,11 @@ const Predictif = ({ data }) => {
             : route.risque >= 60
               ? "Haute"
               : "Modérée",
-        cout: route.coutMaintenance
-          ? `${formatter.format(route.coutMaintenance)} Mds FCFA`
-          : "Coût à estimer",
+        cout: formatMaintenanceCost(route.coutMaintenance),
         delai:
           route.etat === "Critique" ? "Intervention immédiate" : "≤ 3 mois",
       }));
-  }, [data.routes]);
+  }, [costFormatter, data?.routes]);
 
   return (
     <div className="space-y-8">
