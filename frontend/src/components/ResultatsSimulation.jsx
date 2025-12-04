@@ -40,6 +40,62 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
     indicateurs_cles,
   } = resultats;
 
+  const indicatorDescriptions = {
+    Accessibilité:
+      "Qualité d'accès aux services et infrastructures pour les usagers.",
+    Emploi: "Capacité du projet à créer ou soutenir des emplois locaux.",
+    Services:
+      "Amélioration de l'accès aux services essentiels (santé, éducation...).",
+    Économie:
+      "Contribution au développement économique et à la croissance locale.",
+  };
+
+  const renderComparisonTooltip = ({ active, payload, label }) => {
+    if (!active || !payload || !payload.length) return null;
+    return (
+      <div className="rounded-xl border border-slate-200 bg-white shadow-xl px-4 py-3 max-w-xs">
+        <p className="text-sm font-black text-slate-800 mb-1">{label}</p>
+        <p className="text-xs text-slate-500 font-semibold mb-2">
+          {indicatorDescriptions[label] || "Indicateur d'impact"}
+        </p>
+        {payload.map((entry) => (
+          <div
+            key={entry.dataKey}
+            className="flex items-center justify-between text-sm font-semibold text-slate-700"
+          >
+            <span
+              className="flex items-center gap-2"
+              style={{ color: entry.fill || entry.color }}
+            >
+              <span
+                className="w-2.5 h-2.5 rounded-full inline-block"
+                style={{ background: entry.fill || entry.color }}
+              ></span>
+              {entry.name}
+            </span>
+            <span>{entry.value}</span>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  const renderRadarTooltip = ({ active, payload }) => {
+    if (!active || !payload || !payload.length) return null;
+    const { indicateur, valeur } = payload[0].payload;
+    return (
+      <div className="rounded-xl border border-slate-200 bg-white shadow-xl px-4 py-3 max-w-xs">
+        <p className="text-sm font-black text-slate-800 mb-1">{indicateur}</p>
+        <p className="text-xs text-slate-500 font-semibold mb-2">
+          {indicatorDescriptions[indicateur] || "Indicateur d'impact"}
+        </p>
+        <p className="text-sm font-bold text-slate-700">
+          Score prévisionnel: {valeur}
+        </p>
+      </div>
+    );
+  };
+
   // Données pour le graphique de comparaison avant/après
   const dataComparaison = [
     {
@@ -273,20 +329,7 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
                     stroke="#94a3b8"
                     tick={{ fill: "#64748b", fontSize: 12, fontWeight: 600 }}
                   />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#ffffff",
-                      border: "1px solid #e2e8f0",
-                      borderRadius: "12px",
-                      boxShadow: "0 10px 25px -5px rgb(0 0 0 / 0.1)",
-                      padding: "12px 16px",
-                    }}
-                    labelStyle={{
-                      color: "#1e293b",
-                      fontWeight: "700",
-                      marginBottom: "6px",
-                    }}
-                  />
+                  <Tooltip content={renderComparisonTooltip} />
                   <Legend
                     wrapperStyle={{ paddingTop: "20px" }}
                     iconType="circle"
@@ -348,15 +391,7 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
                     fillOpacity={0.6}
                     strokeWidth={2}
                   />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#ffffff",
-                      border: "1px solid #e2e8f0",
-                      borderRadius: "12px",
-                      boxShadow: "0 10px 25px -5px rgb(0 0 0 / 0.1)",
-                      padding: "12px 16px",
-                    }}
-                  />
+                  <Tooltip content={renderRadarTooltip} />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
