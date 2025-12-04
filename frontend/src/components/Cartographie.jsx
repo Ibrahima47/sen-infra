@@ -98,7 +98,7 @@ const Cartographie = () => {
     const loadMarkers = async () => {
       try {
         setLoading(true);
-        const infrastructures = await fetchInfrastructures({ limit: 200 });
+        const infrastructures = await fetchInfrastructures({ limit: 1000 });
         if (!isMounted) return;
 
         const normalized = infrastructures

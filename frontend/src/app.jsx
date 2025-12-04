@@ -9,6 +9,7 @@ import Projets from "./components/Projets";
 import Territoire from "./components/Territoire";
 import SimulationImpact from "./components/SimulationImpact";
 import { generateInfrastructureData } from "./data/mockData";
+import { fetchInfrastructures } from "./services/api";
 
 /**
  * Composant principal de l'application SENInfra
@@ -39,13 +40,26 @@ const App = () => {
         // Simuler un délai de chargement (retirer en production)
         await new Promise((resolve) => setTimeout(resolve, 500));
 
-        // Charger les données mockées
-        // TODO: Remplacer par des appels API réels
-        // const response = await fetch('/api/dashboard-data');
-        // const data = await response.json();
+        // Charger les données mockées puis les enrichir avec les données réelles
         const mockData = generateInfrastructureData();
 
-        setData(mockData);
+        let infraCount = null;
+        try {
+          const infrastructures = await fetchInfrastructures({ limit: 1000 });
+          infraCount = Array.isArray(infrastructures)
+            ? infrastructures.length
+            : null;
+        } catch (apiErr) {
+          console.warn("API infrastructures indisponible, usage des mocks:", apiErr);
+        }
+
+        setData({
+          ...mockData,
+          stats: {
+            ...mockData.stats,
+            totalInfra: infraCount ?? mockData.stats.totalInfra,
+          },
+        });
         setError(null);
       } catch (err) {
         console.error("Erreur lors du chargement des données:", err);

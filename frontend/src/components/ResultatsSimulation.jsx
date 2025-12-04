@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   BarChart,
   Bar,
@@ -39,6 +39,11 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
     recommandations,
     indicateurs_cles,
   } = resultats;
+
+  const [scoreTooltipVisible, setScoreTooltipVisible] = useState(false);
+  const scoreTooltipTimer = useRef(null);
+  const [indicatorTooltip, setIndicatorTooltip] = useState(null);
+  const indicatorTooltipTimer = useRef(null);
 
   const indicatorDescriptions = {
     Accessibilité:
@@ -95,6 +100,75 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
       </div>
     );
   };
+
+  const formatPercent = (value) =>
+    Number.isFinite(value) ? value.toFixed(2) : "N/A";
+
+  const renderScoreTooltip = () => (
+    <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-md shadow-xl px-4 py-3 max-w-xs">
+      <p className="text-sm font-black text-slate-800 mb-2">
+        Calcul du score global
+      </p>
+      <ul className="text-xs text-slate-600 font-semibold space-y-1 list-disc list-inside">
+        <li>Moyenne pondérée des critères: Accessibilité, Emploi, Services, Économie</li>
+        <li>Scores plafonnés à 99% puis limités à 85% max</li>
+        <li>Ajustements selon l'impact régional simulé</li>
+      </ul>
+    </div>
+  );
+
+  const renderIndicateurTooltip = (title, items) => (
+    <div className="rounded-xl border border-slate-200 bg-white/90 backdrop-blur-md shadow-xl px-4 py-3 max-w-xs">
+      <p className="text-sm font-black text-slate-800 mb-2">{title}</p>
+      <ul className="text-xs text-slate-600 font-semibold space-y-1 list-disc list-inside">
+        {items.map((item, idx) => (
+          <li key={idx}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+
+  const clearTimer = (timerRef) => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  const handleScoreEnter = () => {
+    clearTimer(scoreTooltipTimer);
+    setScoreTooltipVisible(true);
+    scoreTooltipTimer.current = setTimeout(() => {
+      setScoreTooltipVisible(false);
+      scoreTooltipTimer.current = null;
+    }, 3000);
+  };
+
+  const handleScoreLeave = () => {
+    clearTimer(scoreTooltipTimer);
+    setScoreTooltipVisible(false);
+  };
+
+  const showIndicatorTooltip = (key) => {
+    clearTimer(indicatorTooltipTimer);
+    setIndicatorTooltip(key);
+    indicatorTooltipTimer.current = setTimeout(() => {
+      setIndicatorTooltip(null);
+      indicatorTooltipTimer.current = null;
+    }, 3000);
+  };
+
+  const hideIndicatorTooltip = () => {
+    clearTimer(indicatorTooltipTimer);
+    setIndicatorTooltip(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      clearTimer(scoreTooltipTimer);
+      clearTimer(indicatorTooltipTimer);
+    };
+  }, []);
 
   // Données pour le graphique de comparaison avant/après
   const dataComparaison = [
@@ -258,7 +332,7 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
         ></div>
 
         <div
-          className={`relative bg-gradient-to-br ${getScoreColor(score_global)} rounded-2xl shadow-2xl overflow-hidden`}
+          className={`relative bg-gradient-to-br ${getScoreColor(score_global)} rounded-2xl shadow-2xl overflow-visible`}
         >
           <div className="px-8 py-10">
             <div className="flex items-center justify-between flex-wrap gap-6">
@@ -271,12 +345,22 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
                 </p>
               </div>
               <div className="text-center space-y-4">
-                <div className="relative">
+                <div
+                  className="relative inline-block"
+                  title="Score global"
+                  onMouseEnter={handleScoreEnter}
+                  onMouseLeave={handleScoreLeave}
+                >
                   <div className="absolute inset-0 bg-white/20 rounded-2xl blur-xl"></div>
                   <div className="relative text-8xl font-black text-white drop-shadow-2xl">
                     {score_global}
                     <span className="text-3xl">/100</span>
                   </div>
+                  {scoreTooltipVisible && (
+                    <div className="absolute inset-x-0 -top-3 pointer-events-none z-20">
+                      {renderScoreTooltip()}
+                    </div>
+                  )}
                 </div>
                 <div
                   className={`inline-flex items-center gap-2 px-6 py-3 ${scoreBadge.bg} border-2 ${scoreBadge.text} rounded-xl shadow-lg font-black text-lg`}
@@ -423,7 +507,7 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
                     </p>
                     <div className="flex items-baseline gap-2">
                       <div className="text-4xl font-black text-slate-800">
-                        {item["Après"]}
+                        {formatPercent(item["Après"])}
                       </div>
                       <div className="flex items-center gap-1">
                         {getDeltaIcon(item.delta)}
@@ -431,17 +515,19 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
                           className={`text-sm font-black ${item.delta > 0 ? "text-emerald-600" : "text-red-600"}`}
                         >
                           {item.delta > 0 ? "+" : ""}
-                          {item.delta}
+                          {formatPercent(item.delta)}
                         </span>
                       </div>
                     </div>
                     <p className="text-xs text-slate-500 font-semibold">
-                      Actuel: {item["Avant"]}
+                      Actuel: {formatPercent(item["Avant"])}
                     </p>
                     <div className="w-full bg-slate-200 rounded-full h-3 overflow-hidden shadow-inner">
                       <div
                         className="bg-gradient-to-r from-emerald-500 to-teal-600 h-3 rounded-full transition-all duration-1000"
-                        style={{ width: `${item["Après"]}%` }}
+                        style={{
+                          width: `${Number.isFinite(item["Après"]) ? item["Après"].toFixed(2) : 0}%`,
+                        }}
                       ></div>
                     </div>
                   </div>
@@ -466,7 +552,20 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
 
             <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="group/stat bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-200 hover:shadow-xl transition-all">
+                <div
+                  className="group/stat bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-200 hover:shadow-xl transition-all relative"
+                  onMouseEnter={() => showIndicatorTooltip("emplois")}
+                  onMouseLeave={hideIndicatorTooltip}
+                >
+                  {indicatorTooltip === "emplois" && (
+                    <div className="absolute right-4 top-4 z-20">
+                      {renderIndicateurTooltip("Emplois créés", [
+                        "Projection basée sur le potentiel sectoriel et la durée du projet",
+                        "Ratio emplois / budget calibré sur les projets similaires",
+                        "Limité pour rester cohérent avec le bassin d'emploi local",
+                      ])}
+                    </div>
+                  )}
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover/stat:scale-110 transition-transform">
                       <Users className="w-6 h-6 text-white" strokeWidth={2.5} />
@@ -486,7 +585,20 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
                   </div>
                 </div>
 
-                <div className="group/stat bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border-2 border-emerald-200 hover:shadow-xl transition-all">
+                <div
+                  className="group/stat bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border-2 border-emerald-200 hover:shadow-xl transition-all relative"
+                  onMouseEnter={() => showIndicatorTooltip("retombees")}
+                  onMouseLeave={hideIndicatorTooltip}
+                >
+                  {indicatorTooltip === "retombees" && (
+                    <div className="absolute right-4 top-4 z-20">
+                      {renderIndicateurTooltip("Retombées économiques", [
+                        "Calcul via un multiplicateur économique appliqué au budget",
+                        "Prend en compte l'effet direct et indirect sur la région",
+                        "Plafonné pour rester réaliste sur 6-12 mois",
+                      ])}
+                    </div>
+                  )}
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg group-hover/stat:scale-110 transition-transform">
                       <span className="text-xs font-black text-white tracking-wide">
@@ -507,7 +619,20 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
                   </div>
                 </div>
 
-                <div className="group/stat bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border-2 border-amber-200 hover:shadow-xl transition-all">
+                <div
+                  className="group/stat bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border-2 border-amber-200 hover:shadow-xl transition-all relative"
+                  onMouseEnter={() => showIndicatorTooltip("population")}
+                  onMouseLeave={hideIndicatorTooltip}
+                >
+                  {indicatorTooltip === "population" && (
+                    <div className="absolute right-4 top-4 z-20">
+                      {renderIndicateurTooltip("Population bénéficiaire", [
+                        "Estimée à partir de la population régionale et du périmètre du projet",
+                        "Corrigée par un taux de couverture des services",
+                        "Bornée pour ne pas dépasser la population régionale",
+                      ])}
+                    </div>
+                  )}
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg group-hover/stat:scale-110 transition-transform">
                       <TrendingUp

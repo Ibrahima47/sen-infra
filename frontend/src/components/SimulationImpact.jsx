@@ -11,6 +11,75 @@ import AnimationMath from "./AnimationMath";
 import ResultatsSimulation from "./ResultatsSimulation";
 import { simulerImpactProjet } from "../services/api";
 
+const NATIONAL_POPULATION = 18_000_000;
+const REGION_POPULATION = {
+  Dakar: 3_990_000,
+  "Thiès": 2_060_000,
+  Diourbel: 1_800_000,
+  Fatick: 870_000,
+  Kaolack: 1_160_000,
+  Louga: 1_010_000,
+  Matam: 739_000,
+  "Saint-Louis": 1_110_000,
+  Tambacounda: 950_000,
+  Kaffrine: 751_000,
+  "Kédougou": 184_000,
+  Kolda: 950_000,
+  "Sédhiou": 765_000,
+  Ziguinchor: 694_000,
+};
+
+const clampPercent = (value) => {
+  if (value === null || value === undefined) return 0;
+  return Math.min(Math.max(value, 0), 99);
+};
+
+const clampScoreGlobal = (score) => {
+  if (!Number.isFinite(score)) return null;
+  return Math.min(Math.max(score, 0), 85);
+};
+
+const normalizeResultats = (resultats, region) => {
+  const regionPop = REGION_POPULATION[region] || NATIONAL_POPULATION;
+  const safePop =
+    typeof resultats?.indicateurs_cles?.population_beneficiaire === "number"
+      ? Math.min(resultats.indicateurs_cles.population_beneficiaire, regionPop)
+      : null;
+  const safeJobs =
+    typeof resultats?.indicateurs_cles?.emplois_crees === "number"
+      ? Math.min(resultats.indicateurs_cles.emplois_crees, 999)
+      : null;
+
+  const clampImpact = (impact = {}) => ({
+    accessibilite: clampPercent(impact.accessibilite),
+    emploi: clampPercent(impact.emploi),
+    services: clampPercent(impact.services),
+    economie: clampPercent(impact.economie),
+  });
+
+  const impact_actuel = clampImpact(resultats?.impact_actuel);
+  const impact_previsionnel = clampImpact(resultats?.impact_previsionnel);
+  const delta = {
+    accessibilite: impact_previsionnel.accessibilite - impact_actuel.accessibilite,
+    emploi: impact_previsionnel.emploi - impact_actuel.emploi,
+    services: impact_previsionnel.services - impact_actuel.services,
+    economie: impact_previsionnel.economie - impact_actuel.economie,
+  };
+
+  return {
+    ...resultats,
+    impact_actuel,
+    impact_previsionnel,
+    delta,
+    indicateurs_cles: {
+      ...resultats?.indicateurs_cles,
+      population_beneficiaire: safePop,
+      emplois_crees: safeJobs,
+    },
+    score_global: clampScoreGlobal(resultats?.score_global),
+  };
+};
+
 const SimulationImpact = () => {
   const [formData, setFormData] = useState({
     nom: "",
@@ -95,7 +164,7 @@ const SimulationImpact = () => {
       // Simulation du délai pour montrer l'animation (minimum 3 secondes)
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
-      setResultats(response);
+      setResultats(normalizeResultats(response, dataToSend.region));
     } catch (err) {
       setError(err.message || "Une erreur est survenue lors de la simulation");
     } finally {
