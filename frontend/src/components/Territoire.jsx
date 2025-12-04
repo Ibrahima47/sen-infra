@@ -38,6 +38,68 @@ const Territoire = ({ data }) => {
   const [itineraireLoading, setItineraireLoading] = useState(false);
   const [itineraireError, setItineraireError] = useState(null);
 
+  const indicatorDescriptions = {
+    Accessibilité:
+      "Qualité d'accès aux services et infrastructures pour les usagers.",
+    Emploi: "Capacité du projet à créer ou soutenir des emplois locaux.",
+    Services:
+      "Amélioration de l'accès aux services essentiels (santé, éducation...).",
+  };
+
+  const renderLegend = ({ payload }) => {
+    if (!payload) return null;
+    return (
+      <div className="flex flex-wrap gap-4 pt-4">
+        {payload.map((entry) => (
+          <div
+            key={entry.dataKey}
+            className="flex items-center gap-2 text-sm font-semibold text-slate-700"
+            title={indicatorDescriptions[entry.value] || "Indicateur territorial"}
+          >
+            <span
+              className="w-2.5 h-2.5 rounded-full"
+              style={{ background: entry.color || entry.payload?.fill }}
+            ></span>
+            <span>{entry.value}</span>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  const renderIndicatorTooltip = ({ active, payload, label }) => {
+    if (!active || !payload || !payload.length) return null;
+    return (
+      <div className="rounded-xl border border-slate-200/70 bg-white/90 backdrop-blur-md shadow-xl px-4 py-3 max-w-xs">
+        <p className="text-sm font-black text-slate-800 mb-3">
+          Région: {label}
+        </p>
+        <div className="space-y-2">
+          {payload.map((entry) => (
+            <div key={entry.dataKey}>
+              <div className="flex items-center justify-between text-sm font-semibold text-slate-700">
+                <span
+                  className="flex items-center gap-2"
+                  style={{ color: entry.fill || entry.color }}
+                >
+                  <span
+                    className="w-2.5 h-2.5 rounded-full inline-block"
+                    style={{ background: entry.fill || entry.color }}
+                  ></span>
+                  {entry.name}
+                </span>
+                <span>{entry.value}%</span>
+              </div>
+              <p className="text-xs text-slate-500 font-semibold mt-1">
+                {indicatorDescriptions[entry.name] || "Indicateur territorial"}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   useEffect(() => {
     if (!selectedRegion) return;
     setGraphLoading(true);
@@ -166,29 +228,10 @@ const Territoire = ({ data }) => {
                   tick={{ fill: "#64748b", fontSize: 12, fontWeight: 600 }}
                   axisLine={{ stroke: "#e2e8f0" }}
                 />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#ffffff",
-                    border: "1px solid #e2e8f0",
-                    borderRadius: "12px",
-                    boxShadow: "0 10px 25px -5px rgb(0 0 0 / 0.1)",
-                    padding: "12px 16px",
-                  }}
-                  labelStyle={{
-                    color: "#1e293b",
-                    fontWeight: "700",
-                    marginBottom: "6px",
-                  }}
-                  itemStyle={{
-                    color: "#64748b",
-                    fontSize: "13px",
-                    fontWeight: "600",
-                  }}
-                />
+                <Tooltip content={renderIndicatorTooltip} />
                 <Legend
-                  wrapperStyle={{ paddingTop: "20px" }}
-                  iconType="circle"
-                  iconSize={10}
+                  wrapperStyle={{ paddingTop: "12px" }}
+                  content={renderLegend}
                 />
                 <Bar
                   dataKey="accessibilite"
