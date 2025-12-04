@@ -519,11 +519,29 @@ const Cartographie = () => {
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl shadow-2xl border-2 border-slate-200 overflow-hidden">
+            <div className="relative bg-white rounded-2xl shadow-2xl border-2 border-slate-200 overflow-hidden">
               <div
                 ref={chartRef}
                 style={{ width: "100%", height: "600px" }}
               ></div>
+
+              {/* Légende criticité */}
+              <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm border border-slate-200 rounded-xl shadow-lg px-4 py-3 w-72">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+                  <span>Niveau de criticité</span>
+                  <span className="text-slate-500 font-semibold">Risque (%)</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="flex-1 h-3 rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 shadow-inner"></div>
+                  <div className="text-[11px] font-black text-slate-600">0-100</div>
+                </div>
+                <div className="mt-2 flex justify-between text-[11px] font-semibold text-slate-600">
+                  <span className="text-emerald-700">0%</span>
+                  <span className="text-amber-700">40%</span>
+                  <span className="text-red-700">70%</span>
+                  <span className="text-slate-700">100%</span>
+                </div>
+              </div>
             </div>
           )}
         </div>
