@@ -15,7 +15,6 @@ import {
   Activity,
   AlertTriangle,
   CheckCircle,
-  DollarSign,
   TrendingUp,
   ArrowUpRight,
   RefreshCw,
@@ -24,6 +23,14 @@ import {
   Clock,
 } from "lucide-react";
 import StatsCard from "./StatsCard";
+
+const FCFAIcon = ({ className = "" }) => (
+  <div
+    className={`${className} flex items-center justify-center font-black text-[10px] tracking-wide uppercase`}
+  >
+    FCFA
+  </div>
+);
 
 const Dashboard = ({ data }) => {
   return (
@@ -105,7 +112,7 @@ const Dashboard = ({ data }) => {
             title="Budget total (Mds FCFA)"
             value={data.stats.budgetTotal}
             subtitle="Investissements 2025"
-            icon={DollarSign}
+            icon={FCFAIcon}
             gradient="from-amber-600 to-amber-700"
             iconBg="bg-white/20"
           />

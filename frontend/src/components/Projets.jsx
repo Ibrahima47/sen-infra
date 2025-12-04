@@ -18,7 +18,6 @@ import {
   Briefcase,
   TrendingUp,
   Clock,
-  DollarSign,
   Calendar,
   Activity,
   Award,
@@ -121,9 +120,9 @@ const Projets = ({ data }) => {
                     {/* En-tête du projet */}
                     <div className="flex justify-between items-start mb-5">
                       <div className="flex-1 flex items-start gap-4">
-                        <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover/projet:scale-110 transition-transform">
-                          <Activity
-                            className="w-6 h-6 text-white"
+                          <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover/projet:scale-110 transition-transform">
+                            <Activity
+                              className="w-6 h-6 text-white"
                             strokeWidth={2.5}
                           />
                         </div>
@@ -132,11 +131,10 @@ const Projets = ({ data }) => {
                             {projet.nom}
                           </h4>
                           <div className="flex items-center gap-2">
-                            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-100 border border-emerald-200 rounded-lg">
-                              <DollarSign
-                                className="w-4 h-4 text-emerald-600"
-                                strokeWidth={2.5}
-                              />
+                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-100 border border-emerald-200 rounded-lg">
+                              <span className="text-[11px] font-black uppercase tracking-wide text-emerald-700">
+                                FCFA
+                              </span>
                               <span className="text-sm font-bold text-emerald-700">
                                 Budget: {projet.budget} Mds FCFA
                               </span>
@@ -177,10 +175,9 @@ const Projets = ({ data }) => {
                       <div className="group/metric">
                         <div className="flex items-center gap-3 p-3 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl border border-emerald-100 hover:shadow-lg transition-all">
                           <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center shadow-lg group-hover/metric:scale-110 transition-transform">
-                            <DollarSign
-                              className="w-5 h-5 text-white"
-                              strokeWidth={2.5}
-                            />
+                            <span className="text-xs font-black text-white tracking-wide">
+                              FCFA
+                            </span>
                           </div>
                           <div>
                             <p className="text-xs font-bold text-slate-600">

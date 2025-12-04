@@ -4,7 +4,7 @@ import {
   MapPin,
   TrendingUp,
   Clock,
-  DollarSign,
+  Globe,
   Calculator,
 } from "lucide-react";
 
@@ -14,7 +14,7 @@ const Navigation = ({ activeTab, setActiveTab }) => {
     { id: "carte", label: "Cartographie", icon: MapPin },
     { id: "predictif", label: "Analyse prédictive", icon: TrendingUp },
     { id: "projets", label: "Suivi projets", icon: Clock },
-    { id: "territoire", label: "Impact territorial", icon: DollarSign },
+    { id: "territoire", label: "Impact territorial", icon: Globe },
     { id: "simulation", label: "Simulation d'Impact", icon: Calculator },
   ];
 

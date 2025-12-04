@@ -24,7 +24,6 @@ import {
   ArrowRight,
   Award,
   Users,
-  DollarSign,
   Target,
 } from "lucide-react";
 
@@ -455,10 +454,9 @@ const ResultatsSimulation = ({ resultats, onReset }) => {
                 <div className="group/stat bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border-2 border-emerald-200 hover:shadow-xl transition-all">
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg group-hover/stat:scale-110 transition-transform">
-                      <DollarSign
-                        className="w-6 h-6 text-white"
-                        strokeWidth={2.5}
-                      />
+                      <span className="text-xs font-black text-white tracking-wide">
+                        FCFA
+                      </span>
                     </div>
                   </div>
                   <div className="space-y-2">

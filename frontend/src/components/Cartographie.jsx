@@ -5,7 +5,6 @@ import {
   MapPin,
   AlertTriangle,
   TrendingUp,
-  DollarSign,
   X,
   ChevronLeft,
   ChevronRight,
@@ -444,12 +443,14 @@ const Cartographie = () => {
           <div className="relative p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <DollarSign className="w-7 h-7 text-white" strokeWidth={2.5} />
+                <span className="text-white font-black text-sm tracking-wide">
+                  FCFA
+                </span>
               </div>
             </div>
             <div className="text-4xl font-black text-slate-800 mb-2">12.3</div>
             <div className="text-sm font-bold text-slate-500 uppercase tracking-wide">
-              Budget (Mds)
+              Budget (Mds FCFA)
             </div>
           </div>
         </div>

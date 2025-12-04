@@ -11,7 +11,6 @@ import {
 import {
   TrendingUp,
   AlertCircle,
-  DollarSign,
   Clock,
   Sparkles,
   ArrowUpRight,
@@ -310,10 +309,9 @@ const Predictif = ({ data }) => {
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <DollarSign
-                              className="w-5 h-5 text-white"
-                              strokeWidth={2.5}
-                            />
+                            <span className="text-xs font-black text-white tracking-wide">
+                              FCFA
+                            </span>
                           </div>
                           <span className="text-sm font-bold text-slate-800">
                             Coût estimé maintenance
@@ -459,10 +457,9 @@ const Predictif = ({ data }) => {
                       <div className="flex items-center gap-6 pt-4 border-t-2 border-slate-100">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
-                            <DollarSign
-                              className="w-4 h-4 text-emerald-600"
-                              strokeWidth={2.5}
-                            />
+                            <span className="text-[11px] font-black text-emerald-700 tracking-wide">
+                              FCFA
+                            </span>
                           </div>
                           <div>
                             <span className="text-xs text-slate-500 font-semibold">
