@@ -526,7 +526,7 @@ const Cartographie = () => {
               ></div>
 
               {/* Légende criticité */}
-              <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm border border-slate-200 rounded-xl shadow-lg px-4 py-3 w-72">
+              <div className="absolute top-0 right-0 bg-white/90 backdrop-blur-sm border border-slate-200 rounded-bl-xl shadow-lg px-4 py-3 w-72">
                 <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
                   <span>Niveau de criticité</span>
                   <span className="text-slate-500 font-semibold">Risque (%)</span>
