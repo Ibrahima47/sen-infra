@@ -6,6 +6,12 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    watch: {
+      usePolling: true,  // Important pour Docker
+    },
+    hmr: {
+      clientPort: 5173,  // Port HMR explicite
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:8000',

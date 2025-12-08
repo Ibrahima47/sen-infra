@@ -43,7 +43,7 @@ services:
       - API_HOST=0.0.0.0
       - API_PORT=8000
       - DEBUG=True
-      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000,http://172.23.0.1:5173
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000,http://172.23.0.1:5173,http://172.18.0.5:5173,http://127.0.0.1:5173
       - NEO4J_URI=bolt://neo4j:7687
       - NEO4J_USER=neo4j
       - NEO4J_PASSWORD=seninfra_pass
