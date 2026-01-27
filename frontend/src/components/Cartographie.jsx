@@ -480,7 +480,7 @@ const Cartographie = () => {
             <input
               type="text"
               placeholder="Rechercher par nom..."
-              className="w-full pl-12 pr-4 py-3.5 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold text-slate-700"
+              className="w-full pl-12 pr-4 py-3.5 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold text-slate-700 white-colored-text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />

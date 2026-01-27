@@ -11,6 +11,7 @@ WORKDIR /app
 # Installation des dépendances
 COPY package*.json ./
 RUN npm ci
+RUN npm i baseline-browser-mapping@latest -D
 
 # Copie du code source
 COPY . .
@@ -19,4 +20,4 @@ COPY . .
 EXPOSE 5173
 
 # Commande de démarrage en mode développement
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+CMD ["npm", "i", "baseline-browser-mapping@latest", "-D" "&&", "npm", "run", "dev", "--", "--host", "0.0.0.0"]

@@ -99,7 +99,10 @@ def root():
             "impact_territorial": "/api/impact-territorial",
             "tendance_degradation": "/api/tendance-degradation",
             "predictions": "/api/predictions",
-            "documentation": "/docs"
+            "dashboard": "/api/dashboard",
+            "documentation": "/docs",
+            "chatbot_rest": "http://localhost:8002/api/chat",
+            "chatbot_ws": "ws://localhost:8002/ws/chat"
         }
     }
 

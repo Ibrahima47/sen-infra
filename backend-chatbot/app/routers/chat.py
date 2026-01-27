@@ -1,0 +1,40 @@
+"""Routes REST et WebSocket pour le chatbot."""
+
+from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisconnect
+
+from app.models import ChatMessage, ChatResponse
+from app.services.orchestrator import ChatOrchestrator, get_orchestrator
+
+router = APIRouter(prefix="/api/chat", tags=["Chatbot"])
+
+
+@router.post("/", response_model=ChatResponse)
+async def chat_endpoint(
+    payload: ChatMessage,
+    orchestrator: ChatOrchestrator = Depends(get_orchestrator),
+) -> ChatResponse:
+    """Point d'entrée HTTP basique."""
+    try:
+        return await orchestrator.handle_message(payload.message)
+    except Exception as exc:  # pragma: no cover - géré par FastAPI
+        raise HTTPException(status_code=500, detail=f"Erreur chatbot: {exc}") from exc
+
+
+@router.websocket("/ws/chat")
+async def websocket_chat(websocket: WebSocket):
+    """Canal WebSocket pour une conversation interactive."""
+    await websocket.accept()
+    orchestrator = get_orchestrator()
+    try:
+        while True:
+            data = await websocket.receive_json()
+            message = (data.get("message") or "").strip()
+            if not message:
+                await websocket.send_json(
+                    {"error": "Message vide", "metadata": {}, "sources": []}
+                )
+                continue
+            response = await orchestrator.handle_message(message)
+            await websocket.send_json(response.model_dump())
+    except WebSocketDisconnect:
+        return

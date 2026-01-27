@@ -80,42 +80,86 @@ services:
     networks:
       - seninfra_network
 
-  # PgAdmin (optionnel - pour gérer PostgreSQL via interface web)
-  pgadmin:
-    image: dpage/pgadmin4:latest
-    container_name: seninfra_pgadmin
-    restart: unless-stopped
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@seninfra.sn
-      PGADMIN_DEFAULT_PASSWORD: admin
-      PGADMIN_CONFIG_SERVER_MODE: 'False'
-    ports:
-      - "5050:80"
-    volumes:
-      - pgadmin_data:/var/lib/pgadmin
-    networks:
-      - seninfra_network
-    profiles:
-      - tools
+  # Service chatbot (agents IA)
+  # chatbot:
+  #   build:
+  #     context: ./backend-chatbot
+  #     dockerfile: Dockerfile
+  #   container_name: seninfra_chatbot
+  #   restart: unless-stopped
+  #   command: uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload
+  #   volumes:
+  #     - ./backend-chatbot:/app
+  #     - chatbot_logs:/app/logs
+  #     - ./documentation:/app/documentation:ro
+  #   ports:
+  #     - "8002:8002"
+  #   environment:
+  #     - API_HOST=0.0.0.0
+  #     - API_PORT=8002
+  #     - DEBUG=True
+  #     - BACKEND_API_URL=http://backend:8000
+  #     - ML_SERVICE_URL=http://ml-service:8001
+  #     - ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+  #     - VECTORSTORE_PATH=../rag-data
+  #     - OLLAMA_BASE_URL=http://ollama:11434
+  #     - OLLAMA_MODEL=llama3.2
+    # depends_on:
+    #   backend:
+    #     condition: service_started
+    #   ollama:
+    #     condition: service_started
+    # networks:
+    #   - seninfra_network
 
-  # Redis (optionnel - pour le caching)
-  redis:
-    image: redis:7-alpine
-    container_name: seninfra_redis
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-    networks:
-      - seninfra_network
-    profiles:
-      - tools
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
+  # Modèle LLM local (Ollama)
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: seninfra_ollama
+  #   restart: unless-stopped
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_models:/root/.ollama
+  #   networks:
+  #     - seninfra_network
+
+  # # PgAdmin (optionnel - pour gérer PostgreSQL via interface web)
+  # pgadmin:
+  #   image: dpage/pgadmin4:latest
+  #   container_name: seninfra_pgadmin
+  #   restart: unless-stopped
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: admin@seninfra.sn
+  #     PGADMIN_DEFAULT_PASSWORD: admin
+  #     PGADMIN_CONFIG_SERVER_MODE: 'False'
+  #   ports:
+  #     - "5050:80"
+  #   volumes:
+  #     - pgadmin_data:/var/lib/pgadmin
+  #   networks:
+  #     - seninfra_network
+  #   profiles:
+  #     - tools
+
+  # # Redis (optionnel - pour le caching)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: seninfra_redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   networks:
+  #     - seninfra_network
+  #   profiles:
+  #     - tools
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 10s
+  #     timeout: 3s
+  #     retries: 5
 
   # Neo4j (Analyse graphe)
   neo4j:
@@ -151,6 +195,10 @@ volumes:
   neo4j_data:
     driver: local
   neo4j_logs:
+    driver: local
+  chatbot_logs:
+    driver: local
+  ollama_models:
     driver: local
 
 networks:
