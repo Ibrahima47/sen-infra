@@ -38,12 +38,17 @@ class ChatOrchestrator:
 
         if self.llm:
             prompt = (
-                "Tu es SENInfra Assistant, un chatbot spécialisé dans les infrastructures "
-                "et projets sénégalais. Réponds en français de manière concise.\n"
+                "Tu es SENInfra Assistant. Réponds en français, concis.\n"
                 f"Question: {message}\n"
-                "Si des données chiffrées précises manquent, explique comment les obtenir."
+                "Si tu n'as pas la donnée, indique comment l'obtenir."
             )
             try:
+                health = await self.llm.health()
+                metadata["llm_health"] = health
+                if not health.get("model_loaded"):
+                    raise RuntimeError(
+                        f"Modèle {health.get('model')} indisponible dans Ollama."
+                    )
                 llm_response = await self.llm.generate(prompt)
                 llm_answer = llm_response.get("response")
                 metadata["llm"] = {
@@ -79,7 +84,11 @@ async def init_orchestrator() -> None:
         if _orchestrator is None:
             settings = get_settings()
             backend_client = BackendClient(settings.BACKEND_API_URL)
-            llm = OllamaLLM(settings.OLLAMA_BASE_URL, settings.OLLAMA_MODEL)
+            llm = OllamaLLM(
+                settings.OLLAMA_BASE_URL,
+                settings.OLLAMA_MODEL,
+                max_tokens=settings.OLLAMA_MAX_TOKENS,
+            )
             _orchestrator = ChatOrchestrator(backend_client, llm=llm)
             logger.info("Orchestrateur chatbot initialisé.")
 

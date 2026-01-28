@@ -8,6 +8,7 @@ from app.services.orchestrator import ChatOrchestrator, get_orchestrator
 router = APIRouter(prefix="/api/chat", tags=["Chatbot"])
 
 
+@router.post("", response_model=ChatResponse)
 @router.post("/", response_model=ChatResponse)
 async def chat_endpoint(
     payload: ChatMessage,
@@ -34,7 +35,40 @@ async def websocket_chat(websocket: WebSocket):
                     {"error": "Message vide", "metadata": {}, "sources": []}
                 )
                 continue
-            response = await orchestrator.handle_message(message)
-            await websocket.send_json(response.model_dump())
+            if orchestrator.llm is None:
+                response = await orchestrator.handle_message(message)
+                await websocket.send_json(response.model_dump())
+                continue
+
+            prompt = (
+                "Tu es SENInfra Assistant, un chatbot spécialisé dans les infrastructures "
+                "et projets sénégalais. Réponds en français de manière concise.\n"
+                f"Question: {message}\n"
+                "Si des données chiffrées précises manquent, explique comment les obtenir."
+            )
+
+            try:
+                async for chunk in orchestrator.llm.stream_generate(prompt):
+                    token = chunk.get("response") or ""
+                    done = chunk.get("done", False)
+                    if token:
+                        await websocket.send_json(
+                            {"type": "token", "content": token}
+                        )
+                    if done:
+                        await websocket.send_json({"type": "done"})
+                        break
+            except Exception as exc:
+                await websocket.send_json(
+                    {"type": "error", "message": str(exc)}
+                )
     except WebSocketDisconnect:
         return
+
+
+@router.get("/ws/chat")
+async def websocket_help():
+    """Aide pour l'endpoint WebSocket (accès HTTP)."""
+    return {
+        "detail": "WebSocket endpoint. Utilisez ws://localhost:8002/ws/chat",
+    }

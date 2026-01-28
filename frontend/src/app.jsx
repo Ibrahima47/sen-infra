@@ -10,6 +10,7 @@ import Territoire from "./components/Territoire";
 import SimulationImpact from "./components/SimulationImpact";
 import { generateInfrastructureData } from "./data/mockData";
 import { fetchInfrastructures } from "./services/api";
+import ChatbotWidget from "./components/ChatbotWidget";
 
 /**
  * Composant principal de l'application SENInfra
@@ -260,6 +261,8 @@ const App = () => {
 
       {/* Pied de page */}
       <Footer />
+
+      <ChatbotWidget />
     </div>
   );
 };

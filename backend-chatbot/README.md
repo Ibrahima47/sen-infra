@@ -46,7 +46,7 @@ backend-chatbot/
 | `VECTORSTORE_PATH` | Répertoire des embeddings/documents | `../rag-data` |
 | `ALLOWED_ORIGINS` | Liste d’origines CORS (séparée par des virgules) | `http://localhost:5173` |
 | `OLLAMA_BASE_URL` | Endpoint Ollama (HTTP) | `http://ollama:11434` |
-| `OLLAMA_MODEL` | Nom du modèle à charger côté Ollama | `llama3.2` |
+| `OLLAMA_MODEL` | Nom du modèle à charger côté Ollama | `llama3.2:latest` |
 
 Un exemple est disponible dans `.env.example`.
 
