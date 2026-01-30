@@ -106,6 +106,16 @@ docker-clean: ## Nettoie les conteneurs et volumes Docker
 	@$(DOCKER_COMPOSE) down -v --rmi local
 	@echo "$(GREEN)✓ Nettoyage Docker terminé$(NC)"
 
+# RAG
+rag-ingest-docs: ## Construit l'index RAG à partir de la documentation
+	@cd backend-chatbot && python scripts/ingest_docs.py --docs
+
+rag-ingest-db: ## Construit l'index RAG à partir de la base Postgres (DSN via DB_RAG_DSN)
+	@cd backend-chatbot && python scripts/ingest_docs.py --db
+
+rag-ingest-all: ## Construit l'index RAG docs + base
+	@cd backend-chatbot && python scripts/ingest_docs.py --docs --db
+
 # Base de données
 init-db: ## Initialise la base de données avec des données de test
 	@echo "$(GREEN)Initialisation de la base de données...$(NC)"

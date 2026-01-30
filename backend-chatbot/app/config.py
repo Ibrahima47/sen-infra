@@ -22,6 +22,14 @@ class Settings(BaseSettings):
     OLLAMA_MODEL: str = "llama3.2"
     OLLAMA_MAX_TOKENS: int = 256
 
+    # RAG
+    EMBED_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"
+    RAG_INDEX_PATH: Path = Path("./rag/index.faiss")
+    RAG_META_PATH: Path = Path("./rag/meta.jsonl")
+    RAG_TOP_K: int = 5
+    RAG_SCORE_THRESHOLD: float = 0.32
+    DB_RAG_DSN: str | None = None  # Optionnel : DSN Postgres pour ingestion DB
+
     ALLOWED_ORIGINS: str = ",".join(
         [
             "http://localhost:5173",

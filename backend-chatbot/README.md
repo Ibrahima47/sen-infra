@@ -84,5 +84,5 @@ Le service `chatbot` consomme automatiquement l’API Ollama exposée sur `http:
 ## Étapes suivantes
 
 1. Enrichir le prompt et gérer la mémoire (context tokens) entre échanges avec Ollama.
-2. Compléter `scripts/ingest_docs.py` pour générer un index RAG local.
-3. Ajouter la STT/TTS locale et enrichir le front-end avec un composant chat dédié.
+2. Utiliser `scripts/ingest_docs.py` pour générer un index RAG local (docs + données Postgres si DSN fourni).
+3. Le chatbot charge automatiquement l'index FAISS s'il existe (`RAG_INDEX_PATH`).
