@@ -1,47 +1,216 @@
 """
-Squelette de script pour ingérer la documentation SENInfra dans un store local.
+Ingestion de documents dans pgvector pour le RAG SENInfra.
 
-À compléter avec :
-- Lecture des fichiers (Markdown, PDF -> texte, JSON)
-- Nettoyage/segmentation
-- Calcul d'embeddings (modèle local)
-- Stockage dans ChromaDB ou tout autre vecteur store local
+Système à deux dossiers :
+- rag-data/pending/   → Déposez vos fichiers .md et .txt ici
+- rag-data/ingested/  → Les fichiers sont déplacés ici après ingestion
+
+Usage:
+    python -m scripts.ingest_docs [--source /path/to/rag-data] [--clear]
 """
 
 from __future__ import annotations
 
 import argparse
+import asyncio
+import re
+import shutil
 from pathlib import Path
+from typing import Dict, List
 
 from app.config import get_settings
 from app.core.logging import configure_logging
+from app.services.db import init_pool, close_pool
+from app.services.llm import OllamaLLM
+from app.services.rag_db import RAGVectorStore
 
 logger = configure_logging()
 
+SUPPORTED_EXTENSIONS = {".md", ".txt"}
 
-def ingest_documents(source_dir: Path | None = None) -> None:
-    """Fonction placeholder pour l'ingestion."""
+
+def chunk_markdown(
+    text: str, source: str, chunk_size: int = 500
+) -> List[Dict]:
+    """Découpe un document Markdown en chunks par sections puis paragraphes."""
+    chunks: List[Dict] = []
+
+    # Découper par sections markdown (## ou ###)
+    sections = re.split(r"\n(?=#{1,3}\s)", text)
+
+    for section in sections:
+        section = section.strip()
+        if not section:
+            continue
+
+        # Extraire le titre de section
+        lines = section.split("\n", 1)
+        section_title = lines[0].strip().lstrip("#").strip()
+
+        if len(section) <= chunk_size:
+            chunks.append(
+                {
+                    "content": section,
+                    "source": source,
+                    "section": section_title,
+                    "chunk_index": len(chunks),
+                }
+            )
+        else:
+            # Subdiviser par paragraphes
+            paragraphs = section.split("\n\n")
+            current_chunk = ""
+
+            for para in paragraphs:
+                para = para.strip()
+                if not para:
+                    continue
+
+                if len(current_chunk) + len(para) + 2 <= chunk_size:
+                    current_chunk += ("\n\n" + para if current_chunk else para)
+                else:
+                    if current_chunk:
+                        chunks.append(
+                            {
+                                "content": current_chunk,
+                                "source": source,
+                                "section": section_title,
+                                "chunk_index": len(chunks),
+                            }
+                        )
+                    # Si le paragraphe seul dépasse, couper par phrases
+                    if len(para) > chunk_size:
+                        sentences = re.split(r"(?<=[.!?])\s+", para)
+                        current_chunk = ""
+                        for sent in sentences:
+                            if len(current_chunk) + len(sent) + 1 <= chunk_size:
+                                current_chunk += (
+                                    " " + sent if current_chunk else sent
+                                )
+                            else:
+                                if current_chunk:
+                                    chunks.append(
+                                        {
+                                            "content": current_chunk,
+                                            "source": source,
+                                            "section": section_title,
+                                            "chunk_index": len(chunks),
+                                        }
+                                    )
+                                current_chunk = sent
+                    else:
+                        current_chunk = para
+
+            if current_chunk:
+                chunks.append(
+                    {
+                        "content": current_chunk,
+                        "source": source,
+                        "section": section_title,
+                        "chunk_index": len(chunks),
+                    }
+                )
+
+    return chunks
+
+
+async def ingest_documents(base_dir: Path, clear: bool = False) -> None:
+    """Ingestion : scanne pending/ → chunk → embed → store → déplace vers ingested/."""
     settings = get_settings()
-    base_dir = source_dir or Path("../documentation")
-    logger.info(
-        "Début de l'ingestion (source=%s, vectorstore=%s)",
-        base_dir.resolve(),
-        settings.VECTORSTORE_PATH.resolve(),
+
+    pending_dir = base_dir / "pending"
+    ingested_dir = base_dir / "ingested"
+    pending_dir.mkdir(parents=True, exist_ok=True)
+    ingested_dir.mkdir(parents=True, exist_ok=True)
+
+    # Initialiser pool DB
+    await init_pool()
+
+    # Initialiser le LLM (pour embeddings)
+    llm = OllamaLLM(
+        settings.OLLAMA_BASE_URL,
+        settings.OLLAMA_MODEL,
+        max_tokens=settings.OLLAMA_MAX_TOKENS,
     )
-    # TODO: Implémenter l'ingestion réelle
-    logger.info("Ingestion terminée (placeholder).")
+
+    # Initialiser le vector store
+    store = RAGVectorStore(llm)
+    await store.init_table()
+
+    if clear:
+        await store.clear()
+        logger.info("Table doc_chunks vidée.")
+        # Remettre les fichiers ingérés dans pending
+        for f in ingested_dir.iterdir():
+            if f.suffix in SUPPORTED_EXTENSIONS:
+                shutil.move(str(f), str(pending_dir / f.name))
+                logger.info("  %s → pending/", f.name)
+
+    # Lister les fichiers en attente
+    pending_files = sorted(
+        f for f in pending_dir.iterdir() if f.suffix in SUPPORTED_EXTENSIONS
+    )
+
+    if not pending_files:
+        logger.info("Aucun fichier en attente dans %s", pending_dir)
+        await close_pool()
+        return
+
+    logger.info("%s fichier(s) en attente d'ingestion", len(pending_files))
+
+    for doc_file in pending_files:
+        logger.info("Traitement de %s", doc_file.name)
+        try:
+            text = doc_file.read_text(encoding="utf-8")
+        except Exception as exc:
+            logger.error("Impossible de lire %s: %s", doc_file.name, exc)
+            continue
+
+        file_chunks = chunk_markdown(
+            text,
+            source=doc_file.name,
+            chunk_size=settings.RAG_CHUNK_SIZE,
+        )
+
+        if not file_chunks:
+            logger.warning("Aucun chunk extrait de %s", doc_file.name)
+            continue
+
+        logger.info("  %s chunks extraits", len(file_chunks))
+
+        try:
+            inserted = await store.insert_chunks(file_chunks)
+            logger.info("  %s chunks insérés", inserted)
+            # Déplacer vers ingested/
+            shutil.move(str(doc_file), str(ingested_dir / doc_file.name))
+            logger.info("  %s → ingested/", doc_file.name)
+        except Exception as exc:
+            logger.error("Erreur lors de l'ingestion de %s: %s", doc_file.name, exc)
+
+    total = await store.get_count()
+    logger.info("Ingestion terminée. Total chunks en base: %s", total)
+
+    await close_pool()
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Ingestion des documents SENInfra.")
+    parser = argparse.ArgumentParser(
+        description="Ingestion des documents SENInfra dans pgvector."
+    )
     parser.add_argument(
         "--source",
         type=Path,
         default=None,
-        help="Répertoire racine contenant les documents à indexer.",
+        help="Répertoire racine rag-data/ (contient pending/ et ingested/).",
+    )
+    parser.add_argument(
+        "--clear",
+        action="store_true",
+        help="Vider la table et réingérer tous les fichiers.",
     )
     args = parser.parse_args()
-    ingest_documents(args.source)
+    base_dir = args.source or get_settings().RAG_DOCS_DIR
+    asyncio.run(ingest_documents(base_dir, args.clear))
 
 
 if __name__ == "__main__":

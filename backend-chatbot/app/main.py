@@ -57,6 +57,18 @@ async def startup_event():
     app.state.orchestrator = get_orchestrator()
 
 
+@app.on_event("shutdown")
+async def shutdown_event():
+    """Nettoyage au shutdown."""
+    from app.services.db import close_pool
+
+    # Fermer le client HTTP du LLM
+    if hasattr(app.state, "orchestrator"):
+        await app.state.orchestrator.llm.close()
+    await close_pool()
+    logger.info("Service chatbot arrêté proprement.")
+
+
 @app.get("/health")
 async def health() -> dict:
     """Health check du service chatbot."""

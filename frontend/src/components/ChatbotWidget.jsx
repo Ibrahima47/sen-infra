@@ -1,5 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useMemo } from "react";
 import { MessageCircle, PauseCircle, Send, X } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const CHATBOT_API = "http://localhost:8002/api/chat";
 const CHATBOT_WS = "ws://localhost:8002/api/chat/ws/chat";
@@ -114,7 +116,7 @@ const ChatbotWidget = () => {
         const timeout = setTimeout(() => {
           socket.close();
           reject(new Error("Timeout WS"));
-        }, 30000);
+        }, 120000);
 
         socket.onopen = () => {
           socket.send(JSON.stringify({ message: text }));
@@ -308,7 +310,15 @@ const ChatbotWidget = () => {
                         : "bg-white text-slate-800 border border-slate-200"
                     }`}
                   >
-                    {msg.text || (msg.role === "assistant" && isSending ? "..." : "")}
+                    {msg.role === "assistant" && msg.text ? (
+                      <div className="prose prose-sm prose-slate max-w-none prose-p:my-1 prose-ul:my-1 prose-ol:my-1 prose-li:my-0.5 prose-headings:my-2 prose-pre:bg-slate-100 prose-pre:text-slate-800 prose-code:text-emerald-700 prose-code:bg-slate-100 prose-code:px-1 prose-code:rounded">
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                          {msg.text}
+                        </ReactMarkdown>
+                      </div>
+                    ) : (
+                      msg.text || (msg.role === "assistant" && isSending ? "..." : "")
+                    )}
                   </div>
                 ))}
                 <div ref={messagesEndRef} />

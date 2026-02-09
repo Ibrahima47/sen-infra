@@ -20,7 +20,24 @@ class Settings(BaseSettings):
 
     OLLAMA_BASE_URL: str = "http://ollama:11434"
     OLLAMA_MODEL: str = "llama3.2"
-    OLLAMA_MAX_TOKENS: int = 256
+    OLLAMA_MAX_TOKENS: int = 512
+    OLLAMA_EMBED_MODEL: str = "nomic-embed-text"
+    OLLAMA_EMBED_DIM: int = 768
+
+    # Base de données (accès direct pour Text-to-SQL et pgvector)
+    DATABASE_URL: str = "postgresql://seninfra_user:seninfra_pass@postgres:5432/seninfra_db"
+    DB_MIN_POOL: int = 2
+    DB_MAX_POOL: int = 10
+
+    # RAG
+    RAG_CHUNK_SIZE: int = 500
+    RAG_CHUNK_OVERLAP: int = 50
+    RAG_TOP_K: int = 5
+    RAG_DOCS_DIR: Path = Path("/app/rag-data")
+
+    # SQL Tool
+    SQL_QUERY_TIMEOUT: float = 10.0
+    SQL_MAX_ROWS: int = 50
 
     ALLOWED_ORIGINS: str = ",".join(
         [
