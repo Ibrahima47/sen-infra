@@ -140,7 +140,9 @@ Desktop.ini
 *.swp
 *.tmp
 .cache/
-CLAUDE*
 documentation/
 TODO.md
 todo.txt
+
+CLAUDE*
+.claude/
