@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     OLLAMA_BASE_URL: str = "http://ollama:11434"
     OLLAMA_MODEL: str = "llama3.2"
-    OLLAMA_MAX_TOKENS: int = 512
+    OLLAMA_MAX_TOKENS: int = 2096
     OLLAMA_EMBED_MODEL: str = "nomic-embed-text"
     OLLAMA_EMBED_DIM: int = 768
 
@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     # SQL Tool
     SQL_QUERY_TIMEOUT: float = 10.0
     SQL_MAX_ROWS: int = 50
+
+    # Historique conversationnel
+    MAX_HISTORY_TURNS: int = 5  # Nombre max d'échanges (question+réponse) conservés
 
     ALLOWED_ORIGINS: str = ",".join(
         [

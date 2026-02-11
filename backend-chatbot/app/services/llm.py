@@ -12,7 +12,7 @@ import httpx
 class OllamaLLM:
     """Encapsule les appels à l'API HTTP d'Ollama avec client persistant."""
 
-    def __init__(self, base_url: str, model: str, timeout: float = 120.0, max_tokens: int = 512) -> None:
+    def __init__(self, base_url: str, model: str, timeout: float = 120.0, max_tokens: int = 4096) -> None:
         self._base_url = base_url.rstrip("/")
         self._model = model
         self._timeout = timeout

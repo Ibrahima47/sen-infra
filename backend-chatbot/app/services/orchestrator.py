@@ -25,7 +25,13 @@ _lock = asyncio.Lock()
 _SYNTHESIS_PROMPT = """\
 Tu es SENInfra Assistant, un chatbot expert en infrastructures sénégalaises.
 Réponds en français de manière claire et structurée.
+Tu es un assistant conversationnel naturel.
+La conversation est continue.
+Tu ne salues qu'au tout premier message.
+Pour tous les messages suivants, réponds directement sans formule d'introduction.
+Adopte un ton fluide et naturel.
 
+{history_section}
 {context_section}
 
 Question de l'utilisateur: {question}
@@ -34,9 +40,11 @@ INSTRUCTIONS:
 - Base ta réponse UNIQUEMENT sur le contexte fourni ci-dessus.
 - Si des données chiffrées sont disponibles, cite-les précisément.
 - Si le contexte est insuffisant, indique-le honnêtement.
-- Utilise des listes à puces pour les énumérations.
+- Utilise du markdown pour un affichage joli et structuré.
 - Sois concis mais complet.
-
+- Si la réponse est tronquée, propose à l'utilisateur de taper "suite" ou quelque chose de similaire pour continuer la réponse.
+- Si l'utilisateur demande une précision sur un point, réponds en te basant sur le contexte et l'historique de conversation.
+- Tiens compte de l'historique de conversation pour comprendre les références (ex: "et pour Dakar ?", "donne plus de détails").
 Réponse:"""
 
 
@@ -59,12 +67,15 @@ class ChatOrchestrator:
         self.rag_store = rag_store
         self.schema_registry = schema_registry
 
-    async def handle_message(self, message: str) -> ChatResponse:
+    async def handle_message(
+        self, message: str, *, history: Optional[List[Dict[str, str]]] = None
+    ) -> ChatResponse:
         """Point d'entrée REST (non streamé)."""
-        metadata: Dict[str, Any] = {}
+        history = history or []
+        metadata: Dict[str, Any] = {"history_turns": len(history) // 2}
         sources: List[Dict[str, Any]] = []
 
-        # 1. Router
+        # 1. Router (passe le dernier échange pour résoudre les références)
         route_result = await self.router.classify(message)
         metadata["route"] = {
             "type": route_result.query_type.value,
@@ -76,15 +87,18 @@ class ChatOrchestrator:
             message, route_result, metadata, sources
         )
 
-        # 3. Synthèse
+        # 3. Synthèse avec historique
         prompt = _SYNTHESIS_PROMPT.format(
+            history_section=self._format_history(history),
             context_section=context_section,
             question=message,
         )
+        logger.debug("[ORCHESTRATOR] ===== PROMPT SYNTHÈSE (REST) =====\n%s", prompt)
 
         try:
             response = await self.llm.generate(prompt)
             answer = response.get("response", "")
+            logger.debug("[ORCHESTRATOR] ===== RÉPONSE SYNTHÈSE =====\n%s", answer)
             metadata["llm"] = {
                 "model": self.llm._model,
                 "total_duration": response.get("total_duration"),
@@ -101,10 +115,11 @@ class ChatOrchestrator:
         return ChatResponse(answer=answer, metadata=metadata, sources=sources)
 
     async def stream_message(
-        self, message: str
+        self, message: str, *, history: Optional[List[Dict[str, str]]] = None
     ) -> AsyncGenerator[Dict[str, Any], None]:
         """Point d'entrée WebSocket (streamé avec statuts intermédiaires)."""
-        metadata: Dict[str, Any] = {}
+        history = history or []
+        metadata: Dict[str, Any] = {"history_turns": len(history) // 2}
         sources: List[Dict[str, Any]] = []
 
         # 1. Router
@@ -130,13 +145,15 @@ class ChatOrchestrator:
             message, route_result, metadata, sources
         )
 
-        # 3. Synthèse streamée
+        # 3. Synthèse streamée avec historique
         yield {"type": "status", "content": "Génération de la réponse..."}
 
         prompt = _SYNTHESIS_PROMPT.format(
+            history_section=self._format_history(history),
             context_section=context_section,
             question=message,
         )
+        logger.debug("[ORCHESTRATOR] ===== PROMPT SYNTHÈSE (WS) =====\n%s", prompt)
 
         try:
             async for chunk in self.llm.stream_generate(prompt):
@@ -156,6 +173,27 @@ class ChatOrchestrator:
             return
 
         yield {"type": "done", "metadata": metadata, "sources": sources}
+
+    @staticmethod
+    def _format_history(history: List[Dict[str, str]]) -> str:
+        """Formate l'historique de conversation pour injection dans le prompt.
+
+        Chaque échange est tronqué à 300 caractères pour limiter les tokens.
+        """
+        if not history:
+            return ""
+
+        lines = ["HISTORIQUE DE LA CONVERSATION:"]
+        for entry in history:
+            role = entry.get("role", "")
+            content = entry.get("content", "")
+            # Tronquer les réponses longues pour économiser des tokens
+            if len(content) > 300:
+                content = content[:300] + "..."
+            label = "Utilisateur" if role == "user" else "Assistant"
+            lines.append(f"{label}: {content}")
+        lines.append("")  # ligne vide de séparation
+        return "\n".join(lines)
 
     async def _build_context(
         self,

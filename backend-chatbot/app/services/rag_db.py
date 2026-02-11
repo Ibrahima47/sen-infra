@@ -121,6 +121,7 @@ class RAGVectorStore:
     ) -> List[Dict[str, Any]]:
         """Recherche par similarité cosinus. Retourne les top_k chunks les plus proches."""
         k = top_k or self._settings.RAG_TOP_K
+        logger.debug("[RAG] ===== RECHERCHE VECTORIELLE =====\nQuery: %s\nTop-K: %s", query, k)
 
         embeddings = await self._llm.embed(
             query, model=self._settings.OLLAMA_EMBED_MODEL
@@ -136,7 +137,7 @@ class RAGVectorStore:
         async with pool.acquire() as conn:
             rows = await conn.fetch(_SEARCH_SQL, emb_str, k)
 
-        return [
+        results = [
             {
                 "id": r["id"],
                 "content": r["content"],
@@ -147,6 +148,15 @@ class RAGVectorStore:
             }
             for r in rows
         ]
+        logger.debug(
+            "[RAG] ===== RÉSULTATS (%s chunks) =====\n%s",
+            len(results),
+            "\n".join(
+                f"  [{r['similarity']:.3f}] {r['source']}:{r['section']} — {r['content'][:80]}..."
+                for r in results
+            ) if results else "  (aucun résultat)",
+        )
+        return results
 
     async def get_count(self) -> int:
         """Nombre total de chunks indexés."""

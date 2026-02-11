@@ -89,6 +89,14 @@ const ChatbotWidget = () => {
     if (!text || isSending) return;
 
     const userMessage = { role: "user", text };
+
+    // Construire l'historique pour le fallback HTTP (5 derniers échanges max)
+    const MAX_HISTORY = 10; // 5 échanges × 2 messages (user+assistant)
+    const historyForHttp = messages
+      .filter((m) => m.text) // exclure les messages vides
+      .slice(-MAX_HISTORY)
+      .map((m) => ({ role: m.role, content: m.text }));
+
     setMessages((prev) => [...prev, userMessage, { role: "assistant", text: "" }]);
     setInput("");
     setIsSending(true);
@@ -97,7 +105,7 @@ const ChatbotWidget = () => {
       const res = await fetch(CHATBOT_API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({ message: text, history: historyForHttp }),
       });
       if (!res.ok) {
         throw new Error("Chatbot indisponible");

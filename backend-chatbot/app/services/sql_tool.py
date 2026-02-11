@@ -89,10 +89,12 @@ class SQLTool:
 
         # 1. Génération initiale
         prompt = _SQL_SYSTEM_PROMPT.format(schema=schema_ctx, question=question)
+        logger.debug("[SQL_TOOL] ===== PROMPT GÉNÉRATION SQL =====\n%s", prompt)
 
         try:
             response = await self._llm.generate(prompt)
             raw_sql = (response.get("response") or "").strip()
+            logger.debug("[SQL_TOOL] ===== RÉPONSE LLM (SQL brut) =====\n%s", raw_sql)
         except Exception as exc:
             logger.error("Erreur génération SQL: %s", exc)
             return _error_result(None, f"Erreur LLM: {exc}")
@@ -135,6 +137,12 @@ class SQLTool:
                     rows = await conn.fetch(validation.sql)
                     result_rows = [dict(r) for r in rows[: self._settings.SQL_MAX_ROWS]]
 
+                    logger.debug(
+                        "[SQL_TOOL] ===== RÉSULTAT EXÉCUTION (tentative %s) =====\n"
+                        "SQL: %s\nLignes: %s\nDonnées: %s",
+                        attempt + 1, validation.sql, len(result_rows),
+                        result_rows[:3],  # afficher max 3 lignes dans le log
+                    )
                     if is_retry:
                         logger.info(
                             "SQL corrigée avec succès après %s correction(s)", attempt
@@ -176,11 +184,12 @@ class SQLTool:
         prompt = _SQL_CORRECTION_PROMPT.format(
             sql=failed_sql, error=error, schema=schema, question=question,
         )
+        logger.debug("[SQL_TOOL] ===== PROMPT CORRECTION SQL =====\n%s", prompt)
         try:
             response = await self._llm.generate(prompt)
             corrected = (response.get("response") or "").strip()
+            logger.debug("[SQL_TOOL] ===== RÉPONSE CORRECTION =====\n%s", corrected)
             if corrected:
-                logger.info("LLM a proposé une correction SQL: %s", corrected[:100])
                 return corrected
         except Exception as exc:
             logger.error("Erreur lors de la correction SQL: %s", exc)

@@ -2,7 +2,7 @@
 Ingestion de documents dans pgvector pour le RAG SENInfra.
 
 Système à deux dossiers :
-- rag-data/pending/   → Déposez vos fichiers .md et .txt ici
+- rag-data/pending/   → Déposez vos fichiers .md, .txt et .json ici
 - rag-data/ingested/  → Les fichiers sont déplacés ici après ingestion
 
 Usage:
@@ -13,10 +13,11 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import re
 import shutil
 from pathlib import Path
-from typing import Dict, List
+from typing import Any, Dict, List
 
 from app.config import get_settings
 from app.core.logging import configure_logging
@@ -26,7 +27,7 @@ from app.services.rag_db import RAGVectorStore
 
 logger = configure_logging()
 
-SUPPORTED_EXTENSIONS = {".md", ".txt"}
+SUPPORTED_EXTENSIONS = {".md", ".txt", ".json"}
 
 
 def chunk_markdown(
@@ -114,6 +115,50 @@ def chunk_markdown(
     return chunks
 
 
+def _obj_to_text(obj: Dict[str, Any]) -> str:
+    """Convertit un objet JSON en texte lisible pour l'embedding."""
+    parts = []
+    for key, value in obj.items():
+        if isinstance(value, list):
+            continue  # ignorer les champs listes (images, etc.)
+        parts.append(f"{key}: {value}")
+    return " | ".join(parts)
+
+
+def chunk_json(text: str, source: str) -> List[Dict]:
+    """Découpe un fichier JSON (tableau d'objets) en chunks textuels.
+
+    Chaque objet JSON devient un chunk avec une représentation textuelle
+    lisible pour l'embedding vectoriel.
+    """
+    data = json.loads(text)
+    chunks: List[Dict] = []
+
+    if isinstance(data, list):
+        for i, obj in enumerate(data):
+            if not isinstance(obj, dict):
+                continue
+            content = _obj_to_text(obj)
+            section = obj.get("name") or obj.get("nom") or f"item_{i}"
+            chunks.append({
+                "content": content,
+                "source": source,
+                "section": str(section),
+                "chunk_index": i,
+            })
+    elif isinstance(data, dict):
+        # JSON unique → un seul chunk
+        content = _obj_to_text(data)
+        chunks.append({
+            "content": content,
+            "source": source,
+            "section": data.get("name") or data.get("nom") or source,
+            "chunk_index": 0,
+        })
+
+    return chunks
+
+
 async def ingest_documents(base_dir: Path, clear: bool = False) -> None:
     """Ingestion : scanne pending/ → chunk → embed → store → déplace vers ingested/."""
     settings = get_settings()
@@ -166,11 +211,14 @@ async def ingest_documents(base_dir: Path, clear: bool = False) -> None:
             logger.error("Impossible de lire %s: %s", doc_file.name, exc)
             continue
 
-        file_chunks = chunk_markdown(
-            text,
-            source=doc_file.name,
-            chunk_size=settings.RAG_CHUNK_SIZE,
-        )
+        if doc_file.suffix == ".json":
+            file_chunks = chunk_json(text, source=doc_file.name)
+        else:
+            file_chunks = chunk_markdown(
+                text,
+                source=doc_file.name,
+                chunk_size=settings.RAG_CHUNK_SIZE,
+            )
 
         if not file_chunks:
             logger.warning("Aucun chunk extrait de %s", doc_file.name)
