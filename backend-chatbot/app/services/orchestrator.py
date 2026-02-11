@@ -319,9 +319,16 @@ async def init_orchestrator() -> None:
             backend_client = BackendClient(settings.BACKEND_API_URL)
             router = QueryRouter(llm)
             sql_tool = SQLTool(llm, schema_registry)
+
+            # 5. Init semantic router (pré-calcul des embeddings de référence)
+            try:
+                await router.initialize()
+            except Exception as exc:
+                logger.error("Échec init semantic router: %s (fallback heuristique)", exc)
+
             rag_store = RAGVectorStore(llm)
 
-            # 5. Init table RAG
+            # 6. Init table RAG
             try:
                 await rag_store.init_table()
             except Exception as exc:
