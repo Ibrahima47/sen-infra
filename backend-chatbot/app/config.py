@@ -19,8 +19,8 @@ class Settings(BaseSettings):
     VECTORSTORE_PATH: Path = Path("../rag-data")
 
     OLLAMA_BASE_URL: str = "http://ollama:11434"
-    OLLAMA_MODEL: str = "llama3.2"
-    OLLAMA_MAX_TOKENS: int = 2096
+    OLLAMA_MODEL: str = "llama3.1:8b"
+    OLLAMA_MAX_TOKENS: int = 4096
     OLLAMA_EMBED_MODEL: str = "nomic-embed-text"
     OLLAMA_EMBED_DIM: int = 768
 
@@ -41,6 +41,9 @@ class Settings(BaseSettings):
 
     # Historique conversationnel
     MAX_HISTORY_TURNS: int = 5  # Nombre max d'échanges (question+réponse) conservés
+
+    # Agent
+    AGENT_MAX_ITERATIONS: int = 3  # Max d'appels outils par question
 
     ALLOWED_ORIGINS: str = ",".join(
         [
