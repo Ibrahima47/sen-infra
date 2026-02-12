@@ -299,16 +299,6 @@ const ChatbotWidget = () => {
                     Pose une question sur les infrastructures ou projets.
                   </div>
                 )}
-                {isSending && messages.length > 0 && (
-                  <div className="max-w-[85%] rounded-2xl px-4 py-2 text-sm text-slate-600 bg-white border border-slate-200 flex items-center gap-2">
-                    <span>Génération</span>
-                    <span className="flex gap-1">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-bounce [animation-delay:-0.2s]"></span>
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-bounce [animation-delay:-0.1s]"></span>
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-bounce"></span>
-                    </span>
-                  </div>
-                )}
                 {messages.map((msg, idx) => (
                   <div
                     key={`${msg.role}-${idx}`}
@@ -325,7 +315,16 @@ const ChatbotWidget = () => {
                         </ReactMarkdown>
                       </div>
                     ) : (
-                      msg.text || (msg.role === "assistant" && isSending ? "..." : "")
+                      msg.text || (msg.role === "assistant" && isSending ? (
+                        <span className="flex items-center gap-2 text-slate-600">
+                          <span>Génération</span>
+                          <span className="flex gap-1">
+                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-bounce [animation-delay:-0.2s]"></span>
+                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-bounce [animation-delay:-0.1s]"></span>
+                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-bounce"></span>
+                          </span>
+                        </span>
+                      ) : "")
                     )}
                   </div>
                 ))}
