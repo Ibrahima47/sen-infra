@@ -234,11 +234,11 @@ const ChatbotWidget = () => {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-5 py-4 text-white shadow-2xl shadow-emerald-500/30 transition-all duration-300 hover:scale-105 hover:from-emerald-600 hover:to-teal-700"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-5 py-4 xl:px-6 xl:py-5 text-white shadow-2xl shadow-emerald-500/30 transition-all duration-300 hover:scale-105 hover:from-emerald-600 hover:to-teal-700"
         aria-label="Ouvrir le chatbot SENInfra"
       >
-        <MessageCircle className="h-5 w-5" strokeWidth={2.5} />
-        <span className="text-sm font-bold">Chatbot</span>
+        <MessageCircle className="h-5 w-5 xl:h-6 xl:w-6" strokeWidth={2.5} />
+        <span className="text-sm xl:text-base font-bold">Chatbot</span>
       </button>
 
       {isOpen && (
@@ -251,19 +251,19 @@ const ChatbotWidget = () => {
             className={
               isMobile
                 ? "absolute inset-0 bg-white"
-                : "absolute bottom-24 right-6 h-[600px] w-[420px] rounded-3xl bg-white shadow-2xl border border-slate-200/80 overflow-hidden"
+                : "absolute bottom-24 right-6 rounded-3xl bg-white shadow-2xl border border-slate-200/80 overflow-hidden h-3/5 w-2/6 min-h-[480px] max-h-[800px] min-w-[380px] max-w-[650px]"
             }
           >
             <div className="flex h-full flex-col">
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+              <div className="flex items-center justify-between px-5 py-4 xl:px-6 xl:py-5 border-b border-slate-200">
                 <div>
-                  <p className="text-sm font-semibold text-slate-800">
+                  <p className="text-sm xl:text-base font-semibold text-slate-800">
                     Assistant SENInfra
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs xl:text-sm text-slate-500">
                     Chatbot local (Ollama)
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs xl:text-sm text-slate-500">
                     Mode: <span className="font-semibold">{transport.toUpperCase()}</span>
                   </p>
                   {lastError && (
@@ -293,16 +293,16 @@ const ChatbotWidget = () => {
                 </button>
               </div>
 
-              <div className="flex-1 space-y-3 overflow-y-auto p-4 bg-slate-50">
+              <div className="flex-1 space-y-3 xl:space-y-4 overflow-y-auto p-4 xl:p-5 2xl:p-6 bg-slate-50">
                 {messages.length === 0 && (
-                  <div className="text-sm text-slate-500">
+                  <div className="text-sm xl:text-base text-slate-500">
                     Pose une question sur les infrastructures ou projets.
                   </div>
                 )}
                 {messages.map((msg, idx) => (
                   <div
                     key={`${msg.role}-${idx}`}
-                    className={`max-w-[85%] rounded-2xl px-4 py-2 text-sm shadow-sm ${
+                    className={`max-w-[85%] rounded-2xl px-4 py-2 xl:px-5 xl:py-3 text-sm xl:text-base shadow-sm ${
                       msg.role === "user"
                         ? "ml-auto bg-emerald-600 text-white"
                         : "bg-white text-slate-800 border border-slate-200"
@@ -331,33 +331,33 @@ const ChatbotWidget = () => {
                 <div ref={messagesEndRef} />
               </div>
 
-              <div className="border-t border-slate-200 bg-white p-4">
-                <div className="flex items-center gap-2">
+              <div className="border-t border-slate-200 bg-white p-4 xl:p-5">
+                <div className="flex items-center gap-2 xl:gap-3">
                   <textarea
                     rows={1}
                     value={input}
                     onChange={(event) => setInput(event.target.value)}
                     onKeyDown={handleKeyDown}
                     placeholder="Écris ta question..."
-                    className="flex-1 resize-none rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="flex-1 resize-none rounded-xl border border-slate-200 px-3 py-2 xl:px-4 xl:py-3 text-sm xl:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                   <button
                     type="button"
                     onClick={handleSend}
                     disabled={isSending}
-                    className="flex items-center justify-center rounded-xl bg-emerald-600 px-3 py-2 text-white shadow-lg hover:bg-emerald-700 disabled:opacity-60"
+                    className="flex items-center justify-center rounded-xl bg-emerald-600 px-3 py-2 xl:px-4 xl:py-3 text-white shadow-lg hover:bg-emerald-700 disabled:opacity-60"
                     aria-label="Envoyer"
                   >
-                    <Send className="h-4 w-4" />
+                    <Send className="h-4 w-4 xl:h-5 xl:w-5" />
                   </button>
                   <button
                     type="button"
                     onClick={stopGeneration}
                     disabled={!isSending}
-                    className="flex items-center justify-center rounded-xl bg-slate-200 px-3 py-2 text-slate-700 shadow-lg hover:bg-slate-300 disabled:opacity-50"
+                    className="flex items-center justify-center rounded-xl bg-slate-200 px-3 py-2 xl:px-4 xl:py-3 text-slate-700 shadow-lg hover:bg-slate-300 disabled:opacity-50"
                     aria-label="Arrêter la génération"
                   >
-                    <PauseCircle className="h-4 w-4" />
+                    <PauseCircle className="h-4 w-4 xl:h-5 xl:w-5" />
                   </button>
                 </div>
               </div>

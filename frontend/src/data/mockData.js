@@ -278,9 +278,9 @@ export const generateInfrastructureData = () => ({
   ],
 
   stats: {
-    totalInfra: 1247,
-    enDanger: 89,
-    projetsActifs: 34,
+    totalInfra: 481,
+    enDanger: 156,
+    projetsActifs: 4,
     budgetTotal: 156.8,
   },
 });
