@@ -1,19 +1,96 @@
-import React from 'react';
+import React from "react";
 
-const StatsCard = ({ title, value, subtitle, icon: Icon, gradient, iconBg }) => {
+const StatsCard = ({
+  title,
+  value,
+  subtitle,
+  icon: Icon,
+  gradient,
+  iconBg,
+}) => {
   return (
-    <div className={`card bg-gradient-to-br ${gradient} text-white shadow-lg`}>
-      <div className="card-body">
-        <div className="flex justify-between items-start">
-          <div>
-            <p className="text-sm font-medium opacity-90">{title}</p>
-            <h3 className="text-3xl font-bold mt-2">{value}</h3>
+    <div className="group relative">
+      {/* Glow effect on hover */}
+      <div
+        className={`absolute -inset-0.5 bg-gradient-to-r ${gradient} rounded-2xl blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200`}
+      ></div>
+
+      <div
+        className={`relative overflow-hidden rounded-2xl bg-gradient-to-br ${gradient} p-6 shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-1`}
+      >
+        {/* Animated background pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 -left-4 w-72 h-72 bg-white rounded-full mix-blend-overlay filter blur-3xl animate-pulse"></div>
+          <div
+            className="absolute bottom-0 -right-4 w-72 h-72 bg-white rounded-full mix-blend-overlay filter blur-3xl animate-pulse"
+            style={{ animationDelay: "1s" }}
+          ></div>
+        </div>
+
+        {/* Decorative shapes */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+        <div className="absolute bottom-0 left-0 w-24 h-24 bg-black/5 rounded-full -ml-12 -mb-12 blur-xl"></div>
+
+        <div className="relative z-10">
+          {/* Header with icon and trend */}
+          <div className="flex justify-between items-start mb-6">
+            <div
+              className={`${iconBg} p-3.5 rounded-xl backdrop-blur-sm shadow-lg group-hover:scale-110 transition-transform duration-300`}
+            >
+              <Icon
+                className="w-7 h-7 text-white drop-shadow-lg"
+                strokeWidth={2.5}
+              />
+            </div>
+
+            {/* Trend indicator */}
+            <div className="flex flex-col items-end gap-1">
+              <div className="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/30 shadow-lg">
+                <span className="text-xs font-bold text-white flex items-center gap-1">
+                  <svg
+                    className="w-3 h-3"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  12%
+                </span>
+              </div>
+              <span className="text-xs text-white/80 font-medium">
+                vs mois dernier
+              </span>
+            </div>
           </div>
-          <div className={`${iconBg} p-3 rounded-lg`}>
-            <Icon className="w-6 h-6" />
+
+          {/* Content */}
+          <div className="space-y-3">
+            <p className="text-sm font-semibold text-white/90 uppercase tracking-wider">
+              {title}
+            </p>
+            <h3 className="text-4xl font-black text-white tracking-tight drop-shadow-lg">
+              {value}
+            </h3>
+            <div className="flex items-center gap-2 pt-2 border-t border-white/20">
+              <div className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse"></div>
+              <p className="text-xs text-white/90 font-medium leading-relaxed">
+                {subtitle}
+              </p>
+            </div>
           </div>
         </div>
-        <p className="text-xs opacity-80 mt-3">{subtitle}</p>
+
+        {/* Bottom gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"></div>
+
+        {/* Shine effect on hover */}
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+        </div>
       </div>
     </div>
   );

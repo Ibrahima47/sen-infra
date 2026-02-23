@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Camera, AlertTriangle, TrendingUp, MapPin, Activity, DollarSign, Clock, CheckCircle } from 'lucide-react';
+import { Camera, AlertTriangle, TrendingUp, MapPin, Activity, Coins, Clock, CheckCircle } from 'lucide-react';
 
 // Données simulées
 const generateInfrastructureData = () => ({
@@ -137,7 +137,7 @@ const SENInfra = () => {
               { id: 'carte', label: 'Cartographie', icon: MapPin },
               { id: 'predictif', label: 'Analyse prédictive', icon: TrendingUp },
               { id: 'projets', label: 'Suivi projets', icon: Clock },
-              { id: 'territoire', label: 'Impact territorial', icon: DollarSign },
+              { id: 'territoire', label: 'Impact territorial', icon: Coins },
             ].map(tab => (
               <button
                 key={tab.id}
@@ -216,7 +216,7 @@ const SENInfra = () => {
                       <h3 className="text-3xl font-bold mt-2">{data.stats.budgetTotal}</h3>
                     </div>
                     <div className="bg-white/20 p-3 rounded-lg">
-                      <DollarSign className="w-6 h-6" />
+                      <Coins className="w-6 h-6" />
                     </div>
                   </div>
                   <p className="text-xs text-amber-100 mt-3">Investissements 2025</p>

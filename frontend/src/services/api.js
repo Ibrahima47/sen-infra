@@ -70,6 +70,15 @@ export const analyzeImpactProjet = (payload) =>
 export const simulerImpactProjet = (payload) =>
   api.post('/analyse/impact-projet', payload).then((res) => res.data);
 
+export const fetchRegionGraph = (region) =>
+  api.get(`/graph/region/${encodeURIComponent(region)}`).then((res) => res.data);
+
+export const fetchItinerary = (params) =>
+  api.get('/graph/itineraire', { params }).then((res) => res.data);
+
+export const fetchDashboardData = () =>
+  api.get('/dashboard-data').then((res) => res.data);
+
 export default {
   client: api,
   fetchDashboardStats,
@@ -87,4 +96,7 @@ export default {
   fetchPredictionDegradation,
   analyzeImpactProjet,
   simulerImpactProjet,
+  fetchRegionGraph,
+  fetchItinerary,
+  fetchDashboardData,
 };

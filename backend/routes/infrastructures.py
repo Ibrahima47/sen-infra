@@ -9,6 +9,7 @@ from database import get_db
 from models import Infrastructure
 from schemas import InfrastructureSchema, InfrastructureCreateSchema
 from config import APIMessages
+from services.neo4j_sync import upsert_infrastructure, delete_infrastructure as neo4j_delete_infra
 
 router = APIRouter()
 
@@ -16,7 +17,7 @@ router = APIRouter()
 @router.get("/infrastructures", response_model=List[InfrastructureSchema])
 def get_infrastructures(
     skip: int = Query(0, ge=0, description="Nombre d'éléments à ignorer"),
-    limit: int = Query(50, ge=1, le=100, description="Nombre maximum d'éléments à retourner"),
+    limit: int = Query(50, ge=1, le=1000, description="Nombre maximum d'éléments à retourner"),
     etat: Optional[str] = Query(None, description="Filtrer par état"),
     priorite: Optional[str] = Query(None, description="Filtrer par priorité"),
     region: Optional[str] = Query(None, description="Filtrer par région"),
@@ -58,6 +59,7 @@ def create_infrastructure(infra: InfrastructureCreateSchema, db: Session = Depen
     db.add(db_infra)
     db.commit()
     db.refresh(db_infra)
+    upsert_infrastructure(db_infra)
     return db_infra
 
 
@@ -79,6 +81,7 @@ def update_infrastructure(
     
     db.commit()
     db.refresh(db_infra)
+    upsert_infrastructure(db_infra)
     return db_infra
 
 
@@ -93,4 +96,5 @@ def delete_infrastructure(infra_id: int, db: Session = Depends(get_db)):
     
     db.delete(db_infra)
     db.commit()
+    neo4j_delete_infra(infra_id)
     return None

@@ -140,3 +140,12 @@ Desktop.ini
 *.swp
 *.tmp
 .cache/
+documentation/
+TODO.md
+todo.txt
+
+CLAUDE*
+.claude/
+backend-chatbot/rag-data/ingested/infrastructures_seed.json
+backend-chatbot/rag-data/*
+notes
