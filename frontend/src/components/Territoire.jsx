@@ -70,7 +70,7 @@ const Territoire = ({ data }) => {
   const renderIndicatorTooltip = ({ active, payload, label }) => {
     if (!active || !payload || !payload.length) return null;
     return (
-      <div className="rounded-xl border border-slate-200/70 bg-white/90 backdrop-blur-md shadow-xl px-4 py-3 max-w-xs">
+      <div className="rounded-xl border border-slate-200/70 bg-white/90 backdrop-blur-md shadow-xl px-4 py-3 max-w-[72vw]">
         <p className="text-sm font-black text-slate-800 mb-3">
           Région: {label}
         </p>
@@ -147,28 +147,30 @@ const Territoire = ({ data }) => {
           ></div>
         </div>
 
-        <div className="relative px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+        <div className="relative px-4 sm:px-8 py-4 sm:py-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
+            {/* Icon + titre */}
+            <div className="flex items-center gap-3 sm:gap-4">
               <div className="relative">
                 <div className="absolute inset-0 bg-emerald-500 rounded-2xl blur-xl opacity-50"></div>
-                <div className="relative bg-gradient-to-br from-emerald-500 to-teal-600 p-4 rounded-2xl shadow-2xl">
-                  <Globe className="w-8 h-8 text-white" strokeWidth={2.5} />
+                <div className="relative bg-gradient-to-br from-emerald-500 to-teal-600 p-3 sm:p-4 rounded-2xl shadow-2xl">
+                  <Globe className="w-6 h-6 sm:w-8 sm:h-8 text-white" strokeWidth={2.5} />
                 </div>
               </div>
               <div className="space-y-1">
-                <h1 className="text-3xl font-black tracking-tight drop-shadow-lg">
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-lg">
                   Impact Territorial
                 </h1>
-                <p className="text-emerald-200 font-medium flex items-center gap-2">
-                  <Map className="w-4 h-4" />
+                <p className="text-xs sm:text-sm text-emerald-200 font-medium flex items-center gap-1 sm:gap-2">
+                  <Map className="w-3 h-3 sm:w-4 sm:h-4" />
                   Analyse géographique et développement régional
                 </p>
               </div>
             </div>
 
-            <button className="flex items-center gap-2 px-5 py-3 bg-white text-emerald-700 font-bold rounded-xl hover:bg-emerald-50 transition-all shadow-lg hover:shadow-xl">
-              <Target className="w-5 h-5" />
+            {/* Bouton */}
+            <button className="flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 bg-white text-emerald-700 font-bold rounded-xl hover:bg-emerald-50 transition-all shadow-lg hover:shadow-xl w-full sm:w-auto justify-center">
+              <Target className="w-4 h-4 sm:w-5 sm:h-5" />
               Rapport régional
             </button>
           </div>
@@ -182,25 +184,25 @@ const Territoire = ({ data }) => {
         <div className="absolute -inset-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
 
         <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
-          <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-emerald-50 to-teal-50">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl shadow-lg">
-                  <TrendingUp
-                    className="w-5 h-5 text-white"
-                    strokeWidth={2.5}
-                  />
+          <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-emerald-50 to-teal-50">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+              {/* Icon + titre */}
+              <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
+                <div className="p-2 sm:p-2.5 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl shadow-lg flex-shrink-0">
+                  <TrendingUp className="w-4 sm:w-5 h-4 sm:h-5 text-white" strokeWidth={2.5} />
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-800">
+                <div className="flex-1">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-800">
                     Indicateurs de développement territorial
                   </h3>
-                  <p className="text-sm text-slate-600 mt-0.5">
+                  <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                     Comparaison des régions sur 3 critères clés
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2 bg-emerald-100 border border-emerald-200 rounded-xl shadow-sm">
+
+              {/* Moyenne */}
+              <div className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-emerald-100 border border-emerald-200 rounded-xl shadow-sm w-full sm:w-auto justify-start sm:justify-center">
                 <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
                 <span className="text-sm font-bold text-emerald-700">
                   Moyenne: 78%
@@ -209,53 +211,55 @@ const Territoire = ({ data }) => {
             </div>
           </div>
 
-          <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
-            <ResponsiveContainer width="100%" height={340}>
-              <BarChart data={data.territoireImpact}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="#e2e8f0"
-                  vertical={false}
-                />
-                <XAxis
-                  dataKey="region"
-                  stroke="#94a3b8"
-                  tick={{ fill: "#64748b", fontSize: 12, fontWeight: 600 }}
-                  axisLine={{ stroke: "#e2e8f0" }}
-                />
-                <YAxis
-                  stroke="#94a3b8"
-                  tick={{ fill: "#64748b", fontSize: 12, fontWeight: 600 }}
-                  axisLine={{ stroke: "#e2e8f0" }}
-                />
-                <Tooltip content={renderIndicatorTooltip} />
-                <Legend
-                  wrapperStyle={{ paddingTop: "12px" }}
-                  content={renderLegend}
-                />
-                <Bar
-                  dataKey="accessibilite"
-                  fill="#3b82f6"
-                  name="Accessibilité"
-                  radius={[8, 8, 0, 0]}
-                  maxBarSize={40}
-                />
-                <Bar
-                  dataKey="emploi"
-                  fill="#10b981"
-                  name="Emploi"
-                  radius={[8, 8, 0, 0]}
-                  maxBarSize={40}
-                />
-                <Bar
-                  dataKey="services"
-                  fill="#f59e0b"
-                  name="Services"
-                  radius={[8, 8, 0, 0]}
-                  maxBarSize={40}
-                />
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="p-4 sm:p-6 bg-gradient-to-br from-white to-slate-50/30">
+            <div className="w-full h-[300px] sm:h-[340px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={data.territoireImpact} margin={{ top: 20, right: 20, left: 0, bottom: 5 }}>
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    stroke="#e2e8f0"
+                    vertical={false}
+                  />
+                  <XAxis
+                    dataKey="region"
+                    stroke="#94a3b8"
+                    tick={{ fill: "#64748b", fontSize: 10, fontWeight: 600 }}
+                    axisLine={{ stroke: "#e2e8f0" }}
+                  />
+                  <YAxis
+                    stroke="#94a3b8"
+                    tick={{ fill: "#64748b", fontSize: 10, fontWeight: 600 }}
+                    axisLine={{ stroke: "#e2e8f0" }}
+                  />
+                  <Tooltip content={renderIndicatorTooltip} />
+                  <Legend
+                    wrapperStyle={{ paddingTop: "8px", fontSize: 12 }}
+                    content={renderLegend}
+                  />
+                  <Bar
+                    dataKey="accessibilite"
+                    fill="#3b82f6"
+                    name="Accessibilité"
+                    radius={[6, 6, 0, 0]}
+                    maxBarSize={36}
+                  />
+                  <Bar
+                    dataKey="emploi"
+                    fill="#10b981"
+                    name="Emploi"
+                    radius={[6, 6, 0, 0]}
+                    maxBarSize={36}
+                  />
+                  <Bar
+                    dataKey="services"
+                    fill="#f59e0b"
+                    name="Services"
+                    radius={[6, 6, 0, 0]}
+                    maxBarSize={36}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </div>
       </div>

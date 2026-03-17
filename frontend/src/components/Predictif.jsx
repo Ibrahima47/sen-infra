@@ -91,29 +91,29 @@ const Predictif = ({ data }) => {
           ></div>
         </div>
 
-        <div className="relative px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="relative">
+        <div className="relative px-4 sm:px-8 py-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div className="relative flex-shrink-0">
                 <div className="absolute inset-0 bg-purple-500 rounded-2xl blur-xl opacity-50"></div>
                 <div className="relative bg-gradient-to-br from-purple-500 to-pink-600 p-4 rounded-2xl shadow-2xl">
-                  <Brain className="w-8 h-8 text-white" strokeWidth={2.5} />
+                  <Brain className="w-8 h-8 sm:w-10 sm:h-10 text-white" strokeWidth={2.5} />
                 </div>
               </div>
               <div className="space-y-1">
-                <h1 className="text-3xl font-black tracking-tight drop-shadow-lg">
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-lg">
                   Analyse Prédictive IA
                 </h1>
-                <p className="text-purple-200 font-medium flex items-center gap-2">
-                  <Sparkles className="w-4 h-4" />
+                <p className="text-purple-200 font-medium flex items-center gap-2 text-sm sm:text-base">
+                  <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
                   Intelligence artificielle et modélisation avancée
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 px-4 py-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl">
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50"></div>
-              <span className="text-sm font-bold">Modèle actif</span>
+            <div className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl">
+              <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50"></div>
+              <span className="text-xs sm:text-sm font-bold">Modèle actif</span>
             </div>
           </div>
         </div>
@@ -126,16 +126,16 @@ const Predictif = ({ data }) => {
         <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
 
         <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
-          <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-purple-50 to-pink-50">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl shadow-lg">
-                <Sparkles className="w-5 h-5 text-white" strokeWidth={2.5} />
+          <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-purple-50 to-pink-50">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+              <div className="p-2.5 sm:p-3 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl shadow-lg flex-shrink-0">
+                <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-800">
+                <h3 className="text-base sm:text-lg font-bold text-slate-800">
                   Modèle prédictif de dégradation
                 </h3>
-                <p className="text-sm text-slate-600 mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                   Analyse prédictive par intelligence artificielle
                 </p>
               </div>
@@ -265,38 +265,30 @@ const Predictif = ({ data }) => {
                   </p>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3">
                   {/* Critical Infrastructure Card */}
                   <div className="group/card relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-r from-red-500/10 to-pink-500/10 rounded-xl opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
-                    <div className="relative bg-gradient-to-br from-red-50 to-pink-50 rounded-xl p-6 border-2 border-red-200 hover:border-red-300 transition-all shadow-lg hover:shadow-xl">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <AlertCircle
-                              className="w-5 h-5 text-white"
-                              strokeWidth={2.5}
-                            />
+                    <div className="relative bg-gradient-to-br from-red-50 to-pink-50 rounded-xl p-3 sm:p-4 border-2 border-red-200 hover:border-red-300 transition-all shadow-lg hover:shadow-xl">
+                      <div className="flex items-start justify-between mb-2 sm:mb-4">
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={2.5} />
                           </div>
-                          <span className="text-sm font-bold text-slate-800">
+                          <span className="text-xs sm:text-sm font-bold text-slate-800">
                             Infrastructures critiques
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 bg-red-100 border border-red-200 px-3 py-1.5 rounded-lg shadow-sm">
-                          <ArrowUpRight
-                            className="w-4 h-4 text-red-700"
-                            strokeWidth={2.5}
-                          />
-                          <span className="text-xs font-black text-red-700">
-                            +23%
-                          </span>
+                        <div className="flex items-center gap-1 bg-red-100 border border-red-200 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg shadow-sm">
+                          <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 text-red-700" strokeWidth={2.5} />
+                          <span className="text-[10px] sm:text-xs font-black text-red-700">+23%</span>
                         </div>
                       </div>
-                      <div className="text-4xl font-black text-red-700 mb-2 drop-shadow">
+                      <div className="text-2xl sm:text-3xl font-black text-red-700 mb-1 sm:mb-2 drop-shadow">
                         +23%
                       </div>
-                      <p className="text-sm font-semibold text-red-600 flex items-center gap-2">
-                        <Clock className="w-4 h-4" />
+                      <p className="text-xs sm:text-sm font-semibold text-red-600 flex items-center gap-1 sm:gap-2">
+                        <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
                         Sans intervention immédiate
                       </p>
                     </div>
@@ -305,24 +297,22 @@ const Predictif = ({ data }) => {
                   {/* Maintenance Cost Card */}
                   <div className="group/card relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-xl opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
-                    <div className="relative bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border-2 border-amber-200 hover:border-amber-300 transition-all shadow-lg hover:shadow-xl">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <span className="text-xs font-black text-white tracking-wide">
-                              FCFA
-                            </span>
+                    <div className="relative bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-3 sm:p-4 border-2 border-amber-200 hover:border-amber-300 transition-all shadow-lg hover:shadow-xl">
+                      <div className="flex items-start justify-between mb-2 sm:mb-4">
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <span className="text-[10px] sm:text-xs font-black text-white tracking-wide">FCFA</span>
                           </div>
-                          <span className="text-sm font-bold text-slate-800">
+                          <span className="text-xs sm:text-sm font-bold text-slate-800">
                             Coût estimé maintenance
                           </span>
                         </div>
-                        <Clock className="w-5 h-5 text-amber-600" />
+                        <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600" />
                       </div>
-                      <div className="text-4xl font-black text-amber-700 mb-2 drop-shadow">
+                      <div className="text-2xl sm:text-3xl font-black text-amber-700 mb-1 sm:mb-2 drop-shadow">
                         12.3 Mds
                       </div>
-                      <p className="text-sm font-semibold text-amber-600">
+                      <p className="text-xs sm:text-sm font-semibold text-amber-600">
                         FCFA sur 6 mois
                       </p>
                     </div>
@@ -331,34 +321,26 @@ const Predictif = ({ data }) => {
                   {/* Savings Card */}
                   <div className="group/card relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 rounded-xl opacity-0 group-hover/card:opacity-100 transition-opacity"></div>
-                    <div className="relative bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border-2 border-emerald-200 hover:border-emerald-300 transition-all shadow-lg hover:shadow-xl">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <TrendingUp
-                              className="w-5 h-5 text-white"
-                              strokeWidth={2.5}
-                            />
+                    <div className="relative bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-3 sm:p-4 border-2 border-emerald-200 hover:border-emerald-300 transition-all shadow-lg hover:shadow-xl">
+                      <div className="flex items-start justify-between mb-2 sm:mb-4">
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg">
+                            <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={2.5} />
                           </div>
-                          <span className="text-sm font-bold text-slate-800">
+                          <span className="text-xs sm:text-sm font-bold text-slate-800">
                             Économie potentielle
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg shadow-sm">
-                          <ArrowDownRight
-                            className="w-4 h-4 text-emerald-700"
-                            strokeWidth={2.5}
-                          />
-                          <span className="text-xs font-black text-emerald-700">
-                            -38%
-                          </span>
+                        <div className="flex items-center gap-1 bg-emerald-100 border border-emerald-200 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg shadow-sm">
+                          <ArrowDownRight className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-700" strokeWidth={2.5} />
+                          <span className="text-[10px] sm:text-xs font-black text-emerald-700">-38%</span>
                         </div>
                       </div>
-                      <div className="text-4xl font-black text-emerald-700 mb-2 drop-shadow">
+                      <div className="text-2xl sm:text-3xl font-black text-emerald-700 mb-1 sm:mb-2 drop-shadow">
                         4.7 Mds
                       </div>
-                      <p className="text-sm font-semibold text-emerald-600 flex items-center gap-2">
-                        <Sparkles className="w-4 h-4" />
+                      <p className="text-xs sm:text-sm font-semibold text-emerald-600 flex items-center gap-1 sm:gap-2">
+                        <Sparkles className="w-3 h-3 sm:w-4 sm:h-4" />
                         Avec maintenance préventive
                       </p>
                     </div>
@@ -371,135 +353,115 @@ const Predictif = ({ data }) => {
       </div>
 
       {/* AI Recommendations Section */}
-      <div className="group relative">
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
+      <div className="group relative px-0 sm:px-6 py-4">
+  <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
 
-        <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
-          <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-blue-50 to-cyan-50">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-blue-500 rounded-xl blur-md opacity-50"></div>
-                  <div className="relative p-2.5 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl shadow-lg">
-                    <Sparkles
-                      className="w-5 h-5 text-white"
-                      strokeWidth={2.5}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    Recommandations IA
-                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-black animate-pulse">
-                      NOUVEAU
-                    </span>
-                  </h3>
-                  <p className="text-sm text-slate-600 mt-0.5">
-                    <span className="font-bold text-blue-600">
-                      {recommendations.length}
-                    </span>{" "}
-                    actions prioritaires identifiées
-                  </p>
-                </div>
-              </div>
-              <button className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl transition-all">
-                <span>Voir tout</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
+  <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
+    <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-blue-50 to-cyan-50">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex items-start sm:items-center gap-3 flex-1">
+          <div className="relative flex-shrink-0">
+            <div className="absolute inset-0 bg-blue-500 rounded-xl blur-md opacity-50"></div>
+            <div className="relative p-2 sm:p-2.5 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl shadow-lg">
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={2.5} />
             </div>
           </div>
-
-          <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
-            {recommendations.length === 0 ? (
-              <p className="text-sm text-slate-500 text-center py-8">
-                Pas d'infrastructures critiques détectées pour le moment.
-              </p>
-            ) : (
-              <div className="space-y-4">
-                {recommendations.map((rec, idx) => (
-                  <div
-                    key={rec.id}
-                    className="group/rec relative overflow-hidden"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-xl opacity-0 group-hover/rec:opacity-100 transition-opacity"></div>
-
-                    <div className="relative bg-gradient-to-br from-slate-50 to-white border-2 border-slate-200 rounded-xl p-6 hover:border-blue-300 hover:shadow-xl transition-all duration-300">
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex-1 flex items-start gap-4">
-                          <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-lg flex items-center justify-center shadow-lg group-hover/rec:scale-110 transition-transform">
-                            <Brain
-                              className="w-5 h-5 text-white"
-                              strokeWidth={2.5}
-                            />
-                          </div>
-                          <div className="flex-1">
-                            <h4 className="font-bold text-slate-800 text-base mb-2">
-                              {rec.titre}
-                            </h4>
-                            <p className="text-sm text-slate-600 leading-relaxed">
-                              {rec.action}
-                            </p>
-                          </div>
-                        </div>
-                        <span
-                          className={`ml-4 flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-black whitespace-nowrap shadow-sm ${
-                            rec.impact === "Critique"
-                              ? "bg-gradient-to-r from-red-100 to-pink-100 text-red-700 border-2 border-red-200"
-                              : rec.impact === "Haute"
-                                ? "bg-gradient-to-r from-amber-100 to-orange-100 text-amber-700 border-2 border-amber-200"
-                                : "bg-gradient-to-r from-blue-100 to-cyan-100 text-blue-700 border-2 border-blue-200"
-                          }`}
-                        >
-                          {rec.impact}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-6 pt-4 border-t-2 border-slate-100">
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
-                            <span className="text-[11px] font-black text-emerald-700 tracking-wide">
-                              FCFA
-                            </span>
-                          </div>
-                          <div>
-                            <span className="text-xs text-slate-500 font-semibold">
-                              Coût
-                            </span>
-                            <p className="text-sm font-bold text-slate-800">
-                              {rec.cout}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                            <Clock
-                              className="w-4 h-4 text-blue-600"
-                              strokeWidth={2.5}
-                            />
-                          </div>
-                          <div>
-                            <span className="text-xs text-slate-500 font-semibold">
-                              Délai
-                            </span>
-                            <p className="text-sm font-bold text-slate-800">
-                              {rec.delai}
-                            </p>
-                          </div>
-                        </div>
-
-                        <button className="ml-auto px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-600 rounded-xl hover:from-blue-600 hover:to-cyan-700 shadow-lg hover:shadow-blue-500/50 transition-all opacity-0 group-hover/rec:opacity-100">
-                          Planifier
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+          <div className="flex-1">
+            <h3 className="text-base sm:text-lg font-bold text-slate-800 flex flex-wrap items-center gap-2">
+              Recommandations IA
+              <span className="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-[10px] sm:text-xs font-black animate-pulse">
+                NOUVEAU
+              </span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+              <span className="font-bold text-blue-600">{recommendations.length}</span> actions prioritaires identifiées
+            </p>
           </div>
         </div>
+        <button className="flex items-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl transition-all w-full sm:w-auto justify-center">
+          <span>Voir tout</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </button>
       </div>
+    </div>
+
+    <div className="p-4 sm:p-6 bg-gradient-to-br from-white to-slate-50/30">
+      {recommendations.length === 0 ? (
+        <p className="text-sm sm:text-base text-slate-500 text-center py-8">
+          Pas d'infrastructures critiques détectées pour le moment.
+        </p>
+      ) : (
+        <div className="space-y-4">
+          {recommendations.map((rec, idx) => (
+            <div key={rec.id} className="group/rec relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-xl opacity-0 group-hover/rec:opacity-100 transition-opacity"></div>
+
+              <div className="relative bg-gradient-to-br from-slate-50 to-white border-2 border-slate-200 rounded-xl p-4 sm:p-6 hover:border-blue-300 hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row gap-4 sm:gap-6">
+                <div className="flex-1 flex items-start gap-3 sm:gap-4">
+                  <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-lg flex items-center justify-center shadow-lg group-hover/rec:scale-110 transition-transform">
+                    <Brain className="w-4 sm:w-5 h-4 sm:h-5 text-white" strokeWidth={2.5} />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-bold text-sm sm:text-base text-slate-800 mb-1 sm:mb-2">
+                      {rec.titre}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {rec.action}
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  className={`ml-auto sm:ml-4 flex-shrink-0 px-2 py-1 rounded-lg text-[10px] sm:text-xs font-black whitespace-nowrap shadow-sm ${
+                    rec.impact === "Critique"
+                      ? "bg-gradient-to-r from-red-100 to-pink-100 text-red-700 border-2 border-red-200"
+                      : rec.impact === "Haute"
+                        ? "bg-gradient-to-r from-amber-100 to-orange-100 text-amber-700 border-2 border-amber-200"
+                        : "bg-gradient-to-r from-blue-100 to-cyan-100 text-blue-700 border-2 border-blue-200"
+                  }`}
+                >
+                  {rec.impact}
+                </span>
+
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 pt-3 sm:pt-4 border-t-2 border-slate-100 w-full sm:w-auto">
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 bg-emerald-100 rounded-lg flex items-center justify-center">
+                      <span className="text-[9px] sm:text-[11px] font-black text-emerald-700 tracking-wide">FCFA</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] sm:text-xs text-slate-500 font-semibold">Coût</span>
+                      <p className="text-sm sm:text-base font-bold text-slate-800">{rec.cout}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <Clock className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-blue-600" strokeWidth={2.5} />
+                    </div>
+                    <div>
+                      <span className="text-[10px] sm:text-xs text-slate-500 font-semibold">Délai</span>
+                      <p className="text-sm sm:text-base font-bold text-slate-800">{rec.delai}</p>
+                    </div>
+                  </div>
+
+                  <button className="px-4 sm:px-5 py-2 text-sm font-bold text-white
+                    bg-gradient-to-r from-blue-500 to-cyan-600 rounded-xl
+                    hover:from-blue-600 hover:to-cyan-700 shadow-lg hover:shadow-blue-500/50
+                    transition-all
+                    w-full sm:w-auto
+                    opacity-100 sm:opacity-0 sm:group-hover/rec:opacity-100"
+                  >
+                    Planifier
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</div>
     </div>
   );
 };

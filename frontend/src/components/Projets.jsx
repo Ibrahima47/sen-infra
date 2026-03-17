@@ -49,120 +49,109 @@ const Projets = ({ data }) => {
           ></div>
         </div>
 
-        <div className="relative px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <div className="absolute inset-0 bg-blue-500 rounded-2xl blur-xl opacity-50"></div>
-                <div className="relative bg-gradient-to-br from-blue-500 to-indigo-600 p-4 rounded-2xl shadow-2xl">
-                  <Briefcase className="w-8 h-8 text-white" strokeWidth={2.5} />
-                </div>
-              </div>
-              <div className="space-y-1">
-                <h1 className="text-3xl font-black tracking-tight drop-shadow-lg">
-                  Gestion des Projets
-                </h1>
-                <p className="text-blue-200 font-medium flex items-center gap-2">
-                  <Activity className="w-4 h-4" />
-                  <span className="font-bold text-white">
-                    {data.projets.length}
-                  </span>{" "}
-                  chantiers actifs en cours
-                </p>
+       <div className="relative px-4 sm:px-8 py-5">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-0">
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4">
+            <div className="relative flex-shrink-0">
+              <div className="absolute inset-0 bg-blue-500 rounded-2xl blur-xl opacity-50"></div>
+              <div className="relative bg-gradient-to-br from-blue-500 to-indigo-600 p-3 sm:p-4 rounded-2xl shadow-2xl">
+                <Briefcase className="w-7 h-7 sm:w-8 sm:h-8 text-white" strokeWidth={2.5} />
               </div>
             </div>
+            <div className="space-y-1">
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-lg">
+                Gestion des Projets
+              </h1>
+              <p className="text-sm sm:text-base text-blue-200 font-medium flex items-center gap-2">
+                <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span className="font-bold text-white">{data.projets.length}</span> chantiers actifs en cours
+              </p>
+            </div>
+          </div>
 
-            <div className="flex items-center gap-3">
-              <div className="px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl">
-                <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4" />
-                  <span className="text-sm font-bold">Excellence</span>
-                </div>
+          <div className="flex items-center gap-3 w-full sm:w-auto">
+            <div className="w-full sm:w-auto px-3 py-2 sm:px-4 sm:py-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl">
+              <div className="flex items-center justify-center sm:justify-start gap-2">
+                <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span className="text-sm font-bold">Excellence</span>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent"></div>
       </div>
 
       {/* Liste des chantiers */}
-      <div className="group relative">
+      <div className="group relative px-0 sm:px-6 py-4 sm:py-5">
         <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
 
         <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
-          <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-blue-50 to-indigo-50">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg">
-                <Activity className="w-5 h-5 text-white" strokeWidth={2.5} />
+          {/* Header */}
+          <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-100 bg-gradient-to-r from-blue-50 to-indigo-50">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+              <div className="p-2 sm:p-2.5 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg flex-shrink-0">
+                <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={2.5} />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-slate-800">
+                <h3 className="text-base sm:text-lg font-bold text-slate-800">
                   Chantiers en cours
                 </h3>
-                <p className="text-sm text-slate-600 mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                   Suivi détaillé de l'avancement et du budget
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
+          {/* Projets */}
+          <div className="p-4 sm:p-6 bg-gradient-to-br from-white to-slate-50/30">
             <div className="space-y-5">
               {data.projets.map((projet) => (
-                <div
-                  key={projet.id}
-                  className="group/projet relative overflow-hidden"
-                >
+                <div key={projet.id} className="group/projet relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-indigo-500/5 rounded-xl opacity-0 group-hover/projet:opacity-100 transition-opacity"></div>
 
-                  <div className="relative bg-gradient-to-br from-slate-50 to-white border-2 border-slate-200 rounded-xl p-6 hover:border-blue-300 hover:shadow-xl transition-all duration-300">
-                    {/* En-tête du projet */}
-                    <div className="flex justify-between items-start mb-5">
-                      <div className="flex-1 flex items-start gap-4">
-                          <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover/projet:scale-110 transition-transform">
-                            <Activity
-                              className="w-6 h-6 text-white"
-                            strokeWidth={2.5}
-                          />
+                  <div className="relative bg-gradient-to-br from-slate-50 to-white border-2 border-slate-200 rounded-xl p-4 sm:p-6 hover:border-blue-300 hover:shadow-xl transition-all duration-300">
+                    {/* Header projet */}
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-4">
+                      <div className="flex-1 flex items-start gap-3 sm:gap-4">
+                        <div className="flex-shrink-0 w-10 sm:w-12 h-10 sm:h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover/projet:scale-110 transition-transform">
+                          <Activity className="w-5 sm:w-6 h-5 sm:h-6 text-white" strokeWidth={2.5} />
                         </div>
                         <div>
-                          <h4 className="font-black text-slate-800 text-lg mb-2">
+                          <h4 className="font-black text-slate-800 text-base sm:text-lg mb-1 sm:mb-2">
                             {projet.nom}
                           </h4>
-                          <div className="flex items-center gap-2">
-                          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-100 border border-emerald-200 rounded-lg">
-                              <span className="text-[11px] font-black uppercase tracking-wide text-emerald-700">
+                          <div className="flex flex-wrap gap-2">
+                            <div className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 bg-emerald-100 border border-emerald-200 rounded-lg">
+                              <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wide text-emerald-700">
                                 FCFA
                               </span>
-                              <span className="text-sm font-bold text-emerald-700">
+                              <span className="text-xs sm:text-sm font-bold text-emerald-700">
                                 Budget: {projet.budget} Mds FCFA
                               </span>
                             </div>
                           </div>
                         </div>
                       </div>
-                      <span
-                        className={`px-4 py-2 rounded-xl text-xs font-black shadow-lg ${getStatutBadgeClass(projet.statut)}`}
-                      >
+                      <span className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-xs font-black shadow-lg ${getStatutBadgeClass(projet.statut)}`}>
                         {projet.statut}
                       </span>
                     </div>
 
                     {/* Barre de progression */}
-                    <div className="mb-6">
-                      <div className="flex justify-between items-center mb-3">
-                        <span className="text-sm font-bold text-slate-700 flex items-center gap-2">
-                          <TrendingUp className="w-4 h-4 text-blue-600" />
+                    <div className="mb-4 sm:mb-6">
+                      <div className="flex justify-between items-center mb-2 sm:mb-3">
+                        <span className="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-2">
+                          <TrendingUp className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-blue-600" />
                           Avancement du projet
                         </span>
-                        <span className="text-lg font-black text-blue-600">
-                          {projet.avancement}%
-                        </span>
+                        <span className="text-lg font-black text-blue-600">{projet.avancement}%</span>
                       </div>
-                      <div className="relative w-full bg-slate-200 rounded-full h-4 overflow-hidden shadow-inner">
+                      <div className="relative w-full bg-slate-200 rounded-full h-3 sm:h-4 overflow-hidden shadow-inner">
                         <div
-                          className="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-600 h-4 rounded-full transition-all duration-1000 shadow-lg"
+                          className="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-600 h-3 sm:h-4 rounded-full transition-all duration-1000 shadow-lg"
                           style={{ width: `${projet.avancement}%` }}
                         >
                           <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
@@ -170,101 +159,66 @@ const Projets = ({ data }) => {
                       </div>
                     </div>
 
-                    {/* Métriques du projet */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 border-t-2 border-slate-100">
+                    {/* Métriques */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 pt-4 sm:pt-5 border-t-2 border-slate-100">
+                      {/* Dépensé */}
                       <div className="group/metric">
-                        <div className="flex items-center gap-3 p-3 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl border border-emerald-100 hover:shadow-lg transition-all">
-                          <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center shadow-lg group-hover/metric:scale-110 transition-transform">
-                            <span className="text-xs font-black text-white tracking-wide">
-                              FCFA
-                            </span>
+                        <div className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl border border-emerald-100 hover:shadow-lg transition-all">
+                          <div className="w-8 sm:w-10 h-8 sm:h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center shadow-lg group-hover/metric:scale-110 transition-transform">
+                            <span className="text-[9px] sm:text-xs font-black text-white tracking-wide">FCFA</span>
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-slate-600">
-                              Dépensé
-                            </p>
-                            <p className="text-base font-black text-slate-800">
-                              {projet.depense} Mds
+                            <p className="text-[10px] sm:text-xs font-bold text-slate-600">Dépensé</p>
+                            <p className="text-sm sm:text-base font-black text-slate-800">{projet.depense} Mds</p>
+                          </div>
+                        </div>
+                      </div>
+                      {/* Délai */}
+                      <div className="group/metric">
+                        <div className={`flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-xl border hover:shadow-lg transition-all ${
+                          projet.delai > 0 ? "bg-gradient-to-br from-red-50 to-pink-50 border-red-100"
+                            : projet.delai < 0 ? "bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-100"
+                            : "bg-gradient-to-br from-slate-50 to-slate-100 border-slate-100"
+                        }`}>
+                          <div className={`w-8 sm:w-10 h-8 sm:h-10 rounded-lg flex items-center justify-center shadow-lg group-hover/metric:scale-110 transition-transform ${
+                            projet.delai > 0 ? "bg-gradient-to-br from-red-500 to-pink-600"
+                              : projet.delai < 0 ? "bg-gradient-to-br from-emerald-500 to-teal-600"
+                              : "bg-gradient-to-br from-slate-500 to-slate-600"
+                          }`}>
+                            <Clock className="w-4 sm:w-5 h-4 sm:h-5 text-white" strokeWidth={2.5} />
+                          </div>
+                          <div>
+                            <p className="text-[10px] sm:text-xs font-bold text-slate-600">Délai</p>
+                            <p className={`text-sm sm:text-base font-black ${projet.delai>0?'text-red-700':projet.delai<0?'text-emerald-700':'text-slate-800'}`}>
+                              {projet.delai>0?'+':''}{projet.delai} jours
                             </p>
                           </div>
                         </div>
                       </div>
-
+                      {/* Phase */}
                       <div className="group/metric">
-                        <div
-                          className={`flex items-center gap-3 p-3 rounded-xl border hover:shadow-lg transition-all ${
-                            projet.delai > 0
-                              ? "bg-gradient-to-br from-red-50 to-pink-50 border-red-100"
-                              : projet.delai < 0
-                                ? "bg-gradient-to-br from-emerald-50 to-teal-50 border-emerald-100"
-                                : "bg-gradient-to-br from-slate-50 to-slate-100 border-slate-100"
-                          }`}
-                        >
-                          <div
-                            className={`w-10 h-10 rounded-lg flex items-center justify-center shadow-lg group-hover/metric:scale-110 transition-transform ${
-                              projet.delai > 0
-                                ? "bg-gradient-to-br from-red-500 to-pink-600"
-                                : projet.delai < 0
-                                  ? "bg-gradient-to-br from-emerald-500 to-teal-600"
-                                  : "bg-gradient-to-br from-slate-500 to-slate-600"
-                            }`}
-                          >
-                            <Clock
-                              className="w-5 h-5 text-white"
-                              strokeWidth={2.5}
-                            />
+                        <div className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 hover:shadow-lg transition-all">
+                          <div className="w-8 sm:w-10 h-8 sm:h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg group-hover/metric:scale-110 transition-transform">
+                            <Calendar className="w-4 sm:w-5 h-4 sm:h-5 text-white" strokeWidth={2.5} />
                           </div>
                           <div>
-                            <p className="text-xs font-bold text-slate-600">
-                              Délai
-                            </p>
-                            <p
-                              className={`text-base font-black ${
-                                projet.delai > 0
-                                  ? "text-red-700"
-                                  : projet.delai < 0
-                                    ? "text-emerald-700"
-                                    : "text-slate-800"
-                              }`}
-                            >
-                              {projet.delai > 0 ? "+" : ""}
-                              {projet.delai} jours
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="group/metric">
-                        <div className="flex items-center gap-3 p-3 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-100 hover:shadow-lg transition-all">
-                          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-lg group-hover/metric:scale-110 transition-transform">
-                            <Calendar
-                              className="w-5 h-5 text-white"
-                              strokeWidth={2.5}
-                            />
-                          </div>
-                          <div>
-                            <p className="text-xs font-bold text-slate-600">
-                              Phase
-                            </p>
-                            <p className="text-base font-black text-slate-800">
-                              {projet.avancement < 30
-                                ? "Début"
-                                : projet.avancement < 70
-                                  ? "En cours"
-                                  : "Finalisation"}
+                            <p className="text-[10px] sm:text-xs font-bold text-slate-600">Phase</p>
+                            <p className="text-sm sm:text-base font-black text-slate-800">
+                              {projet.avancement<30?"Début":projet.avancement<70?"En cours":"Finalisation"}
                             </p>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Bouton d'action */}
-                    <div className="mt-5 opacity-0 group-hover/projet:opacity-100 transition-all duration-300">
+                    {/* Bouton action */}
+                    <div className="mt-4 sm:mt-5 opacity-100 sm:opacity-0 sm:group-hover/projet:opacity-100 transition-all duration-300">
                       <button className="w-full px-5 py-3 text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl hover:from-blue-600 hover:to-indigo-700 shadow-lg hover:shadow-blue-500/50 transition-all flex items-center justify-center gap-2">
                         <span>Voir les détails</span>
                         <ArrowUpRight className="w-4 h-4" />
                       </button>
                     </div>
+
                   </div>
                 </div>
               ))}
