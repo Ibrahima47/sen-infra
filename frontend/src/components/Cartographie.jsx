@@ -387,108 +387,74 @@ const Cartographie = () => {
 
   return (
     <>
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-0">
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div className="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div className="relative p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <MapPin className="w-7 h-7 text-white" strokeWidth={2.5} />
-              </div>
-            </div>
-            <div className="text-4xl font-black text-slate-800 mb-2">
-              {stats.total}
-            </div>
-            <div className="text-sm font-bold text-slate-500 uppercase tracking-wide">
-              Total Infrastructures
-            </div>
-          </div>
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 justify-items-center">
+        {[stats.total, stats.critiques, stats.risqueMoyen, 12.3].map((stat, index) => {
+          const config = [
+            { title: "Total Infrastructures", icon: MapPin, gradient: "from-blue-500 to-cyan-600", bgGradient: "from-blue-500/10 to-cyan-500/10" },
+            { title: "Critiques", icon: AlertTriangle, gradient: "from-red-500 to-pink-600", bgGradient: "from-red-500/10 to-pink-500/10" },
+            { title: "Risque Moyen", icon: TrendingUp, gradient: "from-amber-500 to-orange-600", bgGradient: "from-amber-500/10 to-orange-500/10" },
+            { title: "Budget (Mds FCFA)", icon: null, gradient: "from-emerald-500 to-teal-600", bgGradient: "from-emerald-500/10 to-teal-500/10" },
+          ];
+          const cfg = config[index];
 
-        <div className="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
-          <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div className="relative p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <AlertTriangle
-                  className="w-7 h-7 text-white"
-                  strokeWidth={2.5}
-                />
+          return (
+            <div
+              key={index}
+              className="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 
+                        max-w-[360px] sm:max-w-[320px] md:max-w-full w-full"
+            >
+              <div className={`absolute inset-0 bg-gradient-to-br ${cfg.bgGradient} opacity-0 group-hover:opacity-100 transition-opacity`}></div>
+              <div className="relative p-4 sm:p-5 md:p-6">
+                <div className="flex items-center justify-between mb-3 sm:mb-4">
+                  <div className={`w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br ${cfg.gradient} rounded-2xl flex items-center justify-center shadow-lg`}>
+                    {cfg.icon ? <cfg.icon className="w-5 h-5 sm:w-7 sm:h-7 text-white" strokeWidth={2.5} /> : <span className="text-white font-black text-sm sm:text-base">FCFA</span>}
+                  </div>
+                </div>
+                <div className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-800 mb-1 sm:mb-2">{stat}</div>
+                <div className="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wide">{cfg.title}</div>
               </div>
             </div>
-            <div className="text-4xl font-black text-slate-800 mb-2">
-              {stats.critiques}
-            </div>
-            <div className="text-sm font-bold text-slate-500 uppercase tracking-wide">
-              Critiques
-            </div>
-          </div>
-        </div>
-
-        <div className="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
-          <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div className="relative p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <TrendingUp className="w-7 h-7 text-white" strokeWidth={2.5} />
-              </div>
-            </div>
-            <div className="text-4xl font-black text-slate-800 mb-2">
-              {stats.risqueMoyen}%
-            </div>
-            <div className="text-sm font-bold text-slate-500 uppercase tracking-wide">
-              Risque Moyen
-            </div>
-          </div>
-        </div>
-
-        <div className="group relative overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div className="relative p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <span className="text-white font-black text-sm tracking-wide">
-                  FCFA
-                </span>
-              </div>
-            </div>
-            <div className="text-4xl font-black text-slate-800 mb-2">12.3</div>
-            <div className="text-sm font-bold text-slate-500 uppercase tracking-wide">
-              Budget (Mds FCFA)
-            </div>
-          </div>
-        </div>
+          );
+        })}
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-2xl p-6 shadow-xl border border-slate-200 mb-8">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-xl border border-slate-200 mb-8">
         {error && (
           <div
-            className={`mb-4 p-4 rounded-xl border-2 ${usingFallback ? "bg-amber-50 border-amber-200 text-amber-800" : "bg-red-50 border-red-200 text-red-800"}`}
+            className={`mb-4 p-3 sm:p-4 rounded-xl border-2 ${
+              usingFallback
+                ? "bg-amber-50 border-amber-200 text-amber-800"
+                : "bg-red-50 border-red-200 text-red-800"
+            }`}
           >
-            <div className="flex items-center gap-3">
-              <AlertTriangle className="w-5 h-5" />
-              <span className="font-semibold">{error}</span>
+            <div className="flex items-center gap-2 sm:gap-3">
+              <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="font-semibold text-sm sm:text-base">{error}</span>
             </div>
           </div>
         )}
-        <div className="flex flex-col lg:flex-row gap-4">
-          <div className="flex-1 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+
+        <div className="flex flex-col lg:flex-row gap-3 sm:gap-4">
+          {/* Recherche */}
+          <div className="flex-1 relative w-full">
+            <Search className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
             <input
               type="text"
               placeholder="Rechercher par nom..."
-              className="w-full pl-12 pr-4 py-3.5 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold text-slate-700 white-colored-text"
+              className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3.5 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold text-sm sm:text-base text-slate-700"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <div className="relative">
-            <Filter className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+
+          {/* Type Filter */}
+          <div className="relative w-full sm:w-auto">
+            <Filter className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
             <select
-              className="pl-12 pr-8 py-3.5 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-bold text-slate-700 appearance-none bg-white cursor-pointer min-w-[200px]"
+              className="w-full sm:w-[200px] pl-10 sm:pl-12 pr-6 sm:pr-8 py-2.5 sm:py-3.5 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-bold text-sm sm:text-base text-slate-700 appearance-none bg-white cursor-pointer"
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
             >
@@ -497,10 +463,12 @@ const Cartographie = () => {
               ))}
             </select>
           </div>
-          <div className="relative">
-            <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+
+          {/* Region Filter */}
+          <div className="relative w-full sm:w-auto">
+            <MapPin className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
             <select
-              className="pl-12 pr-8 py-3.5 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-bold text-slate-700 appearance-none bg-white cursor-pointer min-w-[200px]"
+              className="w-full sm:w-[200px] pl-10 sm:pl-12 pr-6 sm:pr-8 py-2.5 sm:py-3.5 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-bold text-sm sm:text-base text-slate-700 appearance-none bg-white cursor-pointer"
               value={regionFilter}
               onChange={(e) => setRegionFilter(e.target.value)}
             >

@@ -198,23 +198,28 @@ const SimulationImpact = () => {
           ></div>
         </div>
 
-        <div className="relative px-8 py-6">
-          <div className="flex items-center gap-4">
-            <div className="relative">
+        <div className="relative px-4 sm:px-8 py-4 sm:py-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            
+            {/* Icône */}
+            <div className="relative flex-shrink-0">
               <div className="absolute inset-0 bg-cyan-500 rounded-2xl blur-xl opacity-50"></div>
-              <div className="relative bg-gradient-to-br from-cyan-500 to-blue-600 p-4 rounded-2xl shadow-2xl">
-                <Calculator className="w-8 h-8 text-white" strokeWidth={2.5} />
+              <div className="relative bg-gradient-to-br from-cyan-500 to-blue-600 p-3 sm:p-4 rounded-2xl shadow-2xl flex items-center justify-center">
+                <Calculator className="w-6 h-6 sm:w-8 sm:h-8 text-white" strokeWidth={2.5} />
               </div>
             </div>
-            <div className="space-y-1">
-              <h1 className="text-3xl font-black tracking-tight drop-shadow-lg">
+
+            {/* Texte */}
+            <div className="space-y-1 w-full">
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-lg break-words">
                 Simulation d'Impact de Projet
               </h1>
-              <p className="text-cyan-200 font-medium flex items-center gap-2">
-                <Sparkles className="w-4 h-4" />
+              <p className="text-xs sm:text-sm text-cyan-200 font-medium flex items-center gap-2 break-words">
+                <Sparkles className="w-3 h-3 sm:w-4 sm:h-4" />
                 Analysez l'impact potentiel d'un nouveau projet d'infrastructure
               </p>
             </div>
+
           </div>
         </div>
 

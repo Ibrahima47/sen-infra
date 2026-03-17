@@ -46,26 +46,25 @@ const Dashboard = ({ data }) => {
           ></div>
         </div>
 
-        <div className="relative px-8 py-6">
-          <div className="flex items-center justify-between">
+        <div className="relative px-4 sm:px-8 py-5">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-0">
             <div className="space-y-2">
-              <h1 className="text-3xl font-black tracking-tight drop-shadow-lg">
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-lg">
                 Dashboard Infrastructure
               </h1>
-              <p className="text-slate-300 font-medium flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                Vue d'ensemble des infrastructures nationales - Mise à jour en
-                temps réel
+              <p className="text-sm sm:text-base text-slate-300 font-medium flex items-center gap-2">
+                <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
+                Vue d'ensemble des infrastructures nationales - Mise à jour en temps réel
               </p>
             </div>
 
             {/* Action buttons */}
-            <div className="flex items-center gap-3">
-              <button className="flex items-center gap-2 px-4 py-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl hover:bg-white/20 transition-all duration-300 group">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 p-2 w-full sm:w-auto">
+              <button className="flex items-center gap-2 px-3 py-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl hover:bg-white/20 transition-all duration-300 group w-full sm:w-auto justify-center">
                 <RefreshCw className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
                 <span className="text-sm font-semibold">Actualiser</span>
               </button>
-              <button className="flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 rounded-xl transition-all duration-300 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50">
+              <button className="flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 rounded-xl transition-all duration-300 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 w-full sm:w-auto justify-center">
                 <Download className="w-4 h-4" />
                 <span className="text-sm font-semibold">Exporter</span>
               </button>
@@ -327,21 +326,24 @@ const Dashboard = ({ data }) => {
         {/* Priority Alerts Section */}
         <div className="group relative">
           <div className="absolute -inset-0.5 bg-gradient-to-r from-red-500 to-orange-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-300"></div>
+
           <div className="relative bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden hover:shadow-2xl transition-all duration-300">
-            <div className="px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-red-50 to-orange-50">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
+            
+            {/* HEADER */}
+            <div className="px-4 sm:px-6 py-5 border-b border-slate-100 bg-gradient-to-r from-red-50 to-orange-50">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                
+                <div className="flex items-start sm:items-center gap-3">
                   <div className="p-2.5 bg-gradient-to-br from-red-500 to-orange-600 rounded-xl shadow-lg">
-                    <AlertTriangle
-                      className="w-5 h-5 text-white"
-                      strokeWidth={2.5}
-                    />
+                    <AlertTriangle className="w-5 h-5 text-white" strokeWidth={2.5} />
                   </div>
+
                   <div>
-                    <h3 className="text-lg font-bold text-slate-800">
+                    <h3 className="text-base sm:text-lg font-bold text-slate-800">
                       Alertes et interventions prioritaires
                     </h3>
-                    <p className="text-sm text-slate-600 mt-0.5 flex items-center gap-2">
+
+                    <p className="text-xs sm:text-sm text-slate-600 mt-0.5 flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center justify-center px-2 py-0.5 bg-red-100 text-red-700 rounded-full text-xs font-bold">
                         {data.routes.filter((r) => r.risque > 70).length}
                       </span>
@@ -349,54 +351,64 @@ const Dashboard = ({ data }) => {
                     </p>
                   </div>
                 </div>
-                <button className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors group/btn">
+
+                <button className="self-start sm:self-auto flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors group/btn">
                   <span>Voir tout</span>
                   <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                 </button>
               </div>
             </div>
-            <div className="p-6 bg-gradient-to-br from-white to-slate-50/30">
+
+            {/* LIST */}
+            <div className="p-4 sm:p-6 bg-gradient-to-br from-white to-slate-50/30">
               <div className="space-y-4">
                 {data.routes
                   .filter((r) => r.risque > 70)
                   .map((route) => (
-                    <div
-                      key={route.id}
-                      className="group/item relative overflow-hidden"
-                    >
+                    <div key={route.id} className="group/item relative overflow-hidden">
+                      
                       <div className="absolute inset-0 bg-gradient-to-r from-red-500/5 to-orange-500/5 rounded-xl opacity-0 group-hover/item:opacity-100 transition-opacity"></div>
-                      <div className="relative flex items-center justify-between p-5 bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-100 rounded-xl hover:border-red-200 transition-all duration-300 hover:shadow-lg">
-                        <div className="flex items-center gap-4">
-                          <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-red-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg group-hover/item:scale-110 transition-transform">
-                            <AlertTriangle
-                              className="w-6 h-6 text-white"
-                              strokeWidth={2.5}
-                            />
+
+                      {/* CARD */}
+                      <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 sm:p-5 bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-100 rounded-xl hover:border-red-200 transition-all duration-300 hover:shadow-lg">
+                        
+                        {/* LEFT */}
+                        <div className="flex items-start sm:items-center gap-4">
+                          <div className="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-red-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg group-hover/item:scale-110 transition-transform">
+                            <AlertTriangle className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.5} />
                           </div>
+
                           <div>
-                            <h4 className="font-bold text-slate-800 text-base mb-1.5">
+                            <h4 className="font-bold text-slate-800 text-sm sm:text-base mb-1">
                               {route.name}
                             </h4>
-                            <div className="flex items-center gap-4">
+
+                            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+                              
                               <div className="flex items-center gap-2">
                                 <span className="text-xs font-semibold text-slate-600">
                                   Risque:
                                 </span>
-                                <span className="inline-flex items-center px-2.5 py-1 bg-red-100 border border-red-200 text-red-700 rounded-lg text-xs font-bold">
+                                <span className="inline-flex items-center px-2 py-0.5 bg-red-100 border border-red-200 text-red-700 rounded-lg text-xs font-bold">
                                   {route.risque}%
                                 </span>
                               </div>
-                              <span className="text-slate-400">•</span>
+
+                              <span className="hidden sm:block text-slate-400">•</span>
+
                               <div className="flex items-center gap-2">
                                 <Clock className="w-3.5 h-3.5 text-slate-500" />
-                                <span className="text-sm text-slate-600 font-medium">
+                                <span className="text-xs sm:text-sm text-slate-600 font-medium">
                                   {route.lastInspection}
                                 </span>
                               </div>
+
                             </div>
                           </div>
                         </div>
-                        <button className="flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-slate-700 bg-white border-2 border-slate-200 rounded-xl hover:bg-slate-50 hover:border-slate-300 hover:shadow-md transition-all group/btn">
+
+                        {/* BUTTON */}
+                        <button className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-slate-700 bg-white border-2 border-slate-200 rounded-xl hover:bg-slate-50 hover:border-slate-300 hover:shadow-md transition-all group/btn">
                           <Eye className="w-4 h-4" />
                           <span>Détails</span>
                         </button>
